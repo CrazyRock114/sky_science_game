@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky G8 物理 Unit 3 电学互动实验台 | Electricity Interactive Lab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://www.igcse.xyz/ecosystem-nav.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script src="https://www.igcse.xyz/ecosystem-nav.js" defer></script>
+  <igcse-nav active="sky" sticky></igcse-nav>
+  <div id="elec-fullscreen-overlay"></div>
+
+  <div class="elec-subbar">
+    <div class="subbar-inner">
+      <div class="subbar-left">
+        <a href="../index.html" class="btn-pill-link" data-zh="← 返回 Sky 科学岛首页" data-en="← Sky Word Lab">← 返回 Sky 科学岛首页</a>
+        <a href="../g8_phys_exam_rush.html" class="btn-pill-link gold" data-zh="⚡ 物理 U3 冲刺刷题" data-en="⚡ Physics U3 Exam Rush">⚡ 物理 U3 冲刺刷题</a>
+        <h1 class="brand-h1" data-zh="⚡ G8 电学互动实验台 (L1–L6)" data-en="⚡ G8 Electricity Interactive Lab (L1–L6)">⚡ G8 电学互动实验台 (L1–L6)</h1>
+      </div>
+      <button class="lang-btn" id="elec-lang-btn" onclick="toggleElecLang()">🌐 中文 / EN</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="lab-tabs" role="tablist">
+      <button class="lab-tab active" data-lab="lab1" onclick="switchElecLab('lab1')" data-zh="🎈 1. 摩擦起电与气球贴墙 (L1–L2)" data-en="🎈 1. Friction &amp; Balloon Induction (L1–L2)">🎈 1. 摩擦起电与气球贴墙 (L1–L2)</button>
+      <button class="lab-tab" data-lab="lab2" onclick="switchElecLab('lab2')" data-zh="🔌 2. 导体 vs 绝缘体微观模型 (L3)" data-en="🔌 2. Conductors vs Insulators (L3)">🔌 2. 导体 vs 绝缘体微观模型 (L3)</button>
+      <button class="lab-tab" data-lab="lab3" onclick="switchElecLab('lab3')" data-zh="🧲 3. 电场与电场线实验室 (L4)" data-en="🧲 3. Electric Fields &amp; Patterns (L4)">🧲 3. 电场与电场线实验室 (L4)</button>
+      <button class="lab-tab" data-lab="lab4" onclick="switchElecLab('lab4')" data-zh="⚡ 4. 电流与电荷流计算台 Q=It (L5)" data-en="⚡ 4. Current &amp; Charge Flow Q=It (L5)">⚡ 4. 电流与电荷流计算台 Q=It (L5)</button>
+    </div>
+
+    <!-- LAB 1 -->
+    <section id="lab1" class="lab-panel active">
+      <div class="glass-card">
+        <div class="card-title" data-zh="🎈 实验室 1：摩擦起电序列与气球贴墙静电感应 (L1–L2)" data-en="🎈 Lab 1: Triboelectric Friction &amp; Balloon Wall Induction (L1–L2)">🎈 实验室 1：摩擦起电序列与气球贴墙静电感应 (L1–L2)</div>
+        <div class="card-sub" data-zh="核心铁律：摩擦起电【只转移核外电子 (−)】，原子核内的质子 (+) 绝对不移动！" data-en="Core Law: Charging by friction transfers ONLY outer electrons (−); protons (+) in nuclei NEVER move!">核心铁律：摩擦起电【只转移核外电子 (−)】，原子核内的质子 (+) 绝对不移动！</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab1" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="ctrl-group">
+              <label data-zh="选择摩擦起电组合 (Triboelectric Series)" data-en="Select Triboelectric Pair">选择摩擦起电组合 (Triboelectric Series)</label>
+              <select onchange="setLab1Pair(this.value)">
+                <option value="wool_balloon">羊毛衫 (失电子+) + 橡胶气球 (得电子−)</option>
+                <option value="cloth_plastic">毛织布 (失电子+) + 塑料聚乙烯棒 (得电子−)</option>
+                <option value="silk_glass">玻璃棒 (失电子+) + 丝绸 (得电子−)</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button class="sim-btn primary" onclick="rubLab1()" data-zh="✨ 摩擦转移电子 (+1e⁻)" data-en="✨ Rub to Transfer Electron (+1e⁻)">✨ 摩擦转移电子 (+1e⁻)</button>
+              <button class="sim-btn" id="l1-wall-btn" onclick="toggleLab1Wall()">🧱 靠近中性墙面观察静电感应</button>
+              <button class="sim-btn" onclick="resetLab1()" data-zh="↺ 重置中性" data-en="↺ Reset Neutral">↺ 重置中性</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-card"><div class="readout-label" data-zh="物体 A 净电荷" data-en="Object A Net Charge">物体 A 净电荷</div><div class="readout-val" id="l1-net-a">0 (Neutral)</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="物体 B 净电荷" data-en="Object B Net Charge">物体 B 净电荷</div><div class="readout-val" id="l1-net-b">0 (Neutral)</div></div>
+            </div>
+            <div class="science-note" id="l1-wall-status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 2 -->
+    <section id="lab2" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="🔌 实验室 2：导体 vs 绝缘体微观电子模型 (L3)" data-en="🔌 Lab 2: Conductors vs Insulators Microscopic Model (L3)">🔌 实验室 2：导体 vs 绝缘体微观电子模型 (L3)</div>
+        <div class="card-sub" data-zh="对比金属的“自由离域电子海”与绝缘体的“紧束缚电子”，观察加电压后的灯泡亮度变化。" data-en="Compare delocalised electrons in metals/graphite with tightly bound electrons in insulators.">对比金属的“自由离域电子海”与绝缘体的“紧束缚电子”，观察加电压后的灯泡亮度变化。</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab2" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="ctrl-group">
+              <label data-zh="切换测试材料" data-en="Select Material">切换测试材料</label>
+              <select onchange="setLab2Material(this.value)">
+                <option value="copper">铜 Copper (96.9% IACS · 良导体)</option>
+                <option value="aluminium">铝 Aluminium (良导体)</option>
+                <option value="graphite">石墨 Graphite (导电非金属特例!)</option>
+                <option value="plastic">塑料 Plastic (绝缘体)</option>
+                <option value="rubber">橡胶 Rubber (绝缘体)</option>
+                <option value="glass">玻璃 Glass (绝缘体)</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="施加电源电压 (Voltage)" data-en="Applied Voltage">施加电源电压 (Voltage)</span><span id="l2-volt-val">6 V</span></label>
+              <input type="range" min="0" max="12" step="1" value="6" oninput="setLab2Voltage(this.value)">
+            </div>
+            <div class="readout-grid">
+              <div class="readout-card"><div class="readout-label" data-zh="材料类别" data-en="Classification">材料类别</div><div class="readout-val" id="l2-class-val">良导体</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="串联灯泡状态" data-en="Bulb Status">串联灯泡状态</div><div class="readout-val" id="l2-bulb-val">明亮发光</div></div>
+            </div>
+            <div class="science-note cyan" id="l2-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 3 -->
+    <section id="lab3" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="🧲 实验室 3：电场与电场线实验室 (L4)" data-en="🧲 Lab 3: Electric Fields &amp; Field Patterns (L4)">🧲 实验室 3：电场与电场线实验室 (L4)</div>
+        <div class="card-sub" data-zh="电场线方向定义为【正试探电荷受力方向（正出负入 + → −）】。点击或拖拽画布上的试探电荷，观察实时受力矢量 F！" data-en="Field lines point in the direction of force on a POSITIVE test charge (+ to −). Drag the test charge to inspect force vector F!">电场线方向定义为【正试探电荷受力方向（正出负入 + → −）】。点击或拖拽画布上的试探电荷，观察实时受力矢量 F！</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab3" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="ctrl-group">
+              <label data-zh="选择电场构型 (Field Pattern)" data-en="Select Electric Field Pattern">选择电场构型 (Field Pattern)</label>
+              <select onchange="setLab3Pattern(this.value)">
+                <option value="single_pos">孤立正电荷 (+) — 径向向外辐射</option>
+                <option value="single_neg">孤立负电荷 (−) — 径向向内汇聚</option>
+                <option value="dipole">异种电荷偶极子 (+ 与 − 相吸)</option>
+                <option value="like_pos">同种正电荷排斥 (+ 与 + 相斥)</option>
+                <option value="plates">平行板匀强电场 (平行等距 + → −)</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label data-zh="切换可拖拽试探电荷电性" data-en="Test Charge Polarity (Draggable)">切换可拖拽试探电荷电性</label>
+              <div class="btn-row">
+                <button class="sim-btn active" id="l3-test-pos" onclick="setLab3TestSign(1)" data-zh="🟠 正试探电荷 (+q，顺电场线受力)" data-en="🟠 Positive (+q, WITH field)">🟠 正试探电荷 (+q，顺电场线受力)</button>
+                <button class="sim-btn" id="l3-test-neg" onclick="setLab3TestSign(-1)" data-zh="🟣 负电子 (−e，逆电场线受力)" data-en="🟣 Electron (−e, AGAINST field)">🟣 负电子 (−e，逆电场线受力)</button>
+              </div>
+            </div>
+            <div class="science-note green" data-zh="📐 考纲三铁律：① 电场线永不相交；② 线越密电场越强（导体尖端最强）；③ 平行板间为匀强电场，平行等间距由正极板指向负极板。" data-en="📐 3 Exam Rules: (1) Field lines never cross; (2) Closer lines = stronger field (strongest at sharp points); (3) Parallel plates give a uniform field from + to −.">📐 考纲三铁律：① 电场线永不相交；② 线越密电场越强（导体尖端最强）；③ 平行板间为匀强电场，平行等间距由正极板指向负极板。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 4 -->
+    <section id="lab4" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="⚡ 实验室 4：电流与电荷流计算台 I = Q / t (L5)" data-en="⚡ Lab 4: Electric Current &amp; Charge Flow I = Q / t (L5)">⚡ 实验室 4：电流与电荷流计算台 I = Q / t (L5)</div>
+        <div class="card-sub" data-zh="严格使用国际单位 C = A · s（分钟必须先 ×60 化为秒！）。一键切换传统电流 (+ → −) 与真实自由电子流向 (− → +)。" data-en="Strictly use SI units C = A · s (always convert minutes to seconds!). Toggle conventional current (+ → −) vs electron flow (− → +).">严格使用国际单位 C = A · s（分钟必须先 ×60 化为秒！）。一键切换传统电流 (+ → −) 与真实自由电子流向 (− → +)。</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab4" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="ctrl-group">
+              <label><span data-zh="电荷量 Q (Coulombs)" data-en="Charge Q (Coulombs)">电荷量 Q (Coulombs)</span><span id="l4-q-val">120 C</span></label>
+              <input type="range" id="l4-q-slider" min="10" max="600" step="10" value="120" oninput="updateLab4()">
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="通电时间 t" data-en="Time t">通电时间 t</span><span id="l4-t-val">60 s</span></label>
+              <input type="range" id="l4-t-slider" min="1" max="120" step="1" value="60" oninput="updateLab4()">
+              <select id="l4-t-unit" onchange="updateLab4()" style="margin-top:0.4rem;">
+                <option value="s">单位：秒 (seconds, s)</option>
+                <option value="min">单位：分钟 (minutes → 自动 ×60 化为秒!)</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button class="sim-btn active" id="l4-mode-elec" onclick="setLab4FlowMode('electron')" data-zh="🔵 真实电子流向 (− → +)" data-en="🔵 Electron Flow (− → +)">🔵 真实电子流向 (− → +)</button>
+              <button class="sim-btn" id="l4-mode-conv" onclick="setLab4FlowMode('conventional')" data-zh="🟡 传统电流方向 (+ → −)" data-en="🟡 Conventional (+ → −)">🟡 传统电流方向 (+ → −)</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-card"><div class="readout-label" data-zh="电流 I = Q / t" data-en="Current I = Q / t">电流 I = Q / t</div><div class="readout-val" id="l4-i-out">2.00 A</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="换算标准秒数 (s)" data-en="SI Time (s)">换算标准秒数 (s)</div><div class="readout-val" id="l4-sec-out">60 s</div></div>
+              <div class="readout-card" style="grid-column:span 2;"><div class="readout-label" data-zh="通过电子总数 (1 C ≈ 6.24×10¹⁸ e⁻)" data-en="Total Electrons (1 C ≈ 6.24×10¹⁸ e⁻)">通过电子总数 (1 C ≈ 6.24×10¹⁸ e⁻)</div><div class="readout-val" id="l4-e-out">7.49e+20</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="eco-footer">
+      <div style="font-weight:800;font-size:0.98rem;" data-zh="🚀 进阶延伸：直达主母舰 IGCSE 0625 物理电学深度精讲" data-en="🚀 Next Level: IGCSE 0625 Physics Master Lessons">🚀 进阶延伸：直达主母舰 IGCSE 0625 物理电学深度精讲</div>
+      <div class="eco-links">
+        <a href="https://www.igcse.xyz/lesson/0625/4-2-1-electric-charge" target="_blank" rel="noopener" class="eco-link-btn">⚡ IGCSE 0625 · 4.2.1 Electric Charge &amp; Fields ↗</a>
+        <a href="https://www.igcse.xyz/lesson/0625/4-2-current-power" target="_blank" rel="noopener" class="eco-link-btn alt">🔋 IGCSE 0625 · 4.2 Current, Voltage &amp; Power ↗</a>
+        <a href="../g8_phys_exam_rush.html" class="eco-link-btn" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">📝 立即前往物理 U3 65 题刷题与 25 分钟阶段卷 →</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

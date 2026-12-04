@@ -202,6 +202,31 @@ function runStaticRegressionAssertions() {
   const chemRushJs = fs.readFileSync(path.resolve(__dirname, 'g8_chem_exam_rush.js'), 'utf-8');
   assert.ok(chemRushHtml.includes("setWbFilter('baseline'") && chemRushJs.includes("currentWbFilter === 'baseline'"), 'Tab 3 must support baseline filter');
   console.log('  ✓ Tab 1 Card 6 + 19 PPT diagram hub links, Tab 3 baseline filter & bank >= 205 verified');
+
+  // 11. Physics Unit 3: electricity/ interactive lab, g8_phys_exam_rush.html, homepage links, and 60+ unique bank
+  const elecHtmlPath = path.resolve(__dirname, 'electricity/index.html');
+  const physRushPath = path.resolve(__dirname, 'g8_phys_exam_rush.html');
+  const elecJsPath = path.resolve(__dirname, 'electricity/app.js');
+  const elecCssPath = path.resolve(__dirname, 'electricity/style.css');
+  assert.ok(fs.existsSync(elecHtmlPath) && fs.existsSync(physRushPath), 'Missing electricity/index.html or g8_phys_exam_rush.html');
+  for (const [label, absP] of [['electricity/index.html', elecHtmlPath], ['g8_phys_exam_rush.html', physRushPath]]) {
+    const h = fs.readFileSync(absP, 'utf-8');
+    assert.ok(h.includes(NAV_JS_URL) && h.includes(NAV_CSS_URL), `${label} must mount canonical www ecosystem-nav`);
+    assert.ok(/<igcse-nav\b[^>]*\bactive="sky"[^>]*\bsticky\b[^>]*>/.test(h), `${label} must include <igcse-nav active="sky" sticky>`);
+  }
+  const elecJs = fs.readFileSync(elecJsPath, 'utf-8');
+  assert.ok(elecJs.includes('devicePixelRatio') && elecJs.includes('cancelAnimationFrame') && elecJs.includes('visibilitychange'), 'electricity/app.js must enforce HiDPI & RAF lifecycle');
+  const elecCss = fs.readFileSync(elecCssPath, 'utf-8');
+  assert.ok(/top:\s*52px/.test(elecCss) && /z-index:\s*100000/.test(elecCss), 'electricity/style.css must enforce top:52px & z-index:100000');
+  const physRushHtml = fs.readFileSync(physRushPath, 'utf-8');
+  assert.ok(physRushHtml.includes('@media print') && /z-index:\s*100000/.test(physRushHtml), 'g8_phys_exam_rush.html must include @media print & z-index:100000');
+  assert.ok(indexHtml.includes('href="electricity/"') && indexHtml.includes('href="g8_phys_exam_rush.html"'), 'index.html must mount electricity/ and g8_phys_exam_rush.html links');
+
+  const physBank = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'g8_physics_u3_exercises.json'), 'utf-8'));
+  assert.ok(physBank.length >= 60, `Physics U3 bank must have >= 60 items, got ${physBank.length}`);
+  const globalIds = [...chemBank, ...bioP1, ...bioP2, ...physBank].map(x => x.id);
+  assert.strictEqual(new Set(globalIds).size, globalIds.length, 'Global Bio+Chem+Phys IDs must be 100% unique');
+  console.log(`  ✓ Physics U3 verified (electricity/ HiDPI+RAF, g8_phys_exam_rush.html print+nav, ${physBank.length} items, ${globalIds.length} unique global IDs)`);
 }
 
 function loadPlaywrightOrNull() {

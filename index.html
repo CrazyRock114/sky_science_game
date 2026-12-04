@@ -229,6 +229,12 @@
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.25);
     }
+    .subj-pill-btn.active[data-subj="phys"] {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.35) 0%, rgba(56, 189, 248, 0.35) 100%);
+      border-color: rgba(250, 204, 21, 0.8);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+    }
     .subj-pill-btn.active[data-subj="chem"] {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.35) 0%, rgba(6, 182, 212, 0.35) 100%);
       border-color: rgba(16, 185, 129, 0.75);
@@ -1426,6 +1432,8 @@
         <a href="reactivity/" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(239, 68, 68, 0.25) 0%, rgba(245, 158, 11, 0.25) 100%); border:1px solid rgba(245, 158, 11, 0.45); color:#fef08a;">⚗️ 金属活动性实验</a>
         <a href="inquiry/" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(56, 189, 248, 0.25) 100%); border:1px solid rgba(56, 189, 248, 0.45); color:#bae6fd;">🔬 G8 深度探究</a>
         <a href="g8_chem_exam_rush.html" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%); border:1px solid rgba(110, 231, 183, 0.55); color:#d1fae5;">🧪 化学考前冲刺卷</a>
+        <a href="electricity/" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(250, 204, 21, 0.28) 0%, rgba(56, 189, 248, 0.28) 100%); border:1px solid rgba(250, 204, 21, 0.55); color:#fef08a;">⚡ 电学互动实验</a>
+        <a href="g8_phys_exam_rush.html" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(59, 130, 246, 0.32) 0%, rgba(139, 92, 246, 0.32) 100%); border:1px solid rgba(147, 197, 253, 0.6); color:#e0f2fe;">⚡ 物理U3冲刺</a>
         <button class="sound-toggle off" id="sound-toggle" title="iOS 移动端需要先点这里解锁声音" style="position:static; margin:0; padding:0.3rem 0.75rem; font-size:0.8rem;">🔇 开启声音</button>
       </div>
     </div>
@@ -1445,9 +1453,10 @@
     <!-- ================ Global Unit Selector (hidden on Home) ================ -->
     <div class="unit-bar hidden" id="unit-bar">
       <div class="subject-filter-group" id="unit-bar-subject-filter">
-        <button class="subj-pill-btn active" data-subj="chem" onclick="setSubjectFilter('chem')">⚗️ 化学酸和碱 (L34-L39)</button>
+        <button class="subj-pill-btn active" data-subj="phys" onclick="setSubjectFilter('phys')">⚡ 物理电学 (L40-L45)</button>
+        <button class="subj-pill-btn" data-subj="chem" onclick="setSubjectFilter('chem')">⚗️ 化学酸和碱 (L34-L39)</button>
         <button class="subj-pill-btn" data-subj="bio" onclick="setSubjectFilter('bio')">🧬 生物生理学 (L01-L33)</button>
-        <button class="subj-pill-btn" data-subj="all" onclick="setSubjectFilter('all')">🧪 全部单元 (All 39)</button>
+        <button class="subj-pill-btn" data-subj="all" onclick="setSubjectFilter('all')">🧪 全部单元 (All 45)</button>
       </div>
       <div class="unit-bar-select-row">
         <label>📚 单元:</label>
@@ -1460,16 +1469,17 @@
     <section id="home" class="game active">
       <div class="panel welcome">
         <h2>欢迎来到 Sky 的科学单词实验室 🚀</h2>
-        <p>6 个单词游戏，39 个单元（G8 化学酸碱 L34~L39 + 生物生理学 L01~L33，共 247 个核心科学词汇），助你全面攻克 IGCSE 科学词汇与拼写陷阱！选择单元后点击下方卡片开启挑战 🚀</p>
+        <p>6 个单词游戏，45 个单元（G8 物理电学 L40~L45 + 化学酸碱 L34~L39 + 生物生理学 L01~L33，共 291 个核心科学词汇），助你全面攻克 IGCSE 科学词汇与拼写陷阱！选择单元后点击下方卡片开启挑战 🚀</p>
         <div class="home-unit-hub">
           <div class="home-hub-header">
             <span class="hub-label">🎯 当前特训专题与单元：</span>
             <span class="hub-badge" id="home-hub-badge">⚗️ G8 化学第二单元 (当前进行中)</span>
           </div>
           <div class="subject-filter-group" id="home-subject-filter">
-            <button class="subj-pill-btn active" data-subj="chem" onclick="setSubjectFilter('chem')">⚗️ 化学酸和碱 (L34-L39 · 当前进行中)</button>
+            <button class="subj-pill-btn active" data-subj="phys" onclick="setSubjectFilter('phys')">⚡ 物理电学 (L40-L45 · 本周新课)</button>
+            <button class="subj-pill-btn" data-subj="chem" onclick="setSubjectFilter('chem')">⚗️ 化学酸和碱 (L34-L39)</button>
             <button class="subj-pill-btn" data-subj="bio" onclick="setSubjectFilter('bio')">🧬 生物生理学 (L01-L33)</button>
-            <button class="subj-pill-btn" data-subj="all" onclick="setSubjectFilter('all')">🧪 全部单元 (All 39)</button>
+            <button class="subj-pill-btn" data-subj="all" onclick="setSubjectFilter('all')">🧪 全部单元 (All 45)</button>
           </div>
           <div class="home-unit-selector-row">
             <label style="font-weight:700; color:var(--text); font-size:0.9rem;">选择攻坚单元:</label>
@@ -2781,7 +2791,195 @@
             accept: ["rough titre", "rough titer"] }
         ]
       },
-      L39: { name: 'Unit 2 Chemistry Review (Acids & Bases Comprehensive)', mode: 'review', sourceUnits: ["L34", "L35", "L36", "L37", "L38"] }
+      L39: { name: 'Unit 2 Chemistry Review (Acids & Bases Comprehensive)', mode: 'review', sourceUnits: ["L34", "L35", "L36", "L37", "L38"] },
+      L40: {
+        name: 'Static Electricity & Electric Fields',
+        words: [
+          { en: "charge", zh: "电荷 (正电荷与负电荷)", phonetic: "/tʃɑːrdʒ/",
+            hint: "物质在电场中受力的基本属性，分正电 (+) 与负电 (-)。例句: Rubbing a balloon on your hair can transfer charge.",
+            accept: ["charge", "electric charge", "charges"] },
+          { en: "static electricity", zh: "静电 (摩擦积累的表面电荷)", phonetic: "/ˈstætɪk ɪˌlekˈtrɪsəti/",
+            hint: "由摩擦或接触在物体表面积累的静止电荷。例句: Static electricity can make your hair stand up.",
+            accept: ["static electricity", "static"] },
+          { en: "electrons", zh: "电子 (带负电、摩擦唯一转移粒子)", phonetic: "/ɪˈlektrɒnz/",
+            hint: "绕原子核运动的带负电亚原子粒子，可移动产生静电或电流。**陷阱**: 摩擦起电只转移电子，质子绝不移动！",
+            accept: ["electrons", "electron"] },
+          { en: "attract", zh: "吸引 (异种电荷相吸)", phonetic: "/əˈtrækt/",
+            hint: "带有相反电荷或相反磁极的物体相互拉近。例句: Opposite charges attract each other.",
+            accept: ["attract", "attraction"] },
+          { en: "repel", zh: "排斥 (同种电荷相斥)", phonetic: "/rɪˈpel/",
+            hint: "带有相同电荷或相同磁极的物体相互推开。例句: Like charges repel each other.",
+            accept: ["repel", "repulsion"] },
+          { en: "electric field", zh: "电场 (电荷周围受力的区域)", phonetic: "/ɪˈlektrɪk fiːld/",
+            hint: "带电物体周围对其他带电体施力的区域，电场线由正出向负入。例句: The electric field around a charged balloon attracts paper.",
+            accept: ["electric field", "electric fields"] },
+          { en: "conductor", zh: "导体 (含自由电子，易导电)", phonetic: "/kənˈdʌktər/",
+            hint: "容易让电流通过的材料（如铜、铝、石墨）。**陷阱**: 结尾是 -or 不是 -er",
+            accept: ["conductor", "conductors"] },
+          { en: "insulator", zh: "绝缘体 (电子被紧束缚，难导电)", phonetic: "/ˈɪnsjʊleɪtər/",
+            hint: "不容易让电流通过的材料（如塑料、橡胶、玻璃）。**陷阱**: 结尾是 -or 不是 -er",
+            accept: ["insulator", "insulators"] }
+        ]
+      },
+      L41: {
+        name: 'Electric Current, Charge Flow & Ammeters',
+        words: [
+          { en: "current", zh: "电流 (电荷流动速率 I = Q/t)", phonetic: "/ˈkʌrənt/",
+            hint: "电荷在导体中的流动速率，单位安培 (A)。**陷阱**: 双写 r (cu**rr**ent)",
+            accept: ["current", "electric current"] },
+          { en: "conventional current", zh: "传统电流 (正极流向负极)", phonetic: "/kənˈvenʃənl ˈkʌrənt/",
+            hint: "约定从电池正极流向负极的电流方向（与真实电子流向相反）。例句: Conventional current flows from positive to negative.",
+            accept: ["conventional current"] },
+          { en: "ampere", zh: "安培 (A，电流国际单位)", phonetic: "/ˈæmpeər/",
+            hint: "电流单位 (A)，1 A = 1 C/s。例句: A typical LED uses about 0.02 amperes.",
+            accept: ["ampere", "ampere (A)", "amps", "amp"] },
+          { en: "coulomb", zh: "库仑 (C，电荷量国际单位)", phonetic: "/ˈkuːlɒm/",
+            hint: "电荷量单位 (C)，1 C = 1 A 电流持续 1 s 传递的电荷。**陷阱**: 结尾不发音的 b (coulom**b**)",
+            accept: ["coulomb", "coulomb (C)", "coulombs"] },
+          { en: "ammeter", zh: "电流表 (必须串联接入电路)", phonetic: "/ˈæmiːtər/",
+            hint: "串联在电路中测量电流大小的仪表。**陷阱**: 双写 m (a**mm**eter)",
+            accept: ["ammeter", "ammeters"] },
+          { en: "direct current", zh: "直流电 (DC，单向流动)", phonetic: "/daɪˈrekt ˈkʌrənt/",
+            hint: "只沿一个方向流动的电流，由电池提供。例句: Batteries supply direct current to torches and phones.",
+            accept: ["direct current", "direct current (DC)", "dc"] },
+          { en: "alternating current", zh: "交流电 (AC，定期反转方向)", phonetic: "/ˈɔːltərneɪtɪŋ ˈkʌrənt/",
+            hint: "方向定期来回反转的电流，用于家庭市电供应。例句: Mains electricity uses alternating current.",
+            accept: ["alternating current", "alternating current (AC)", "ac"] },
+          { en: "wire", zh: "导线 (带绝缘皮的金属细丝)", phonetic: "/waɪər/",
+            hint: "用于在电路元件间传输电流的铜金属丝，外包塑料绝缘皮。例句: Copper wires connect the battery to the bulb.",
+            accept: ["wire", "wire / lead", "lead", "wires"] },
+          { en: "crocodile clip", zh: "鳄鱼夹 (实验临时导电夹)", phonetic: "/ˈkrɒkədaɪl klɪp/",
+            hint: "用于实验电路临时连接的弹簧金属夹。例句: We used crocodile clips to connect wires to the battery.",
+            accept: ["crocodile clip", "crocodile clips"] }
+        ]
+      },
+      L42: {
+        name: 'Circuits, Cells & Potential Difference',
+        words: [
+          { en: "circuit", zh: "电路 (闭合导电回路)", phonetic: "/ˈsɜːrkɪt/",
+            hint: "允许电流持续流动的闭合导电回路。**陷阱**: cir-c**ui**-t，不要漏写 u",
+            accept: ["circuit", "circuits"] },
+          { en: "complete circuit", zh: "闭合电路 (无断口通路)", phonetic: "/kəmˈpliːt ˈsɜːrkɪt/",
+            hint: "没有断开缺口、允许电流持续流动的电路。例句: The bulb will only light up if there is a complete circuit.",
+            accept: ["complete circuit", "closed circuit", "complete circuit / closed circuit"] },
+          { en: "circuit diagram", zh: "电路图 (标准元件符号简图)", phonetic: "/ˈsɜːrkɪt ˈdaɪəɡræm/",
+            hint: "用国际标准符号绘制的电路简化图。例句: We use circuit diagrams to plan electrical circuits.",
+            accept: ["circuit diagram", "circuit diagrams"] },
+          { en: "components", zh: "电路元件 (电池/灯泡/开关等)", phonetic: "/kəmˈpoʊnənts/",
+            hint: "电路中的各个独立器件，如电池、开关、灯泡和电阻。**陷阱**: com-po-nents",
+            accept: ["components", "component"] },
+          { en: "cell", zh: "单节电池 / 原电池", phonetic: "/sel/",
+            hint: "将化学能转化为电能以推动电流的单个装置，含正负极。例句: A cell has a positive and a negative terminal.",
+            accept: ["cell", "cells"] },
+          { en: "battery", zh: "电池组 (两节及以上串联电池)", phonetic: "/ˈbætəri/",
+            hint: "两个或更多单节电池连接在一起提供电能。**陷阱**: 双写 t (ba**tt**ery)",
+            accept: ["battery", "batteries"] },
+          { en: "voltage", zh: "电压 (单位电荷能量/电推动力)", phonetic: "/ˈvoʊltɪdʒ/",
+            hint: "推动电子在电路中流动的电压力，单位伏特 (V)。例句: Increasing the voltage increases the current.",
+            accept: ["voltage"] },
+          { en: "potential difference", zh: "电势差 (两点间电压差)", phonetic: "/pəˈtenʃl ˈdɪfrəns/",
+            hint: "电路中两点之间的电压差，驱动电流流过元件。例句: A potential difference of 3 V drives current through this LED.",
+            accept: ["potential difference", "p.d.", "pd"] },
+          { en: "electromotive force", zh: "电动势 (EMF，电源总电压)", phonetic: "/ɪˌlektroʊˈmoʊtɪv fɔːrs/",
+            hint: "电源（电池或电池组）提供的总电压。例句: The electromotive force of this battery is 9 volts.",
+            accept: ["electromotive force", "electromotive force (EMF)", "emf"] }
+        ]
+      },
+      L43: {
+        name: "Resistance, Ohm's Law & Circuit Types",
+        words: [
+          { en: "volt", zh: "伏特 (V，电压与电势差单位)", phonetic: "/voʊlt/",
+            hint: "测量电压或电势差的国际单位 (V)。例句: This battery provides a voltage of 1.5 volts.",
+            accept: ["volt", "volt (V)", "volts"] },
+          { en: "voltmeter", zh: "电压表 (必须并联在元件两端)", phonetic: "/ˈvoʊltmiːtər/",
+            hint: "并联在元件两端测量电压的仪表。**考点**: 电流表串联，电压表并联！",
+            accept: ["voltmeter", "voltmeters"] },
+          { en: "resistance", zh: "电阻 (阻碍电流的程度，单位 Ω)", phonetic: "/rɪˈzɪstəns/",
+            hint: "衡量电流通过材料难易程度的物理量，单位欧姆 (Ω)。**陷阱**: 结尾 -ance 不是 -ence",
+            accept: ["resistance"] },
+          { en: "ohm", zh: "欧姆 (Ω，电阻国际单位)", phonetic: "/oʊm/",
+            hint: "电阻的国际单位 (Ω)。例句: A resistor of 10 ohms limits the current.",
+            accept: ["ohm", "ohm (Ω)", "ohms"] },
+          { en: "ohm's law", zh: "欧姆定律 (恒温下 I 与 V 成正比)", phonetic: "/oʊmz lɔː/",
+            hint: "温度不变时，通过定值电阻的电流与两端电压成正比 (V = IR)。例句: Doubling the voltage doubles the current.",
+            accept: ["ohm's law", "ohms law"] },
+          { en: "resistor", zh: "定值电阻器 (限流元件)", phonetic: "/rɪˈzɪstər/",
+            hint: "在电路中提供特定电阻值、限制电流的元件。**陷阱**: 结尾 -or",
+            accept: ["resistor", "resistors"] },
+          { en: "variable resistor", zh: "可变电阻器 (调节电流电压)", phonetic: "/ˈveəriəbl rɪˈzɪstər/",
+            hint: "阻值可调的电阻器，用于调节风扇转速或灯泡亮度。",
+            accept: ["variable resistor", "variable resistors"] },
+          { en: "rheostat", zh: "滑动变阻器 (调阻控流器件)", phonetic: "/ˈriːəstæt/",
+            hint: "通过改变电阻来控制电路电流的变阻器。**陷阱**: 开头 rh- (r**h**eostat)",
+            accept: ["rheostat", "rheostats"] },
+          { en: "series circuit", zh: "串联电路 (单通路首尾相连)", phonetic: "/ˈsɪəriːz ˈsɜːrkɪt/",
+            hint: "元件首尾相连形成单一回路，一灯损坏全灯熄灭。",
+            accept: ["series circuit", "series"] }
+        ]
+      },
+      L44: {
+        name: 'Parallel Circuits, Power & Electrical Safety',
+        words: [
+          { en: "parallel circuit", zh: "并联电路 (多支路分流)", phonetic: "/ˈpærəlel ˈsɜːrkɪt/",
+            hint: "元件接在不同分支上，各支路独立工作。**陷阱**: pa-ra-**ll**-el 双写 l",
+            accept: ["parallel circuit", "parallel"] },
+          { en: "junction", zh: "电路连接点 / 节点", phonetic: "/ˈdʒʌŋkʃən/",
+            hint: "电路中两条或多条导线交汇分流的点。例句: The junction connects three wires together.",
+            accept: ["junction", "junctions"] },
+          { en: "bulb", zh: "灯泡 (电能转光能与热能)", phonetic: "/bʌlb/",
+            hint: "电流通过时发光的器件。例句: The bulb lights up when the circuit is complete.",
+            accept: ["bulb", "lamp", "bulb / lamp"] },
+          { en: "diode", zh: "二极管 (只允许电流单向导通)", phonetic: "/ˈdaɪoʊd/",
+            hint: "只允许电流单向流动的元件，可防止反向电流损坏电路。",
+            accept: ["diode", "diodes"] },
+          { en: "light emitting diode", zh: "发光二极管 (LED，正向发光)", phonetic: "/laɪt ɪˈmɪtɪŋ ˈdaɪoʊd/",
+            hint: "正向导通时高效发光的二极管，常用作指示灯。",
+            accept: ["light emitting diode", "light emitting diode (LED)", "led"] },
+          { en: "motor", zh: "电动机 (电能转化为动能)", phonetic: "/ˈmoʊtər/",
+            hint: "将电能转化为机械动能的元件。例句: The motor spins when current flows through it.",
+            accept: ["motor", "electric motor"] },
+          { en: "potential divider", zh: "分压器 (电阻串联分配电压)", phonetic: "/pəˈtenʃl dɪˈvaɪdər/",
+            hint: "使用两个电阻串联分配电压以提供较低电压的电路。",
+            accept: ["potential divider"] },
+          { en: "relay circuit", zh: "继电器电路 (小电流控大电流)", phonetic: "/ˈriːleɪ ˈsɜːrkɪt/",
+            hint: "利用电磁铁以小电流控制大电流开关通断的安全电路。",
+            accept: ["relay circuit", "relay"] },
+          { en: "electrical power", zh: "电功率 (电能传递速率，单位 W)", phonetic: "/ɪˈlektrɪkl ˈpaʊər/",
+            hint: "每秒传递电能的速率 (P = IV)，单位瓦特 (W)。例句: A 60 W bulb transfers 60 J every second.",
+            accept: ["electrical power", "power"] },
+          { en: "watt", zh: "瓦特 (W，功率国际单位)", phonetic: "/wɒt/",
+            hint: "电功率单位，1 W = 1 J/s。例句: A 100-watt bulb uses 100 joules every second.",
+            accept: ["watt", "watt (W)", "watts"] },
+          { en: "joule", zh: "焦耳 (J，能量国际单位)", phonetic: "/dʒuːl/",
+            hint: "能量的国际测量单位 (J)。**陷阱**: j-o-u-l-e",
+            accept: ["joule", "joule (J)", "joules"] },
+          { en: "kilowatt hour", zh: "千瓦时 (kWh，电费计费单位)", phonetic: "/ˈkɪləwɒt aʊər/",
+            hint: "1 千瓦电器工作 1 小时消耗的能量，用于家庭电费计量。",
+            accept: ["kilowatt hour", "kilowatt hour (kWh)", "kwh"] },
+          { en: "energy transfer", zh: "能量转换 (电能转光热声动能)", phonetic: "/ˈenərdʒi ˈtrænsfɜːr/",
+            hint: "电能从电源传递到元件并转化为光、热、声或动能的过程。",
+            accept: ["energy transfer", "energy transfer (electrical)"] },
+          { en: "efficiency", zh: "效率 (有用输出能量占比)", phonetic: "/ɪˈfɪʃənsi/",
+            hint: "输入的电能中转化为有用输出能量的比例。**陷阱**: 双写 f (e**ff**iciency)",
+            accept: ["efficiency"] },
+          { en: "fuse", zh: "保险丝 (过流熔断保护电路)", phonetic: "/fjuːz/",
+            hint: "内含细金属丝，电流超安全值时熔断断开电路的安全器件。",
+            accept: ["fuse", "fuses"] },
+          { en: "circuit breaker", zh: "断路器 (过流自动跳闸开关)", phonetic: "/ˈsɜːrkɪt ˈbreɪkər/",
+            hint: "电流过大时自动断开电路且可复位的安全装置。",
+            accept: ["circuit breaker", "circuit breakers"] },
+          { en: "rccb", zh: "漏电保护开关 (检测火零线电流差)", phonetic: "/ˌɑːr siː siː ˈbiː/",
+            hint: "Residual Current Circuit Breaker：毫秒级检测火线与零线微小电流差并断电防触电。",
+            accept: ["rccb", "residual current circuit breaker", "residual current circuit breaker (RCCB)"] },
+          { en: "earth", zh: "接地 / 地线 (金属外壳防触电)", phonetic: "/ɜːrθ/",
+            hint: "将电器金属外壳连接大地，为漏电提供安全通路防触电。",
+            accept: ["earth", "earth wire", "ground"] },
+          { en: "plug", zh: "三脚插头 (火线/零线/地线)", phonetic: "/plʌɡ/",
+            hint: "带有火线 (live)、零线 (neutral) 和地线 (earth) 金属插脚的市电连接器。",
+            accept: ["plug", "three-pin plug", "3-pin plug"] }
+        ]
+      },
+      L45: { name: 'Unit 3 Physics Review (Electricity Comprehensive)', mode: 'review', sourceUnits: ["L40", "L41", "L42", "L43", "L44"] }
     };
 
     // 学科分类与当前活跃单元 (默认进入化学时态 L34)
@@ -2793,6 +2991,7 @@
 
     function getUnitSubject(unitId) {
       const num = parseInt((unitId || '').replace(/\D/g, ''), 10);
+      if (num >= 40) return 'phys';
       return (num >= 34 && num <= 39) ? 'chem' : 'bio';
     }
     function getUnitConfig() {
@@ -3304,26 +3503,32 @@
       });
       const badge = $('home-hub-badge');
       if (badge) {
-        if (currentSubjectFilter === 'chem') {
-          badge.textContent = '⚗️ G8 化学第二单元 (当前进行中)';
+        if (currentSubjectFilter === 'phys') {
+          badge.textContent = '⚡ G8 物理第三单元·电学 (本周新课)';
+          badge.style.background = 'linear-gradient(135deg, #facc15 0%, #38bdf8 100%)';
+        } else if (currentSubjectFilter === 'chem') {
+          badge.textContent = '⚗️ G8 化学第二单元 (酸碱与盐)';
           badge.style.background = 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)';
         } else if (currentSubjectFilter === 'bio') {
           badge.textContent = '🧬 G8 生物人体生理学 (L01-L33)';
           badge.style.background = 'linear-gradient(135deg, #38bdf8 0%, #6366f1 100%)';
         } else {
-          badge.textContent = '🧪 全科学 39 单元全景大练兵';
+          badge.textContent = '🧪 全科学 45 单元全景大练兵';
           badge.style.background = 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)';
         }
       }
     }
 
     function setSubjectFilter(subj) {
-      if (!['chem', 'bio', 'all'].includes(subj)) subj = 'chem';
+      if (!['phys', 'chem', 'bio', 'all'].includes(subj)) subj = 'phys';
       currentSubjectFilter = subj;
       localStorage.setItem('sky_science_subject_filter', subj);
 
       const curSubj = getUnitSubject(activeUnit);
-      if (subj === 'chem' && curSubj !== 'chem') {
+      if (subj === 'phys' && curSubj !== 'phys') {
+        activeUnit = 'L40';
+        localStorage.setItem('sky_active_unit', activeUnit);
+      } else if (subj === 'chem' && curSubj !== 'chem') {
         activeUnit = 'L34';
         localStorage.setItem('sky_active_unit', activeUnit);
       } else if (subj === 'bio' && curSubj !== 'bio') {
@@ -3341,18 +3546,26 @@
       const selHome = $('home-unit-select');
       const selects = [selGlobal, selHome].filter(Boolean);
 
+      const physUnits = [];
       const chemUnits = [];
       const bioUnits = [];
       Object.keys(UNITS).forEach(id => {
-        if (getUnitSubject(id) === 'chem') chemUnits.push(id);
+        const s = getUnitSubject(id);
+        if (s === 'phys') physUnits.push(id);
+        else if (s === 'chem') chemUnits.push(id);
         else bioUnits.push(id);
       });
 
       selects.forEach(sel => {
         sel.innerHTML = '';
         if (currentSubjectFilter === 'all') {
+          const grpPhys = document.createElement('optgroup');
+          grpPhys.label = '⚡ 物理电学 (L40-L45 · 本周新课)';
+          physUnits.forEach(id => grpPhys.appendChild(createUnitOption(id)));
+          sel.appendChild(grpPhys);
+
           const grpChem = document.createElement('optgroup');
-          grpChem.label = '⚗️ 化学酸和碱 (L34-L39 · 当前核心专题)';
+          grpChem.label = '⚗️ 化学酸和碱 (L34-L39)';
           chemUnits.forEach(id => grpChem.appendChild(createUnitOption(id)));
           sel.appendChild(grpChem);
 
@@ -3360,6 +3573,8 @@
           grpBio.label = '🧬 生物人体生理学 (L01-L33)';
           bioUnits.forEach(id => grpBio.appendChild(createUnitOption(id)));
           sel.appendChild(grpBio);
+        } else if (currentSubjectFilter === 'phys') {
+          physUnits.forEach(id => sel.appendChild(createUnitOption(id)));
         } else if (currentSubjectFilter === 'chem') {
           chemUnits.forEach(id => sel.appendChild(createUnitOption(id)));
         } else {

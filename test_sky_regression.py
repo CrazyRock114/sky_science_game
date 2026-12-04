@@ -241,5 +241,72 @@ class TestSkyRegressionVaccines(unittest.TestCase):
         self.assertEqual(div_opens, div_closes, f"Unbalanced <div> tags: opens={div_opens}, closes={div_closes}")
 
 
+    def test_physics_u3_electricity_lab_rush_html_and_vocab(self):
+        for rel in ("electricity/index.html", "g8_phys_exam_rush.html"):
+            p = ROOT / rel
+            self.assertTrue(p.exists(), f"Missing {rel}")
+            html = p.read_text(encoding="utf-8")
+            self.assertIn(f"{CANONICAL_HOST}/ecosystem-nav.js", html)
+            self.assertIn(f"{CANONICAL_HOST}/ecosystem-nav.css", html)
+            self.assertRegex(html, r'<igcse-nav\b[^>]*\bactive="sky"[^>]*\bsticky\b[^>]*>')
+            broken = [
+                (i, line) for i, line in enumerate(html.splitlines(), 1)
+                if re.search(r"</[a-zA-Z0-9-]+\s*$", line)
+            ]
+            self.assertEqual(broken, [], f"Truncated closing tag in {rel}: {broken}")
+            self.assertEqual(
+                len(re.findall(r"<div\b", html)),
+                len(re.findall(r"</div>", html)),
+                f"Unbalanced <div> tags in {rel}",
+            )
+
+        elec_js = (ROOT / "electricity" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("Math.min(window.devicePixelRatio || 1, 2)", elec_js)
+        self.assertIn("cancelAnimationFrame", elec_js)
+        self.assertIn("visibilitychange", elec_js)
+
+        elec_css = (ROOT / "electricity" / "style.css").read_text(encoding="utf-8")
+        self.assertRegex(elec_css, r"top:\s*52px\s*;")
+        self.assertRegex(elec_css, r"z-index:\s*100000\s*;")
+
+        phys_rush_html = (ROOT / "g8_phys_exam_rush.html").read_text(encoding="utf-8")
+        self.assertIn("@media print", phys_rush_html)
+        self.assertRegex(phys_rush_html, r"z-index:\s*100000\s*;")
+
+        index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="electricity/"', index_html)
+        self.assertIn('href="g8_phys_exam_rush.html"', index_html)
+        for ukey in ("L40:", "L41:", "L42:", "L43:", "L44:", "L45:"):
+            self.assertIn(ukey, index_html, f"index.html missing Physics vocab unit {ukey}")
+
+    def test_physics_u3_bank_quality_and_global_id_uniqueness(self):
+        phys = json.loads((ROOT / "g8_physics_u3_exercises.json").read_text(encoding="utf-8"))
+        chem = json.loads((ROOT / "g8_chemistry_u2_exercises.json").read_text(encoding="utf-8"))
+        bio1 = json.loads((ROOT / "g8_science_exercises_bilingual.json").read_text(encoding="utf-8"))
+        bio2 = json.loads((ROOT / "g8_science_part2_exercises_bilingual.json").read_text(encoding="utf-8"))
+
+        self.assertGreaterEqual(len(phys), 60)
+        all_ids = [x["id"] for x in (bio1 + bio2 + chem + phys)]
+        self.assertEqual(len(all_ids), len(set(all_ids)), "Global Bio+Chem+Phys IDs must be 100% unique")
+
+        # Verify JSON & JS 100% synced
+        phys_js_txt = (ROOT / "g8_physics_u3_exercises.js").read_text(encoding="utf-8")
+        prefix = "window.PHYSICS_U3_DATA = "
+        self.assertTrue(phys_js_txt.startswith(prefix))
+        self.assertEqual(phys, json.loads(phys_js_txt[len(prefix):].rstrip().rstrip(";")))
+
+        ph_re = re.compile(r"\{b\d+\}")
+        for item in phys:
+            for field in ("answer_en", "answer_cn", "prompt_en", "prompt_cn"):
+                val = str(item.get(field, ""))
+                self.assertTrue(val, f"Empty {field} on {item['id']}")
+                self.assertIsNone(ph_re.search(val), f"Placeholder leak on {item['id']}.{field}")
+            if item.get("game_type") == "mcq":
+                bd = item.get("options_breakdown")
+                self.assertIsInstance(bd, dict)
+                self.assertEqual(set(bd.keys()), {"A", "B", "C", "D"})
+                self.assertEqual(sum(1 for l in "ABCD" if bd[l].get("correct") is True), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
