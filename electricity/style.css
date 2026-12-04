@@ -292,3 +292,26 @@ canvas.sim-canvas {
   .sim-layout { grid-template-columns: 1fr; }
   canvas.sim-canvas { height: 300px; }
 }
+
+/* ==================== EMBEDDED CLASSROOM CARD MODE (?lab=1..8&embed=1) ==================== */
+body.embed-mode {
+  background: transparent;
+  min-height: auto;
+}
+body.embed-mode igcse-nav,
+body.embed-mode .elec-subbar,
+body.embed-mode .lab-tabs,
+body.embed-mode .eco-footer {
+  display: none !important;
+}
+body.embed-mode main {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+body.embed-mode .glass-card {
+  margin-bottom: 0;
+  border-radius: 14px;
+  box-shadow: none;
+  padding: 1rem;
+}

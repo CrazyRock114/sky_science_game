@@ -250,6 +250,29 @@ function runStaticRegressionAssertions() {
     const h = fs.readFileSync(path.resolve(__dirname, seoRel), 'utf-8');
     assert.ok(h.includes('LearningResource') && h.includes('meta name="description"'), `${seoRel} missing SEO meta or LearningResource JSON-LD`);
   }
+  // 13. Classroom Integrated Deck (electricity/lessons/) + embed mode + 12 PPT images + cross-nav links
+  const clsHtmlPath = path.resolve(__dirname, 'electricity/lessons/index.html');
+  const clsJsPath = path.resolve(__dirname, 'electricity/lessons/lessons.js');
+  assert.ok(fs.existsSync(clsHtmlPath) && fs.existsSync(clsJsPath), 'Missing electricity/lessons/index.html or lessons.js');
+  const clsHtml = fs.readFileSync(clsHtmlPath, 'utf-8');
+  assert.ok(clsHtml.includes(NAV_JS_URL) && clsHtml.includes(NAV_CSS_URL), 'electricity/lessons/index.html must mount canonical www ecosystem-nav');
+  assert.ok(/<igcse-nav\b[^>]*\bactive="sky"[^>]*\bsticky\b[^>]*>/.test(clsHtml), 'electricity/lessons/index.html must include <igcse-nav active="sky" sticky>');
+  assert.ok(clsHtml.includes('LearningResource') && clsHtml.includes('meta name="description"'), 'electricity/lessons/index.html missing SEO/JSON-LD');
+  const clsJs = fs.readFileSync(clsJsPath, 'utf-8');
+  for (const lid of ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']) {
+    assert.ok(clsJs.includes(`id: '${lid}'`), `electricity/lessons/lessons.js missing lesson ${lid}`);
+  }
+  const imgMatches = [...clsJs.matchAll(/src:\s*'(images\/[^']+)'/g)].map(m => m[1]);
+  assert.ok(imgMatches.length >= 8, `Expected >= 8 PPT images in lessons.js, got ${imgMatches.length}`);
+  for (const relImg of imgMatches) {
+    const absImg = path.resolve(__dirname, 'electricity/lessons', relImg);
+    assert.ok(fs.existsSync(absImg) && fs.statSync(absImg).size > 1000, `Missing or empty PPT image: ${relImg}`);
+  }
+  assert.ok(elecJs.includes("params.get('embed')") && elecJs.includes("params.get('lab')"), 'electricity/app.js must support embed & lab URL params');
+  assert.ok(indexHtml.includes('href="electricity/lessons/"'), 'index.html missing href="electricity/lessons/"');
+  assert.ok(elecHtml.includes('href="lessons/"'), 'electricity/index.html missing href="lessons/"');
+  assert.ok(physRushHtml.includes('href="electricity/lessons/"'), 'g8_phys_exam_rush.html missing href="electricity/lessons/"');
+  assert.ok(sitemapXml.includes('/electricity/lessons/'), 'sitemap.xml missing /electricity/lessons/');
   console.log(`  ✓ Physics U3 full suite verified (8 labs, ${physBank.length} items, ${globalIds.length} unique global IDs, Paper A=40 & Paper B=45, Reactivity bilingual, 5-page SEO + sitemap/robots)`);
 }
 

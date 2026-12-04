@@ -341,7 +341,7 @@ class TestSkyRegressionVaccines(unittest.TestCase):
         self.assertTrue((ROOT / "robots.txt").exists(), "Missing robots.txt")
         self.assertTrue((ROOT / "sitemap.xml").exists(), "Missing sitemap.xml")
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(len(re.findall(r"<url>", sitemap)), 10, "sitemap.xml must cover all 10 routes")
+        self.assertGreaterEqual(len(re.findall(r"<url>", sitemap)), 11, "sitemap.xml must cover all 11 routes")
         for rel in (
             "index.html",
             "g8_chem_exam_rush.html",
@@ -353,6 +353,52 @@ class TestSkyRegressionVaccines(unittest.TestCase):
             self.assertIn('name="description"', html, f"{rel} missing meta description")
             self.assertIn('property="og:title"', html, f"{rel} missing og:title")
             self.assertIn("LearningResource", html, f"{rel} missing LearningResource JSON-LD")
+
+
+
+    def test_electricity_classroom_lessons_deck(self):
+        cls_html_p = ROOT / "electricity" / "lessons" / "index.html"
+        cls_js_p = ROOT / "electricity" / "lessons" / "lessons.js"
+        cls_css_p = ROOT / "electricity" / "lessons" / "lessons.css"
+        self.assertTrue(cls_html_p.exists() and cls_js_p.exists() and cls_css_p.exists())
+
+        html = cls_html_p.read_text(encoding="utf-8")
+        self.assertIn(f"{CANONICAL_HOST}/ecosystem-nav.js", html)
+        self.assertIn(f"{CANONICAL_HOST}/ecosystem-nav.css", html)
+        self.assertRegex(html, r'<igcse-nav\b[^>]*\bactive="sky"[^>]*\bsticky\b[^>]*>')
+        self.assertIn("LearningResource", html)
+        self.assertIn('name="description"', html)
+        self.assertEqual(len(re.findall(r"<div\b", html)), len(re.findall(r"</div>", html)))
+        self.assertEqual(
+            [line for line in html.splitlines() if re.search(r"</[a-zA-Z0-9-]+\s*$", line)],
+            [],
+        )
+
+        css = cls_css_p.read_text(encoding="utf-8")
+        self.assertRegex(css, r"top:\s*52px\s*;")
+        self.assertRegex(css, r"z-index:\s*100000\s*;")
+
+        js = cls_js_p.read_text(encoding="utf-8")
+        for lid in ("L1", "L2", "L3", "L4", "L5", "L6"):
+            self.assertIn(f"id: '{lid}'", js)
+        imgs = re.findall(r"src:\s*'(images/[^']+)'", js)
+        self.assertGreaterEqual(len(imgs), 8)
+        for rel_img in imgs:
+            img_p = ROOT / "electricity" / "lessons" / rel_img
+            self.assertTrue(img_p.exists(), f"Missing PPT diagram: {rel_img}")
+            self.assertGreater(img_p.stat().st_size, 1000, f"Empty PPT diagram: {rel_img}")
+
+        # Zero proton-movement misconception
+        self.assertNotRegex(js.lower(), r"protons\s+(move|transfer|flow)")
+
+        # Embed mode & cross-nav links & sitemap
+        elec_js = (ROOT / "electricity" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("params.get('embed')", elec_js)
+        self.assertIn("params.get('lab')", elec_js)
+        self.assertIn('href="electricity/lessons/"', (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="lessons/"', (ROOT / "electricity" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="electricity/lessons/"', (ROOT / "g8_phys_exam_rush.html").read_text(encoding="utf-8"))
+        self.assertIn("/electricity/lessons/", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

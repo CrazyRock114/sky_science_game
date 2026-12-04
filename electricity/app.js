@@ -948,8 +948,35 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const embedParam = params.get('embed');
+    const labParam = params.get('lab');
+    const langParam = params.get('lang');
+    if (embedParam === '1' || embedParam === 'true') {
+      document.body.classList.add('embed-mode');
+    }
+    if (langParam === 'en' || langParam === 'zh') {
+      lang = langParam;
+    }
     bindLab3Pointer();
+    if (labParam) {
+      const normalized = /^lab[1-8]$/.test(labParam)
+        ? labParam
+        : (/^[1-8]$/.test(labParam) ? `lab${labParam}` : null);
+      if (normalized) {
+        activeLab = normalized;
+        document.querySelectorAll('.lab-tab').forEach((b) => b.classList.toggle('active', b.dataset.lab === normalized));
+        document.querySelectorAll('.lab-panel').forEach((p) => p.classList.toggle('active', p.id === normalized));
+      }
+    }
     applyLang();
     startAnimation();
+  });
+
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'sky-elec-lang' && (e.data.lang === 'zh' || e.data.lang === 'en')) {
+      lang = e.data.lang;
+      applyLang();
+    }
   });
 })();

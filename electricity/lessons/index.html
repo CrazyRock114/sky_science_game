@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky G8 物理 Unit 3 电学课堂一体化教学页 | Lessons 1–6 Classroom Deck</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://www.igcse.xyz/ecosystem-nav.css">
+  <link rel="stylesheet" href="lessons.css">
+  <meta name="description" content="PPT-aligned G8 Physics Unit 3 Electricity (Lessons 1–6) classroom teaching page with Starter, All/Most/Some Objectives, original PPT diagrams, embedded Canvas labs, revealable workbook tasks, and projection mode.">
+  <meta property="og:title" content="Sky G8 Physics Unit 3 Electricity Classroom Deck (Lessons 1–6)">
+  <meta property="og:description" content="PPT-aligned G8 Physics Unit 3 Electricity (Lessons 1–6) classroom teaching page with Starter, All/Most/Some Objectives, original PPT diagrams, embedded Canvas labs, revealable workbook tasks, and projection mode.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sky.igcse.xyz/electricity/lessons/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Sky G8 Physics Unit 3 Electricity Classroom Deck (Lessons 1–6)",
+  "description": "PPT-aligned G8 Physics Unit 3 Electricity (Lessons 1–6) classroom teaching page with Starter, All/Most/Some Objectives, original PPT diagrams, embedded Canvas labs, revealable workbook tasks, and projection mode.",
+  "url": "https://sky.igcse.xyz/electricity/lessons/",
+  "educationalLevel": "Grade 8 / IGCSE",
+  "inLanguage": [
+    "en",
+    "zh-CN"
+  ],
+  "learningResourceType": "Classroom Presentation & Interactive Lesson",
+  "about": "Physics (Electricity Lessons 1–6)",
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body>
+  <script src="https://www.igcse.xyz/ecosystem-nav.js" defer></script>
+  <igcse-nav active="sky" sticky></igcse-nav>
+
+  <!-- Sticky Classroom Toolbar (top: 52px) -->
+  <header class="cls-subbar">
+    <div class="cls-subbar-inner">
+      <div class="cls-left">
+        <a href="../../index.html" class="nav-pill">← <span class="cn-only">Sky 首页 / </span>Home</a>
+        <a href="../index.html" class="nav-pill gold">⚡ <span class="cn-only">8 大互动实验台 / </span>8-Lab Suite</a>
+        <a href="../../g8_phys_exam_rush.html" class="nav-pill">📝 <span class="cn-only">155 题冲刺大厅 / </span>Exam Rush</a>
+        <h1 class="cls-brand">📖 G8 Electricity · L1–L6 <span class="cn-only">课堂一体化讲义</span></h1>
+      </div>
+      <div class="cls-right">
+        <button id="btn-cls-lang" class="tool-btn" onclick="toggleClassroomLang()">🌐 双语对照 (切纯英投屏)</button>
+        <button id="btn-proj-mode" class="tool-btn" onclick="toggleProjectionMode()">🖥️ 课堂投屏模式</button>
+      </div>
+    </div>
+    <div class="cls-progress-track" aria-label="Lesson progress">
+      <div id="cls-progress-fill" class="cls-progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="cls-shell">
+    <!-- Left Linear Course Outline (PPT Slides 1–57) -->
+    <aside class="cls-sidebar" aria-label="Lessons 1–6 PPT Outline">
+      <div class="sidebar-heading">📚 PPT 57-Slide Curriculum Outline</div>
+      <div id="cls-outline-list" class="outline-list"></div>
+      <div class="future-slot">
+        <strong>🚧 Lessons 7–24 扩展槽位（已预留）</strong>
+        <span>电路符号、电压 V=W/Q、欧姆定律、串并联、分压器与三脚插头安全实验与 155 题库已上线，可由顶栏直达体验。</span>
+      </div>
+    </aside>
+
+    <!-- Main Teaching Stage -->
+    <article id="cls-stage" aria-live="polite"></article>
+  </main>
+
+  <!-- Floating Projection Mode Controls (z-index: 100000) -->
+  <div class="proj-floating-nav" aria-label="Projection Navigation">
+    <button class="tool-btn" onclick="stepLesson(-1)" title="Previous Lesson (←)">←</button>
+    <span id="proj-progress-txt" style="font-family:var(--font-mono);font-size:0.8rem;font-weight:800;color:#fde047;">L1 / L6</span>
+    <button class="tool-btn" onclick="stepLesson(1)" title="Next Lesson (→)">→</button>
+    <button class="tool-btn active" onclick="toggleProjectionMode()">✕ 退出投屏</button>
+  </div>
+
+  <!-- Fullscreen Lab / Diagram Lightbox Overlay (z-index: 100000) -->
+  <div id="classroom-fullscreen-overlay" role="dialog" aria-modal="true">
+    <div class="fs-topbar">
+      <div id="fs-title" class="fs-title">⚡ Fullscreen View</div>
+      <button class="fs-close" onclick="closeFullscreenOverlay()">✕ Close (ESC)</button>
+    </div>
+    <div id="fs-body" class="fs-body"></div>
+  </div>
+
+  <script src="lessons.js"></script>
+</body>
+</html>
