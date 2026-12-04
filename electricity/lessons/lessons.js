@@ -85,6 +85,16 @@
           qCn: '为什么带负电的气球能贴在【电中性】的墙面上？分 3 步作答。',
           ansEn: '1. The balloon gains electrons by rubbing and becomes negatively charged.\n2. Near the wall, negative charges on the balloon REPEL electrons on the wall surface inward, inducing a positive surface charge.\n3. Opposite charges attract, holding the balloon against the wall!',
           ansCn: '1. 摩擦使气球得电子带负电；2. 靠近墙面时排斥墙面表层电子向内退移，使墙面表层显感应正电；3. 负电气球与感应正电墙面异种相吸！'
+        },
+        {
+          code: 'PPT Slide 15 · Optional Practice Questions (Rod & Paper Induction)',
+          img: 'images/l1_slide15_plenary.png',
+          imgCapEn: 'PPT Slide 15 — Charged Rod Held Over Neutral Paper Scraps (Click to Zoom)',
+          imgCapCn: 'PPT 第 15 页原题：带电棒吸引中性碎纸屑（a–e 五问，点击放大）',
+          qEn: 'Look at the Slide 15 diagram above and answer (a)–(e):\n(a) Is the rod positively or negatively charged?\n(b) How do you know?\n(c) What sign (+ or −) should you draw on the top surface of the paper?\n(d) Explain why you chose that sign.\n(e) Explain why the paper is attracted to the rod.',
+          qCn: '看上方 PPT 第 15 页原图完成 (a)–(e) 五问：\n(a) 这根棒带正电还是负电？\n(b) 你是如何判断的？\n(c) 碎纸屑靠近棒的顶面应标 + 还是 −？\n(d) 解释你为什么这样标（用电子移动原理）。\n(e) 解释碎纸屑为什么会被棒吸起来。',
+          ansEn: '(a) Positively charged (+).\n(b) There are MORE positive (+) signs than negative (−) signs on the rod (net positive charge because it lost electrons).\n(c) Draw a minus (−) sign on the top surface of the paper.\n(d) The positively charged rod attracts electrons in the neutral paper toward its top surface, inducing a negative (−) surface charge (protons remain fixed in nuclei).\n(e) Opposite charges attract — the induced negative top surface of the light paper is pulled upward toward the positive rod!',
+          ansCn: '【逐问精讲】\n(a) 带正电（+）。\n(b) 图中棒上的“+”号明显多于“−”号，说明棒失去了一部分电子，整体显净正电。\n(c) 在碎纸屑顶面标负号（−）。\n(d) 静电感应原理：带正电的棒吸引中性纸屑内的电子向上表面聚集，使顶面显出感应负电（注意：质子绝不移动！）。\n(e) 异种电荷相互吸引——纸屑顶面的感应负电被带正电的棒向上吸引，由于碎纸屑很轻，静电力足以克服重力将其吸起！'
         }
       ],
       plenaryEn: 'Every static phenomenon starts with neutral atoms and ends with ELECTRON transfer or repulsion of surface electrons (induction).',
@@ -182,6 +192,16 @@
           qCn: '为什么飞机在开始加油之前必须先用铜线接地？',
           ansEn: 'Friction with air builds up static charge on the aircraft. Earthing provides a conducting path for charge to drain safely to Earth, preventing a spark from igniting flammable fuel vapour.',
           ansCn: '飞行中空气摩擦使机身积聚大量静电；铜线接地提供导电通路将静电安全导入大地，防止电火花引燃易燃燃油蒸汽引发爆炸。'
+        },
+        {
+          code: 'PPT Slide 25 · Optional Additional Plenary (Petrol Nozzle Safety & Lightning Conductor)',
+          img: 'images/l2_slide25_plenary.png',
+          imgCapEn: 'PPT Slide 25 — Q2 Petrol Filling Nozzle Safety (a–e) & Q3 Lightning Conductor (Click to Zoom)',
+          imgCapCn: 'PPT 第 25 页拓展巩固原题：加油枪防静电火花（Q2 a–e）与避雷针原理（Q3 a）（点击放大）',
+          qEn: 'Answer Slide 25 Q2 (a)–(e) & Q3 (a):\n2a. Why can flowing petrol/gas become charged up?\n2b. Why would a spark jumping from the nozzle to the car be dangerous?\n2c. Why are you less likely to get a spark if you hold the nozzle against the edge of the filling hole?\n2d. How does a metal wire connecting the nozzle to the ground reduce the chance of a spark?\n2e. How do (c) and (d) reduce the risk of damage to drivers or cars?\n3a. Describe how a lightning conductor on a building reduces the risk of damage.',
+          qCn: '完成 PPT 第 25 页全部 6 小问：\n2a. 流动的汽油为什么会带上静电？\n2b. 加油枪与车身之间产生电火花为什么危险？\n2c. 为什么把金属加油枪紧贴油箱口边缘能降低产生火花的概率？\n2d. 沿输油管将加油枪接地的金属导线如何减少火花？\n2e. 说明 (c) 和 (d) 如何保护驾驶员与车辆安全。\n3a. 描述建筑物顶部安装避雷针（Lightning conductor）如何降低雷击损坏风险。',
+          ansEn: '2a. Friction between the flowing petrol and the inside of the fuel pipe/nozzle transfers electrons, causing static charge to build up.\n2b. A spark could ignite flammable petrol vapour, causing a fire or explosion.\n2c. Touching the metal nozzle to the metal filling hole lets charge flow continuously between them so no large charge difference builds up to jump an air gap as a spark.\n2d. The metal earthing wire provides a low-resistance conducting path to Earth, safely draining static charge to the ground so it cannot accumulate on the nozzle.\n2e. Both prevent static build-up and eliminate sparks near flammable fuel vapour, stopping fires/explosions that could injure drivers or destroy cars.\n3a. A lightning conductor is a thick metal strip running from the top of the building into the ground; it provides a low-resistance conducting path for huge lightning currents to flow safely to Earth instead of through the building structure, preventing fire and structural damage.',
+          ansCn: '【PPT 第 25 页逐问深度精讲】\n• 2a（摩擦起电）：汽油在输油管和油枪内高速流动时与管壁发生剧烈摩擦，导致电子转移并积聚静电。\n• 2b（火灾爆炸风险）：加油口附近弥漫着易燃汽油蒸汽，电火花的高温瞬间即可引燃油气引发火灾甚至爆炸！\n• 2c（等电位接触防跳火）：金属油枪紧贴金属油箱口边缘时，电荷可随时平滑导通中和，不会在空气间隙两端积聚高电压差，从而不易击穿空气产生电火花。\n• 2d（接地线泄放电荷）：沿油管接地的金属导线是极低电阻的导电通路（Earthing），将产生的静电持续安全导入大地，从源头杜绝电荷在油枪上累积。\n• 2e（综合防爆意义）：(c) 与 (d) 共同消除静电积聚与电火花，避免点燃易燃汽油蒸汽，从而保护驾驶员人身安全与车辆免受火灾爆炸损毁。\n• 3a（避雷针原理）：避雷针是从屋顶最高处直通大地的粗金属导体；雷击发生时，它为巨大雷电流提供阻力最小的直通接地路径，使电荷直接安全泄入大地而不流经建筑物墙体和室内电线，从而避免起火与结构损毁！'
         }
       ],
       plenaryEn: 'A bare metal rod held in your hand cannot keep a static charge because metal is a good conductor and the human body (containing water and dissolved ions) can also conduct, allowing electrons to drain straight to Earth (hold it with an insulating handle to charge it!).',
