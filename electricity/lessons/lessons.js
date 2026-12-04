@@ -36,8 +36,8 @@
       },
       concepts: [
         {
-          en: '1. Like charges REPEL (+ and +, − and −); Opposite charges ATTRACT (+ and −).',
-          cn: '同种电荷相互排斥，异种电荷相互吸引（注意：只有“相斥”才能 100% 证明两物体都带电）。'
+          en: '1. Like charges REPEL (+ and +, − and −); Opposite charges ATTRACT (+ and −). Only REPULSION proves both objects are charged — attraction can also happen between a charged object and a NEUTRAL object by electrostatic induction!',
+          cn: '同种电荷相互排斥，异种电荷相互吸引。注意：只有“相斥”才能 100% 证明两物体都带电——因为“相吸”有两种可能（异种电荷相吸，或带电体通过静电感应吸引原本不带电的中性物体），而静电感应绝不会产生排斥！'
         },
         {
           en: '2. Atoms begin neutral (equal protons and electrons). Rubbing two insulators transfers ONLY outer ELECTRONS (−).',
