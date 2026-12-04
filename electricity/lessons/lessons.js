@@ -122,11 +122,16 @@
       labTitleCn: '嵌入式互动实验 1：复现电子排斥与感应起电模型',
       tasks: [
         {
-          code: 'Task 2.1 (Slide 19 · Cloze)',
-          qEn: 'Fill in the 4 blanks: "The rod carries an overall [1] charge. Initially charges on the electroscope were [2] distributed. Bringing the rod close [3] electrons down to the gold leaf. The leaf rose because [4] charges repel."',
-          qCn: '完成 Slide 19 验电器 4 处填空（[1] 带什么电 / [2] 初始分布 / [3] 电子受到什么力 / [4] 什么电荷相斥）。',
+          code: 'Task 2.1 (Slide 19 · Cloze & Electroscope Labelling)',
+          img: 'images/l2_task2_1_electroscope.png',
+          imgCapEn: 'Workbook Task 2.1 — Label the Gold-Leaf Electroscope (Click to Zoom)',
+          imgCapCn: '练习册 Task 2.1 原图：先根据词库标出验电器各部件名称（点击放大）',
+          qEn: '1. Use the word bank in the diagram above to label all 7 parts of the gold-leaf electroscope.\n2. Fill in the 4 blanks: "The rod carries an overall [1] charge. Initially charges on the electroscope were [2] distributed. Bringing the rod close [3] electrons down to the gold leaf. The leaf rose because [4] charges repel."',
+          qCn: '1. 根据上方原图词库标出金箔验电器 7 个部件名称。\n2. 完成 Slide 19 验电器 4 处填空（[1] 带什么电 / [2] 初始分布 / [3] 电子受到什么力 / [4] 什么电荷相斥）。',
           ansEn: '[1] negative   [2] evenly   [3] repelled   [4] like (same)',
-          ansCn: '[1] negative（负电）  [2] evenly（均匀分布）  [3] repelled（被排斥）  [4] like（同种电荷相斥）'
+          ansCn: '[1] negative（负电）  [2] evenly（均匀分布）  [3] repelled（被排斥）  [4] like（同种电荷相斥）',
+          ansImg: 'images/l2_electroscope.png',
+          ansImgCapEn: 'Answer Key Diagram — Labeled Gold-Leaf Electroscope (Click to Zoom)'
         },
         {
           code: 'Task 2.2 (Slide 24 · Safety Earthing)',
@@ -448,6 +453,12 @@
     const tasksHtml = l.tasks.map((t, ti) => `
       <div class="task-item">
         <div style="font-family:var(--font-mono);font-size:0.76rem;color:#fcd34d;font-weight:800;margin-bottom:0.35rem;">📌 ${esc(t.code)}</div>
+        ${t.img ? `
+          <div class="task-diagram-wrap" onclick="openImageLightbox('${esc(t.img)}', '${esc(t.imgCapEn || t.code)}')">
+            <img src="${esc(t.img)}" alt="${esc(t.imgCapEn || t.code)}" loading="lazy">
+            <div class="task-diagram-cap">${esc(t.imgCapEn || '')}<span class="cn-only">${t.imgCapCn ? ' · ' + esc(t.imgCapCn) : ''}</span></div>
+          </div>
+        ` : ''}
         <div class="task-q-en">${nl2br(t.qEn)}</div>
         <div class="task-q-cn cn-only">${nl2br(t.qCn)}</div>
         <div class="task-actions">
@@ -456,6 +467,12 @@
         <div class="task-answer" id="rev-ans-${ti}">
           <div><strong>✅ Answer:</strong><br>${nl2br(t.ansEn)}</div>
           <div class="task-ans-cn cn-only">${nl2br(t.ansCn)}</div>
+          ${t.ansImg ? `
+            <div class="task-diagram-wrap" style="margin-top:0.65rem;" onclick="openImageLightbox('${esc(t.ansImg)}', '${esc(t.ansImgCapEn || 'Answer Diagram')}')">
+              <img src="${esc(t.ansImg)}" alt="${esc(t.ansImgCapEn || 'Answer Diagram')}" loading="lazy">
+              <div class="task-diagram-cap">${esc(t.ansImgCapEn || '')}</div>
+            </div>
+          ` : ''}
         </div>
       </div>
     `).join('');
