@@ -50,8 +50,23 @@
         }
       ],
       diagrams: [
-        { src: 'images/l1_starter_static.jpg', capEn: 'PPT Slide 3 — Starter Observation: Static Electricity in Action', capCn: 'PPT 第 3 页原图：课堂导入静电观察' },
-        { src: 'images/l1_task1_1_static.png', capEn: 'PPT Slide 5 — Task 1.1 Investigating Static Results Table', capCn: 'PPT 第 5 页原图：Task 1.1 摩擦起电实验记录表' }
+        { src: 'images/l1_starter_static.jpg', capEn: 'PPT Slide 3 — Starter Observation: Static Electricity in Action', capCn: 'PPT 第 3 页原图：课堂导入——气球为何能克服重力牢牢贴在墙上？',
+          detailCn: '摩擦时橡胶气球从羊毛衫/头发上【夺走电子】而带负电 (−)；靠近电中性墙面时，负电气球排斥墙面表层电子向墙内退移，使墙面表层显出感应正电 (+)，异种电荷的静电力大于重力，把气球牢牢吸住！',
+          pins: [
+            { x: 48, y: 42, txt: '🎈 摩擦得电子带负电 (−)' },
+            { x: 26, y: 58, txt: '🧱 墙表层电子被推离→显感应正电(+)' },
+            { x: 70, y: 20, txt: '⚡ 异种相吸克服重力' }
+          ] },
+        { src: 'images/l1_task1_1_static.png', capEn: 'PPT Slide 5 — Task 1.1 Investigating Static Results Table', capCn: 'PPT 第 5 页原图：Task 1.1 六大静电探究站点全解析',
+          detailCn: '6 个站点对比展示“感应吸引”与“同斥异吸”：①②吸起中性纸屑与胡椒粉（静电感应）；③带正电玻璃棒吸引带负电塑料棒（异种相吸）；④两根同带负电塑料棒互相推开（同种相斥——唯一 100% 证明带电的证据！）；⑤吸起头发；⑥带电气球使中性细水流向气球弯曲（极性水分子被感应吸引）。',
+          pins: [
+            { x: 78, y: 17, txt: '① 感应吸起中性碎纸屑' },
+            { x: 78, y: 31, txt: '② 感应吸起胡椒粉微粒' },
+            { x: 78, y: 45, txt: '③ 玻璃(+)与塑料(−)异种相吸' },
+            { x: 78, y: 60, txt: '④ 同带负电塑料棒相斥！' },
+            { x: 78, y: 74, txt: '⑤ 气球摩擦吸起头发' },
+            { x: 78, y: 88, txt: '⑥ 细水流弯向气球（极化感应）' }
+          ] }
       ],
       labNum: 1,
       labTitleEn: 'Lab 1: Triboelectric Friction & Balloon Wall Induction',
@@ -112,10 +127,38 @@
         }
       ],
       diagrams: [
-        { src: 'images/l2_electroscope.png', capEn: 'PPT Slide 18 — Gold-Leaf Electroscope Structure', capCn: 'PPT 第 18 页原图：金箔验电器结构图' },
-        { src: 'images/l2_van_de_graaff.jpg', capEn: 'PPT Slide 20 — Van de Graaff Generator', capCn: 'PPT 第 20 页原图：范德格拉夫起电机' },
-        { src: 'images/l2_hair_repel.jpg', capEn: 'PPT Slide 22 — Like Charges Repel: Hair Standing on End', capCn: 'PPT 第 22 页原图：同种电荷相斥使头发竖起' },
-        { src: 'images/l2_static_apps.png', capEn: 'PPT Slide 24 — Real-World Static Applications & Earthing', capCn: 'PPT 第 24 页原图：静电应用与防爆接地' }
+        { src: 'images/l2_electroscope.png', capEn: 'PPT Slide 18 — Gold-Leaf Electroscope Structure', capCn: 'PPT 第 18 页原图：金箔验电器 7 大结构与电子排斥机制',
+          detailCn: '顶部金属圆盘（Metal disc）与下方金属杆/金属板/极薄金箔（Gold leaf）通过良导体连通，并由绝缘塞（Insulation）与外壳隔绝防漏电。负电棒靠近顶盘时，顶盘电子被排斥沿金属杆向下涌入金属板与金箔，两者同带负电相斥，极轻的金箔便明显张开；带电量越大，张角越大！',
+          pins: [
+            { x: 50, y: 12, txt: '① 金属圆盘（受棒靠近）' },
+            { x: 55, y: 26, txt: '② 绝缘塞（防漏电）' },
+            { x: 18, y: 28, txt: '③ 金属杆（电子下移通道）' },
+            { x: 46, y: 46, txt: '④ 金箔同带负电→相斥张开！' },
+            { x: 55, y: 88, txt: '⑤ 接地端（外壳接地屏蔽）' }
+          ] },
+        { src: 'images/l2_van_de_graaff.jpg', capEn: 'PPT Slide 20 — Van de Graaff Generator', capCn: 'PPT 第 20 页原图：范德格拉夫起电机——高电压同种电荷排斥',
+          detailCn: '内部绝缘传送带持续摩擦搬运电荷至顶部金属球壳（可达数十万伏高电压，但电荷量极小故演示安全）。左侧同学手触球壳并站在绝缘台上，同种电荷分布到全身及每根发丝，发丝因同种电荷强烈相斥而根根竖起；牵手后电荷还会传导至右侧同学身上！',
+          pins: [
+            { x: 22, y: 45, txt: '⚡ 金属球壳（积聚高压同种电荷）' },
+            { x: 56, y: 15, txt: '💥 发丝同带同种电荷→强烈相斥竖起' },
+            { x: 70, y: 82, txt: '🤝 牵手后电荷传导给同伴' }
+          ] },
+        { src: 'images/l2_hair_repel.jpg', capEn: 'PPT Slide 22 — Like Charges Repel: Hair Standing on End', capCn: 'PPT 第 22 页原图：起电机带电与下地中和四步全解',
+          detailCn: '四格漫画完整拆解全过程：① 站上绝缘凳（Insulator）隔绝大地，身体初始呈电中性；② 触摸带正电球壳时，人体电子被吸向球壳（仅电子移动！），人体净带正电，头发同带正电相斥竖起；③ 站在绝缘凳上时大地电子被阻断无法中和；④ 走下绝缘凳接触大地后，大地电子迅速流入中和正电，头发立刻落下！',
+          pins: [
+            { x: 24, y: 12, txt: '① 初始中性（站绝缘凳）' },
+            { x: 76, y: 14, txt: '② 仅电子移走→全身显正电竖发' },
+            { x: 25, y: 88, txt: '③ 绝缘凳阻断大地电子中和' },
+            { x: 76, y: 84, txt: '④ 下地→大地电子流入中和落发' }
+          ] },
+        { src: 'images/l2_static_apps.png', capEn: 'PPT Slide 24 — Real-World Static Applications & Earthing', capCn: 'PPT 第 24 页原图：燃煤电厂静电除尘器（Precipitator）四步原理',
+          detailCn: '燃煤电厂烟囱若用物理滤网会堵塞气流，改用静电除尘器四步净化：① 含烟尘废气从底部进入；② 经过高压电栅（Grid）失去电子带上正电；③ 烟尘经过接地金属极板（Earthed plates）时被吸引贴附并中和失电；④ 积灰抖落收集，顶部排出洁净气体！',
+          pins: [
+            { x: 66, y: 88, txt: '① 含尘废气进入' },
+            { x: 78, y: 71, txt: '② 高压电栅使烟尘带电' },
+            { x: 88, y: 82, txt: '③ 接地极板吸附并中和烟尘' },
+            { x: 92, y: 26, txt: '④ 洁净气体排出烟囱' }
+          ] }
       ],
       labNum: 1,
       labTitleEn: 'Lab 1: Re-test Electron Repulsion & Induction Model',
@@ -141,8 +184,8 @@
           ansCn: '飞行中空气摩擦使机身积聚大量静电；铜线接地提供导电通路将静电安全导入大地，防止电火花引燃易燃燃油蒸汽引发爆炸。'
         }
       ],
-      plenaryEn: 'A metal rod held in your bare hand cannot hold static because electrons immediately flow through the conductor and your body to Earth.',
-      plenaryCn: '用手直接摩擦裸金属棒无法起电，因为金属和人体都是导体，电荷会瞬间经人体导走接地。',
+      plenaryEn: 'A bare metal rod held in your hand cannot keep a static charge because metal is a good conductor and the human body (containing water and dissolved ions) can also conduct, allowing electrons to drain straight to Earth (hold it with an insulating handle to charge it!).',
+      plenaryCn: '用手直接摩擦裸金属棒无法保留静电，因为金属是良导体，且含有水分与离子的人体也能导电，转移的电子会立即经金属棒与人体导走接地（若握住绝缘手柄隔绝接地，金属棒同样可以带电）。',
       redlineEn: 'EXAM TRAP: In a gold-leaf electroscope, electrons move DOWN the stem when a negative rod approaches — NEVER say positive charges move down!',
       redlineCn: '防坑红线：验电器原理作答时必须写“电子被排斥向下移动”，严禁写“正电荷移动”！'
     },
@@ -181,8 +224,20 @@
         }
       ],
       diagrams: [
-        { src: 'images/l3_conductor_circuit.png', capEn: 'PPT Slide 29 — Task 3.1 Testing Conductors & Insulators Circuit', capCn: 'PPT 第 29 页原图：Task 3.1 测试导体与绝缘体实验电路' },
-        { src: 'images/l3_delocalised_electrons.png', capEn: 'PPT Slide 31 — Metallic "Sea of Delocalised Electrons"', capCn: 'PPT 第 31 页原图：金属内部“自由离域电子海”模型' }
+        { src: 'images/l3_conductor_circuit.png', capEn: 'PPT Slide 29 — Task 3.1 Testing Conductors & Insulators Circuit', capCn: 'PPT 第 29 页原图：Task 3.1 导体/绝缘体测试电路与必考石墨特例',
+          detailCn: '用两节电池、开关、灯泡和鳄鱼夹（Crocodile clips）组成串联测试回路：依次夹入钢勺、回形针、石墨棒（Graphite rod）、玻璃棒、木条、瓷盘等。灯泡亮 = 导体（钢、回形针、石墨！）；灯泡灭 = 绝缘体（玻璃、干木头、瓷）。注意石墨是非金属但能导电！',
+          pins: [
+            { x: 55, y: 63, txt: '🔋 电池（长正短负）' },
+            { x: 47, y: 76, txt: '💡 灯泡亮=导体 / 灭=绝缘体' },
+            { x: 55, y: 92, txt: '📎 鳄鱼夹夹入待测物（含石墨！）' }
+          ] },
+        { src: 'images/l3_delocalised_electrons.png', capEn: 'PPT Slide 31 — Metallic "Sea of Delocalised Electrons"', capCn: 'PPT 第 31 页原图：金属微观结构——固定阳离子晶格与自由离域电子海',
+          detailCn: '右侧微观图是 IGCSE 必考结构：灰色大球是整齐排列、固定在原位振动的金属正离子（Metal ions，绝不流动）；周围蓝色小点是脱离原子束缚的【自由离域电子海（Sea of delocalised electrons）】。一旦施加电压，电子海整体定向漂移形成电流；而绝缘体的电子被死死锁在原子轨道里无法流动。',
+          pins: [
+            { x: 32, y: 84, txt: '🏖️ 类比：挤满自由电子的“电子海”' },
+            { x: 81, y: 14, txt: '🔵 自由离域电子 (−) 定向漂移导电' },
+            { x: 81, y: 54, txt: '⚪ 金属阳离子 (+) 固定在晶格中不移动' }
+          ] }
       ],
       labNum: 2,
       labTitleEn: 'Lab 2: Conductors vs Insulators Microscopic Electron Model',
@@ -236,8 +291,20 @@
         }
       ],
       diagrams: [
-        { src: 'images/l4_electric_field.jpg', capEn: 'PPT Slide 38 — Positive (+ Outward) vs Negative (− Inward) Field Lines', capCn: 'PPT 第 38 页原图：正电荷径向向外、负电荷径向向内电场线' },
-        { src: 'images/l4_field_sim.png', capEn: 'PPT Slide 39 — Task 4.2 Electric Field Simulation Investigation', capCn: 'PPT 第 39 页原图：Task 4.2 电场仿真探究任务' }
+        { src: 'images/l4_electric_field.png', capEn: 'PPT Slide 38 — Positive (+ Outward) vs Negative (− Inward) Field Lines', capCn: 'PPT 第 38 页原图：孤立正/负点电荷径向电场线（正出负入铁律）',
+          detailCn: '电场线箭头永远代表【正试探电荷 (+q) 放入该点所受静电力的方向】：① 左图正电荷 (+) 排斥 +q，故电场线径向向外射出（正出）；② 右图负电荷 (−) 吸引 +q，故电场线径向向内汇聚（负入）；③ 越靠近电荷线条越密，说明电场越强；若放入负电子 (−e)，受力方向与箭头完全相反！',
+          pins: [
+            { x: 26, y: 16, txt: '🔴 正电荷：电场线径向向外（正出）' },
+            { x: 74, y: 16, txt: '🔵 负电荷：电场线径向向内（负入）' },
+            { x: 50, y: 88, txt: '📐 越靠近电荷线越密＝场强越强' }
+          ] },
+        { src: 'images/l4_field_sim.png', capEn: 'PPT Slide 39 — Task 4.2 Electric Field Simulation Investigation', capCn: 'PPT 第 39 页原图：Task 4.2 电场矢量与距离衰减仿真任务指南',
+          detailCn: '结合下方内嵌的 Lab 3 可直接完成全部 4 步探究：① 放置一正一负电荷，观察箭头恒由 + 指向 −；② 增加负电荷观察电场线弯向负电荷且永不相交；③④ 拖动探针远离点电荷，发现电场力和电势随距离增大迅速减弱（平方反比衰减规律）。',
+          pins: [
+            { x: 34, y: 38, txt: '① 检验正→负电场线方向' },
+            { x: 34, y: 58, txt: '② 观察多电荷叠加弯曲且不相交' },
+            { x: 88, y: 80, txt: '③ 探针越远→电压/场强越弱' }
+          ] }
       ],
       labNum: 3,
       labTitleEn: 'Lab 3: Interactive Electric Fields & Draggable Test Charge',
@@ -291,8 +358,19 @@
         }
       ],
       diagrams: [
-        { src: 'images/l5_current_flow.gif', capEn: 'PPT Slide 46 — Charge Flow Around a Closed Metal Circuit', capCn: 'PPT 第 46 页原图：闭合电路中的电荷流动动画' },
-        { src: 'images/l5_current_size.gif', capEn: 'PPT Slide 47 — Smaller Current vs Larger Current Comparison', capCn: 'PPT 第 47 页原图：小电流与大电流微观流速对比' }
+        { src: 'images/l5_current_flow.gif', capEn: 'PPT Slide 46 — Charge Flow Around a Closed Metal Circuit', capCn: 'PPT 第 46 页原图：闭合回路中自由电子流动动画精讲',
+          detailCn: '仔细观察动画细节：① 开关必须闭合（Closed Circuit）形成完整回路才有电流；② 蓝色带负电的自由电子从电池负极 (−) 出发，流经开关和灯泡回到正极 (+)——这与传统电流（+ → −）方向恰好相反！③ 电子流过灯泡只传递能量使灯丝发光发热，电子本身绝对不会被“用掉”，回路各处电流大小完全相等！',
+          pins: [
+            { x: 24, y: 40, txt: '🔋 电池负极(−)推动电子流出' },
+            { x: 51, y: 82, txt: '🔌 开关闭合形成完整回路' },
+            { x: 80, y: 34, txt: '💡 电子传递能量发光，数量守恒不被消耗' }
+          ] },
+        { src: 'images/l5_current_size.gif', capEn: 'PPT Slide 47 — Smaller Current vs Larger Current Comparison', capCn: 'PPT 第 47 页原图：大电流 vs 小电流微观对比（I = Q / t 直观图像）',
+          detailCn: '电流 I = Q / t 的本质是“每秒通过导线横截面的电荷量（单位：安培 A = 库仑/秒 C/s）”：左管同一秒内通过截面的电荷数量多，即大电流（Large Current）；右管同一秒内通过截面的电荷数量少，即小电流（Small Current）。1 A 相当于每秒流过约 6.24 × 10¹⁸ 个电子！',
+          pins: [
+            { x: 25, y: 50, txt: '🔴 大电流：每秒通过电荷多（Q/t 大）' },
+            { x: 75, y: 50, txt: '🔵 小电流：每秒通过电荷少（Q/t 小）' }
+          ] }
       ],
       labNum: 4,
       labTitleEn: 'Lab 4: Electric Current & Charge Flow Calculator (Q = I t)',
@@ -437,13 +515,17 @@
     const diagramsHtml = l.diagrams.length
       ? `
         <div class="diagram-grid">
-          ${l.diagrams.map((d) => `
-            <figure class="diagram-card" onclick="openImageLightbox('${esc(d.src)}', '${esc(d.capEn)}')">
-              <img src="${esc(d.src)}" alt="${esc(d.capEn)}" loading="lazy">
+          ${l.diagrams.map((d, di) => `
+            <figure class="diagram-card" onclick="openLessonDiagram(${currentLessonIdx}, ${di})">
+              <div class="diagram-stage">
+                <img src="${esc(d.src)}" alt="${esc(d.capEn)}" loading="lazy">
+                ${(d.pins || []).map((p) => `<span class="callout-pin cn-only" style="left:${p.x}%;top:${p.y}%;">${esc(p.txt)}</span>`).join('')}
+              </div>
               <figcaption class="diagram-cap">
                 <div><strong>${esc(d.capEn)}</strong></div>
-                <div class="cn-only" style="color:#94a3b8;">${esc(d.capCn)}</div>
+                <div class="cn-only" style="color:#fde047;margin-top:2px;">${esc(d.capCn)}</div>
               </figcaption>
+              ${d.detailCn ? `<div class="diagram-detail cn-only"><strong>🔍 图示精讲：</strong>${esc(d.detailCn)}</div>` : ''}
             </figure>
           `).join('')}
         </div>
@@ -648,14 +730,35 @@
     ov.classList.add('open');
   };
 
-  window.openImageLightbox = function (src, caption) {
+  window.openImageLightbox = function (src, caption, pins) {
     const ov = document.getElementById('classroom-fullscreen-overlay');
     const body = document.getElementById('fs-body');
     const ttl = document.getElementById('fs-title');
     if (!ov || !body) return;
     if (ttl) ttl.textContent = '🖼️ ' + caption;
-    body.innerHTML = `<img src="${esc(src)}" alt="${esc(caption)}">`;
+    const pinHtml = Array.isArray(pins)
+      ? pins.map((p) => `<span class="callout-pin cn-only" style="left:${p.x}%;top:${p.y}%;">${esc(p.txt)}</span>`).join('')
+      : '';
+    body.innerHTML = `<div class="fs-stage"><img src="${esc(src)}" alt="${esc(caption)}">${pinHtml}</div>`;
     ov.classList.add('open');
+  };
+
+  window.openLessonDiagram = function (lessonIdx, diagIdx) {
+    const d = LESSONS[lessonIdx] && LESSONS[lessonIdx].diagrams[diagIdx];
+    if (!d) return;
+    const title = langMode === 'en' ? d.capEn : `${d.capEn} — ${d.capCn}`;
+    window.openImageLightbox(d.src, title, d.pins || []);
+  };
+
+  let showPins = true;
+  window.toggleDiagramPins = function () {
+    showPins = !showPins;
+    document.body.classList.toggle('hide-pins', !showPins);
+    const btn = document.getElementById('btn-cls-pins');
+    if (btn) {
+      btn.classList.toggle('active', showPins);
+      btn.textContent = showPins ? '🏷️ 图上中文标注: 开' : '🏷️ 图上中文标注: 关';
+    }
   };
 
   window.closeFullscreenOverlay = function () {
