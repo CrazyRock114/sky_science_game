@@ -285,7 +285,7 @@ class TestSkyRegressionVaccines(unittest.TestCase):
         bio1 = json.loads((ROOT / "g8_science_exercises_bilingual.json").read_text(encoding="utf-8"))
         bio2 = json.loads((ROOT / "g8_science_part2_exercises_bilingual.json").read_text(encoding="utf-8"))
 
-        self.assertGreaterEqual(len(phys), 60)
+        self.assertGreaterEqual(len(phys), 150)
         all_ids = [x["id"] for x in (bio1 + bio2 + chem + phys)]
         self.assertEqual(len(all_ids), len(set(all_ids)), "Global Bio+Chem+Phys IDs must be 100% unique")
 
@@ -306,6 +306,53 @@ class TestSkyRegressionVaccines(unittest.TestCase):
                 self.assertIsInstance(bd, dict)
                 self.assertEqual(set(bd.keys()), {"A", "B", "C", "D"})
                 self.assertEqual(sum(1 for l in "ABCD" if bd[l].get("correct") is True), 1)
+
+
+
+    def test_physics_8_labs_mock_papers_reactivity_bilingual_and_seo(self):
+        # 1. 8 Electricity Canvas labs
+        elec_html = (ROOT / "electricity" / "index.html").read_text(encoding="utf-8")
+        for i in range(1, 9):
+            self.assertIn(f'id="lab{i}"', elec_html, f"Missing lab{i} in electricity/index.html")
+            self.assertIn(f'id="canvas-lab{i}"', elec_html, f"Missing canvas-lab{i} in electricity/index.html")
+
+        # 2. Physics Paper A (40) & Paper B (45) mark-sum self-consistency
+        mock_js = (ROOT / "g8_phys_mock_papers.js").read_text(encoding="utf-8")
+        self.assertIn("paperA:", mock_js)
+        self.assertIn("paperB:", mock_js)
+        a_section, b_section = mock_js.split("paperB:", 1)
+        a_marks = sum(int(m) for m in re.findall(r"marks:\s*(\d+)", a_section))
+        b_marks = sum(int(m) for m in re.findall(r"marks:\s*(\d+)", b_section))
+        self.assertEqual(a_marks, 40, f"Paper A mark sum must be 40, got {a_marks}")
+        self.assertEqual(b_marks, 45, f"Paper B mark sum must be 45, got {b_marks}")
+
+        # 3. Reactivity bilingual toggle & document.documentElement.lang sync + balanced HTML tags
+        react_js = (ROOT / "reactivity" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("document.documentElement.lang", react_js)
+        self.assertIn("applyReactivityI18n", react_js)
+        react_html = (ROOT / "reactivity" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"<div\b", react_html)), len(re.findall(r"</div>", react_html)))
+        self.assertEqual(
+            [line for line in react_html.splitlines() if re.search(r"</[a-zA-Z0-9-]+\s*$", line)],
+            [],
+        )
+
+        # 4. Full-site SEO suite: robots.txt, sitemap.xml (10 routes), 5 core pages meta + LearningResource JSON-LD
+        self.assertTrue((ROOT / "robots.txt").exists(), "Missing robots.txt")
+        self.assertTrue((ROOT / "sitemap.xml").exists(), "Missing sitemap.xml")
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"<url>", sitemap)), 10, "sitemap.xml must cover all 10 routes")
+        for rel in (
+            "index.html",
+            "g8_chem_exam_rush.html",
+            "g8_phys_exam_rush.html",
+            "electricity/index.html",
+            "reactivity/index.html",
+        ):
+            html = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn('name="description"', html, f"{rel} missing meta description")
+            self.assertIn('property="og:title"', html, f"{rel} missing og:title")
+            self.assertIn("LearningResource", html, f"{rel} missing LearningResource JSON-LD")
 
 
 if __name__ == "__main__":

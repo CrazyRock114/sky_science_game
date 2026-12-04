@@ -1,10 +1,14 @@
 /**
- * Sky G8 Physics Unit 3 — Interactive Electricity Labs (L1-L6)
- * 4 HiDPI Canvas Simulations with strict dt clamping, single-instance RAF, and visibilitychange pause:
- *   1. Friction Charging & Balloon Wall Induction (L1-L2) — ONLY electrons move; protons stay locked!
- *   2. Conductors vs Insulators Microscopic Model (L3) — Delocalised vs tightly bound electrons + bulb glow
- *   3. Electric Fields & Field Patterns (L4) — Arrows strictly + -> - (force on positive test charge) + draggable test charge
- *   4. Electric Current & Charge Flow Calculator (L5, I = Q/t) — Conventional (+ -> -) vs Electron (- -> +) flow
+ * Sky G8 Physics Unit 3 — 8 Interactive Electricity Labs (L1-L24)
+ * All 8 HiDPI Canvas Simulations share strict dt clamping, single-instance RAF, and visibilitychange pause:
+ *   1. Friction Charging & Balloon Wall Induction (L1-L2)
+ *   2. Conductors vs Insulators Microscopic Model (L3)
+ *   3. Electric Fields & Field Patterns (L4)
+ *   4. Electric Current & Charge Flow Calculator Q = I t (L5)
+ *   5. Ohm's Law (R = V/I), Wire Resistance (R ∝ L/A) & Live I-V Curve (L11 & L13)
+ *   6. Series vs Parallel Circuit, Junction Rule & Combined Resistance (L17-L20)
+ *   7. Potential Divider with LDR & NTC Thermistor Auto-Sensing (L21)
+ *   8. Mains Safety, 3-Pin Plug, Live Fuse Blow & Metal-Casing Earth Fault (L22)
  */
 (function () {
   'use strict';
@@ -49,68 +53,27 @@
     ctx.fill();
   }
 
-  // ==================== LAB 1 STATE: FRICTION & WALL INDUCTION ====================
-  const lab1 = {
-    pair: 'wool_balloon', // wool_balloon | cloth_plastic | silk_glass
-    rubs: 0, // 0..8 electrons transferred
-    nearWall: false,
-    rubPulse: 0
-  };
-
+  // ==================== LAB 1: FRICTION & WALL INDUCTION ====================
+  const lab1 = { pair: 'wool_balloon', rubs: 0, nearWall: false, rubPulse: 0 };
   const PAIRS = {
-    wool_balloon: {
-      aZh: '羊毛衫 / 毛皮', aEn: 'Wool / Fur',
-      bZh: '橡胶气球', bEn: 'Rubber Balloon',
-      aLoses: true // Wool higher in triboelectric series -> loses electrons -> + ; Balloon gains -> -
-    },
-    cloth_plastic: {
-      aZh: '毛织布', aEn: 'Woollen Cloth',
-      bZh: '塑料聚乙烯棒', bEn: 'Polythene Rod',
-      aLoses: true
-    },
-    silk_glass: {
-      aZh: '玻璃棒', aEn: 'Glass Rod',
-      bZh: '丝绸', bEn: 'Silk Cloth',
-      aLoses: true // Glass loses electrons (+) to silk (-)
-    }
+    wool_balloon: { aZh: '羊毛衫 / 毛皮', aEn: 'Wool / Fur', bZh: '橡胶气球', bEn: 'Rubber Balloon' },
+    cloth_plastic: { aZh: '毛织布', aEn: 'Woollen Cloth', bZh: '塑料聚乙烯棒', bEn: 'Polythene Rod' },
+    silk_glass: { aZh: '玻璃棒', aEn: 'Glass Rod', bZh: '丝绸', bEn: 'Silk Cloth' }
   };
 
-  window.setLab1Pair = function (val) {
-    lab1.pair = val;
-    lab1.rubs = 0;
-    lab1.nearWall = false;
-    syncLab1UI();
-  };
-
-  window.rubLab1 = function () {
-    if (lab1.rubs < 8) {
-      lab1.rubs++;
-      lab1.rubPulse = 1;
-    }
-    syncLab1UI();
-  };
-
-  window.toggleLab1Wall = function () {
-    lab1.nearWall = !lab1.nearWall;
-    syncLab1UI();
-  };
-
-  window.resetLab1 = function () {
-    lab1.rubs = 0;
-    lab1.nearWall = false;
-    syncLab1UI();
-  };
+  window.setLab1Pair = function (val) { lab1.pair = val; lab1.rubs = 0; lab1.nearWall = false; syncLab1UI(); };
+  window.rubLab1 = function () { if (lab1.rubs < 8) { lab1.rubs++; lab1.rubPulse = 1; } syncLab1UI(); };
+  window.toggleLab1Wall = function () { lab1.nearWall = !lab1.nearWall; syncLab1UI(); };
+  window.resetLab1 = function () { lab1.rubs = 0; lab1.nearWall = false; syncLab1UI(); };
 
   function syncLab1UI() {
     const p = PAIRS[lab1.pair];
-    const netA = '+' + lab1.rubs + 'e';
-    const netB = lab1.rubs === 0 ? '0' : '−' + lab1.rubs + 'e';
     const elA = document.getElementById('l1-net-a');
     const elB = document.getElementById('l1-net-b');
     const elStatus = document.getElementById('l1-wall-status');
     const wallBtn = document.getElementById('l1-wall-btn');
-    if (elA) elA.textContent = lab1.rubs === 0 ? '0 (Neutral)' : netA;
-    if (elB) elB.textContent = lab1.rubs === 0 ? '0 (Neutral)' : netB;
+    if (elA) elA.textContent = lab1.rubs === 0 ? '0 (Neutral)' : `+${lab1.rubs}e`;
+    if (elB) elB.textContent = lab1.rubs === 0 ? '0 (Neutral)' : `−${lab1.rubs}e`;
     if (wallBtn) {
       wallBtn.classList.toggle('active', lab1.nearWall);
       wallBtn.textContent = lab1.nearWall
@@ -139,178 +102,93 @@
     if (!res) return;
     const { ctx, w, h } = res;
     if (lab1.rubPulse > 0) lab1.rubPulse = Math.max(0, lab1.rubPulse - dt * 2.5);
-
     ctx.clearRect(0, 0, w, h);
     const p = PAIRS[lab1.pair];
 
-    // Object A (left, loses electrons -> +)
     const ax = 30, ay = 65, aw = 145, ah = 210;
     ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
     ctx.strokeStyle = '#f59e0b';
     ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(ax, ay, aw, ah, 14);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#fde68a';
-    ctx.font = '700 13px Plus Jakarta Sans, sans-serif';
+    ctx.beginPath(); ctx.roundRect(ax, ay, aw, ah, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde68a'; ctx.font = '700 13px Plus Jakarta Sans, sans-serif';
     ctx.fillText(lang === 'zh' ? p.aZh : p.aEn, ax + 12, ay + 24);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '11px JetBrains Mono, monospace';
+    ctx.fillStyle = '#94a3b8'; ctx.font = '11px JetBrains Mono, monospace';
     ctx.fillText(lab1.rubs === 0 ? 'Neutral (0)' : `Net: +${lab1.rubs}e`, ax + 12, ay + 42);
 
-    // Draw 8 fixed protons (+) and (8 - rubs) electrons (-) in Object A
     for (let i = 0; i < 8; i++) {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const px = ax + 38 + col * 68;
-      const py = ay + 74 + row * 36;
-      // Fixed Proton
-      ctx.fillStyle = '#ef4444';
-      ctx.beginPath();
-      ctx.arc(px, py, 9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.font = '700 12px monospace';
-      ctx.fillText('+', px - 4, py + 4);
-
+      const col = i % 2, row = Math.floor(i / 2);
+      const px = ax + 38 + col * 68, py = ay + 74 + row * 36;
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 12px monospace'; ctx.fillText('+', px - 4, py + 4);
       if (i < 8 - lab1.rubs) {
         const ex = px + 18 + Math.sin(elapsed * 3 + i) * 2;
         const ey = py + Math.cos(elapsed * 3 + i) * 2;
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath();
-        ctx.arc(ex, ey, 7, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 11px monospace';
-        ctx.fillText('−', ex - 3.5, ey + 3.5);
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(ex, ey, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = '800 11px monospace'; ctx.fillText('−', ex - 3.5, ey + 3.5);
       }
     }
 
-    // Object B (middle or moved near wall, gains electrons -> -)
     const targetBx = lab1.nearWall ? w - 265 : 225;
     const bx = targetBx + Math.sin(lab1.rubPulse * Math.PI * 3) * 10;
     const by = 75, bw = 145, bh = 190;
     ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(bx, by, bw, bh, 45);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#bae6fd';
-    ctx.font = '700 13px Plus Jakarta Sans, sans-serif';
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 45); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#bae6fd'; ctx.font = '700 13px Plus Jakarta Sans, sans-serif';
     ctx.fillText(lang === 'zh' ? p.bZh : p.bEn, bx + 18, by + 26);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '11px JetBrains Mono, monospace';
+    ctx.fillStyle = '#94a3b8'; ctx.font = '11px JetBrains Mono, monospace';
     ctx.fillText(lab1.rubs === 0 ? 'Neutral (0)' : `Net: −${lab1.rubs}e`, bx + 18, by + 44);
 
-    // 8 fixed protons + (8 + rubs) electrons in Object B
     for (let i = 0; i < 8; i++) {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const px = bx + 38 + col * 62;
-      const py = by + 72 + row * 30;
-      ctx.fillStyle = '#ef4444';
-      ctx.beginPath();
-      ctx.arc(px, py, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.font = '700 11px monospace';
-      ctx.fillText('+', px - 3.5, py + 3.5);
-
-      const ex = px + 16;
-      const ey = py;
-      ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.arc(ex, ey, 6.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '800 10px monospace';
-      ctx.fillText('−', ex - 3, ey + 3);
+      const col = i % 2, row = Math.floor(i / 2);
+      const px = bx + 38 + col * 62, py = by + 72 + row * 30;
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 11px monospace'; ctx.fillText('+', px - 3.5, py + 3.5);
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(px + 16, py, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 10px monospace'; ctx.fillText('−', px + 13, py + 3);
     }
-    // Extra transferred electrons on surface of Object B
     for (let k = 0; k < lab1.rubs; k++) {
       const angle = (k / Math.max(1, lab1.rubs)) * Math.PI * 1.4 - Math.PI * 0.7;
-      const ex = bx + bw - 14 + Math.cos(angle) * 6;
-      const ey = by + bh / 2 + Math.sin(angle) * 62;
-      ctx.fillStyle = '#facc15';
-      ctx.beginPath();
-      ctx.arc(ex, ey, 7.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '800 11px monospace';
-      ctx.fillText('−', ex - 3.5, ey + 3.5);
+      const ex = bx + bw - 14 + Math.cos(angle) * 6, ey = by + bh / 2 + Math.sin(angle) * 62;
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(ex, ey, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 11px monospace'; ctx.fillText('−', ex - 3.5, ey + 3.5);
     }
 
-    // Neutral Wall (right)
     const wx = w - 105, wy = 35, ww = 85, wh = h - 70;
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.14)';
-    ctx.strokeStyle = '#64748b';
-    ctx.lineWidth = 2;
-    ctx.fillRect(wx, wy, ww, wh);
-    ctx.strokeRect(wx, wy, ww, wh);
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.14)'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+    ctx.fillRect(wx, wy, ww, wh); ctx.strokeRect(wx, wy, ww, wh);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
     ctx.fillText(lang === 'zh' ? '中性墙面' : 'Neutral Wall', wx + 8, wy + 20);
 
     const induceShift = (lab1.nearWall && lab1.rubs > 0) ? Math.min(28, 10 + lab1.rubs * 2.5) : 0;
     for (let r = 0; r < 6; r++) {
-      const px = wx + 22;
-      const py = wy + 48 + r * 40;
-      // Wall protons FIXED!
-      ctx.fillStyle = '#ef4444';
-      ctx.beginPath();
-      ctx.arc(px, py, 7.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.font = '700 10px monospace';
-      ctx.fillText('+', px - 3, py + 3.5);
-
-      // Wall electrons repelled deeper into wall when negative balloon approaches
+      const px = wx + 22, py = wy + 48 + r * 40;
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(px, py, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 10px monospace'; ctx.fillText('+', px - 3, py + 3.5);
       const ex = px + 18 + induceShift;
-      ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.arc(ex, py, 6.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '800 10px monospace';
-      ctx.fillText('−', ex - 3, py + 3);
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(ex, py, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 10px monospace'; ctx.fillText('−', ex - 3, py + 3);
     }
-
     if (lab1.nearWall && lab1.rubs > 0) {
       drawArrow(ctx, bx + bw + 4, by + bh / 2, wx - 4, by + bh / 2, '#10b981', 3);
-      ctx.fillStyle = '#6ee7b7';
-      ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+      ctx.fillStyle = '#6ee7b7'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
       ctx.fillText(lang === 'zh' ? '异种相吸!' : 'Attract!', bx + bw - 2, by + bh / 2 - 12);
     }
   }
 
-  // ==================== LAB 2 STATE: CONDUCTORS VS INSULATORS ====================
-  const lab2 = {
-    material: 'copper', // copper | aluminium | graphite | plastic | rubber | glass
-    voltage: 6
-  };
-
+  // ==================== LAB 2: CONDUCTORS VS INSULATORS ====================
+  const lab2 = { material: 'copper', voltage: 6 };
   const MATERIALS = {
-    copper: { zh: '铜 (Copper · 96.9% IACS)', en: 'Copper (96.9% IACS)', conductor: true, speed: 1.0, noteZh: '金属铜拥有大量自由离域电子海，施加电压后快速定向移动，灯泡明亮发光！', noteEn: 'Copper has a sea of delocalised electrons that drift rapidly under voltage — bright bulb!' },
-    aluminium: { zh: '铝 (Aluminium)', en: 'Aluminium', conductor: true, speed: 0.78, noteZh: '铝也是良导体，拥有自由离域电子，广泛用于高压架空电缆。', noteEn: 'Aluminium has free delocalised electrons and conducts well.' },
-    graphite: { zh: '石墨 (Graphite · 导电非金属特例)', en: 'Graphite (Conducting Non-Metal)', conductor: true, speed: 0.52, noteZh: '必考特例！石墨虽是非金属（碳），但层间含自由离域电子，可以导电。', noteEn: 'Key exception! Graphite is a non-metal with delocalised electrons between layers.' },
-    plastic: { zh: '塑料 (Plastic · 绝缘体)', en: 'Plastic (Insulator)', conductor: false, speed: 0, noteZh: '塑料不是没有电子，而是电子被紧紧束缚在原子上无法流动，灯泡熄灭。', noteEn: 'Plastic has tightly bound electrons that cannot flow — bulb stays off.' },
-    rubber: { zh: '橡胶 (Rubber · 绝缘体)', en: 'Rubber (Insulator)', conductor: false, speed: 0, noteZh: '橡胶电子被紧束缚，常用于包裹铜导线防止触电。', noteEn: 'Rubber electrons are tightly bound; used to insulate electrical cables.' },
-    glass: { zh: '玻璃 (Glass · 绝缘体)', en: 'Glass (Insulator)', conductor: false, speed: 0, noteZh: '玻璃常温下电子无法自由移动，是优良电绝缘体。', noteEn: 'Glass has tightly bound electrons and does not conduct.' }
+    copper: { conductor: true, speed: 1.0, noteZh: '金属铜拥有大量自由离域电子海，施加电压后快速定向移动，灯泡明亮发光！', noteEn: 'Copper has a sea of delocalised electrons that drift rapidly under voltage — bright bulb!' },
+    aluminium: { conductor: true, speed: 0.78, noteZh: '铝也是良导体，拥有自由离域电子，广泛用于高压架空电缆。', noteEn: 'Aluminium has free delocalised electrons and conducts well.' },
+    graphite: { conductor: true, speed: 0.52, noteZh: '必考特例！石墨虽是非金属（碳），但层间含自由离域电子，可以导电。', noteEn: 'Key exception! Graphite is a non-metal with delocalised electrons between layers.' },
+    plastic: { conductor: false, speed: 0, noteZh: '塑料不是没有电子，而是电子被紧紧束缚在原子上无法流动，灯泡熄灭。', noteEn: 'Plastic has tightly bound electrons that cannot flow — bulb stays off.' },
+    rubber: { conductor: false, speed: 0, noteZh: '橡胶电子被紧束缚，常用于包裹铜导线防止触电。', noteEn: 'Rubber electrons are tightly bound; used to insulate electrical cables.' },
+    glass: { conductor: false, speed: 0, noteZh: '玻璃常温下电子无法自由移动，是优良电绝缘体。', noteEn: 'Glass has tightly bound electrons and does not conduct.' }
   };
 
-  window.setLab2Material = function (val) {
-    lab2.material = val;
-    syncLab2UI();
-  };
-  window.setLab2Voltage = function (val) {
-    lab2.voltage = Number(val);
-    syncLab2UI();
-  };
+  window.setLab2Material = function (val) { lab2.material = val; syncLab2UI(); };
+  window.setLab2Voltage = function (val) { lab2.voltage = Number(val); syncLab2UI(); };
 
   function syncLab2UI() {
     const m = MATERIALS[lab2.material];
@@ -336,155 +214,83 @@
     if (!res) return;
     const { ctx, w, h } = res;
     ctx.clearRect(0, 0, w, h);
-
     const m = MATERIALS[lab2.material];
     const barX = 45, barY = 95, barW = w - 210, barH = 155;
 
-    // Material block
     ctx.fillStyle = m.conductor ? 'rgba(245, 158, 11, 0.14)' : 'rgba(148, 163, 184, 0.14)';
-    ctx.strokeStyle = m.conductor ? '#f59e0b' : '#64748b';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(barX, barY, barW, barH, 12);
-    ctx.fill();
-    ctx.stroke();
+    ctx.strokeStyle = m.conductor ? '#f59e0b' : '#64748b'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(barX, barY, barW, barH, 12); ctx.fill(); ctx.stroke();
 
-    // Terminal polarity labels (- left, + right so electrons drift left -> right)
-    ctx.fillStyle = '#38bdf8';
-    ctx.font = '800 13px JetBrains Mono, monospace';
-    ctx.fillText('− Terminal', barX, barY - 12);
-    ctx.fillStyle = '#ef4444';
-    ctx.fillText('+ Terminal', barX + barW - 82, barY - 12);
+    ctx.fillStyle = '#38bdf8'; ctx.font = '800 13px JetBrains Mono, monospace'; ctx.fillText('− Terminal', barX, barY - 12);
+    ctx.fillStyle = '#ef4444'; ctx.fillText('+ Terminal', barX + barW - 82, barY - 12);
 
-    // Lattice ions / atoms
     const cols = 6, rows = 3;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const ax = barX + 35 + c * ((barW - 70) / (cols - 1));
-        const ay = barY + 34 + r * 44;
+        const ax = barX + 35 + c * ((barW - 70) / (cols - 1)), ay = barY + 34 + r * 44;
         ctx.fillStyle = m.conductor ? 'rgba(239, 68, 68, 0.78)' : 'rgba(148, 163, 184, 0.65)';
-        ctx.beginPath();
-        ctx.arc(ax, ay, 11, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.font = '700 11px monospace';
-        ctx.fillText(m.conductor ? '+' : '•', ax - 3.5, ay + 4);
-
+        ctx.beginPath(); ctx.arc(ax, ay, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 11px monospace'; ctx.fillText(m.conductor ? '+' : '•', ax - 3.5, ay + 4);
         if (!m.conductor) {
-          // Tightly bound orbiting electron
           const ang = elapsed * 2.4 + c + r;
-          const ex = ax + Math.cos(ang) * 16;
-          const ey = ay + Math.sin(ang) * 16;
-          ctx.fillStyle = '#38bdf8';
-          ctx.beginPath();
-          ctx.arc(ex, ey, 4.5, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(ax + Math.cos(ang) * 16, ay + Math.sin(ang) * 16, 4.5, 0, Math.PI * 2); ctx.fill();
         }
       }
     }
 
-    // Free delocalised electrons drifting (- -> +) in conductors
     if (m.conductor) {
       const drift = lab2.voltage * m.speed * 14;
       for (let i = 0; i < 18; i++) {
-        const row = i % 3;
-        const base = (i * 53 + elapsed * drift) % (barW - 24);
-        const ex = barX + 12 + base;
-        const ey = barY + 28 + row * 48 + Math.sin(elapsed * 4 + i) * 5;
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath();
-        ctx.arc(ex, ey, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 9px monospace';
-        ctx.fillText('e⁻', ex - 4.5, ey + 3);
+        const row = i % 3, base = (i * 53 + elapsed * drift) % (barW - 24);
+        const ex = barX + 12 + base, ey = barY + 28 + row * 48 + Math.sin(elapsed * 4 + i) * 5;
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = '800 9px monospace'; ctx.fillText('e⁻', ex - 4.5, ey + 3);
       }
       if (lab2.voltage > 0) {
         drawArrow(ctx, barX + 20, barY + barH + 26, barX + barW - 20, barY + barH + 26, '#38bdf8', 2.5);
-        ctx.fillStyle = '#7dd3fc';
-        ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+        ctx.fillStyle = '#7dd3fc'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
         ctx.fillText(lang === 'zh' ? '自由电子定向流向 (− → +)' : 'Free Electron Drift (− → +)', barX + 24, barY + barH + 46);
       }
     } else {
-      ctx.fillStyle = '#fca5a5';
-      ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+      ctx.fillStyle = '#fca5a5'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
       ctx.fillText(lang === 'zh' ? '电子被原子紧紧束缚 → 无自由电荷流动' : 'Electrons tightly bound → No charge flow', barX + 12, barY + barH + 34);
     }
 
-    // Circuit Bulb Indicator on right
-    const bx = w - 85, by = 165;
-    const glow = m.conductor ? (lab2.voltage / 12) * m.speed : 0;
+    const bx = w - 85, by = 165, glow = m.conductor ? (lab2.voltage / 12) * m.speed : 0;
     if (glow > 0.05) {
       const grad = ctx.createRadialGradient(bx, by, 6, bx, by, 55 * glow + 18);
-      grad.addColorStop(0, `rgba(250, 204, 21, ${0.85 * glow})`);
-      grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(bx, by, 55 * glow + 18, 0, Math.PI * 2);
-      ctx.fill();
+      grad.addColorStop(0, `rgba(250, 204, 21, ${0.85 * glow})`); grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(bx, by, 55 * glow + 18, 0, Math.PI * 2); ctx.fill();
     }
     ctx.fillStyle = glow > 0.05 ? `rgba(254, 240, 138, ${0.35 + 0.65 * glow})` : 'rgba(51, 65, 85, 0.7)';
-    ctx.strokeStyle = glow > 0.05 ? '#facc15' : '#64748b';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(bx, by, 26, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillRect(bx - 12, by + 26, 24, 14);
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(lang === 'zh' ? '串联灯泡' : 'Series Bulb', bx, by + 60);
-    ctx.textAlign = 'left';
+    ctx.strokeStyle = glow > 0.05 ? '#facc15' : '#64748b'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(bx, by, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(bx - 12, by + 26, 24, 14);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(lang === 'zh' ? '串联灯泡' : 'Series Bulb', bx, by + 60); ctx.textAlign = 'left';
   }
 
-  // ==================== LAB 3 STATE: ELECTRIC FIELDS & PATTERNS ====================
-  const lab3 = {
-    pattern: 'single_pos', // single_pos | single_neg | dipole | like_pos | plates
-    testSign: 1, // +1 positive test charge, -1 negative test charge
-    tx: 0.68, // normalized 0..1
-    ty: 0.35,
-    dragging: false
-  };
-
-  window.setLab3Pattern = function (p) {
-    lab3.pattern = p;
-    syncLab3UI();
-  };
-  window.setLab3TestSign = function (s) {
-    lab3.testSign = s;
-    syncLab3UI();
-  };
-
+  // ==================== LAB 3: ELECTRIC FIELDS ====================
+  const lab3 = { pattern: 'single_pos', testSign: 1, tx: 0.68, ty: 0.35, dragging: false };
+  window.setLab3Pattern = function (p) { lab3.pattern = p; syncLab3UI(); };
+  window.setLab3TestSign = function (s) { lab3.testSign = s; syncLab3UI(); };
   function syncLab3UI() {
-    const bPos = document.getElementById('l3-test-pos');
-    const bNeg = document.getElementById('l3-test-neg');
+    const bPos = document.getElementById('l3-test-pos'), bNeg = document.getElementById('l3-test-neg');
     if (bPos) bPos.classList.toggle('active', lab3.testSign > 0);
     if (bNeg) bNeg.classList.toggle('active', lab3.testSign < 0);
   }
 
   function getFieldAt(x, y, w, h) {
-    if (lab3.pattern === 'plates') {
-      return { ex: 1, ey: 0 }; // Uniform left (+) to right (-)
-    }
+    if (lab3.pattern === 'plates') return { ex: 1, ey: 0 };
     const sources = [];
     if (lab3.pattern === 'single_pos') sources.push({ x: w * 0.5, y: h * 0.5, q: 1 });
     else if (lab3.pattern === 'single_neg') sources.push({ x: w * 0.5, y: h * 0.5, q: -1 });
-    else if (lab3.pattern === 'dipole') {
-      sources.push({ x: w * 0.33, y: h * 0.5, q: 1 });
-      sources.push({ x: w * 0.67, y: h * 0.5, q: -1 });
-    } else if (lab3.pattern === 'like_pos') {
-      sources.push({ x: w * 0.33, y: h * 0.5, q: 1 });
-      sources.push({ x: w * 0.67, y: h * 0.5, q: 1 });
-    }
+    else if (lab3.pattern === 'dipole') { sources.push({ x: w * 0.33, y: h * 0.5, q: 1 }); sources.push({ x: w * 0.67, y: h * 0.5, q: -1 }); }
+    else if (lab3.pattern === 'like_pos') { sources.push({ x: w * 0.33, y: h * 0.5, q: 1 }); sources.push({ x: w * 0.67, y: h * 0.5, q: 1 }); }
     let ex = 0, ey = 0;
     sources.forEach((s) => {
-      const dx = x - s.x, dy = y - s.y;
-      const r2 = Math.max(900, dx * dx + dy * dy);
-      const r = Math.sqrt(r2);
-      ex += (s.q * dx) / (r2 * r);
-      ey += (s.q * dy) / (r2 * r);
+      const dx = x - s.x, dy = y - s.y, r2 = Math.max(900, dx * dx + dy * dy), r = Math.sqrt(r2);
+      ex += (s.q * dx) / (r2 * r); ey += (s.q * dy) / (r2 * r);
     });
     const mag = Math.hypot(ex, ey) || 1;
     return { ex: ex / mag, ey: ey / mag, sources };
@@ -497,71 +303,42 @@
     ctx.clearRect(0, 0, w, h);
 
     if (lab3.pattern === 'plates') {
-      // Positive plate left, Negative plate right
       const lx = w * 0.2, rx = w * 0.8;
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(lx - 12, 45, 12, h - 90);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(rx, 45, 12, h - 90);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(lx - 12, 45, 12, h - 90);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(rx, 45, 12, h - 90);
       for (let i = 0; i < 7; i++) {
         const py = 65 + i * ((h - 130) / 6);
         drawArrow(ctx, lx + 8, py, rx - 8, py, 'rgba(250, 204, 21, 0.8)', 2);
-        ctx.fillStyle = '#fff';
-        ctx.font = '700 12px monospace';
-        ctx.fillText('+', lx - 10, py + 4);
-        ctx.fillText('−', rx + 2, py + 4);
+        ctx.fillStyle = '#fff'; ctx.font = '700 12px monospace';
+        ctx.fillText('+', lx - 10, py + 4); ctx.fillText('−', rx + 2, py + 4);
       }
-      ctx.fillStyle = '#fde047';
-      ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+      ctx.fillStyle = '#fde047'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
       ctx.fillText(lang === 'zh' ? '匀强电场：平行等距，正板 → 负板' : 'Uniform Field: Parallel, equally spaced (+ → −)', w * 0.24, 30);
     } else {
-      // Vector grid of electric field arrows
       const step = 42;
       for (let gx = 32; gx < w - 20; gx += step) {
         for (let gy = 32; gy < h - 20; gy += step) {
           const f = getFieldAt(gx, gy, w, h);
-          const nearSrc = (f.sources || []).some((s) => Math.hypot(gx - s.x, gy - s.y) < 34);
-          if (nearSrc) continue;
+          if ((f.sources || []).some((s) => Math.hypot(gx - s.x, gy - s.y) < 34)) continue;
           drawArrow(ctx, gx - f.ex * 11, gy - f.ey * 11, gx + f.ex * 11, gy + f.ey * 11, 'rgba(250, 204, 21, 0.72)', 1.7);
         }
       }
-      // Draw source charges
-      const f0 = getFieldAt(0, 0, w, h);
-      (f0.sources || []).forEach((s) => {
+      (getFieldAt(0, 0, w, h).sources || []).forEach((s) => {
         ctx.fillStyle = s.q > 0 ? '#ef4444' : '#38bdf8';
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, 22, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = '#fff';
-        ctx.font = '800 22px monospace';
-        ctx.fillText(s.q > 0 ? '+' : '−', s.x - 7, s.y + 7);
+        ctx.beginPath(); ctx.arc(s.x, s.y, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '800 22px monospace'; ctx.fillText(s.q > 0 ? '+' : '−', s.x - 7, s.y + 7);
       });
     }
 
-    // Draggable Test Charge + Live Force Vector
-    const tx = lab3.tx * w;
-    const ty = lab3.ty * h;
-    const f = getFieldAt(tx, ty, w, h);
-    const fx = f.ex * lab3.testSign;
-    const fy = f.ey * lab3.testSign;
-
+    const tx = lab3.tx * w, ty = lab3.ty * h, f = getFieldAt(tx, ty, w, h);
+    const fx = f.ex * lab3.testSign, fy = f.ey * lab3.testSign;
     drawArrow(ctx, tx, ty, tx + fx * 46, ty + fy * 46, '#10b981', 3.5);
     ctx.fillStyle = lab3.testSign > 0 ? '#f97316' : '#a855f7';
-    ctx.beginPath();
-    ctx.arc(tx, ty, 14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = '#fff';
-    ctx.font = '800 15px monospace';
-    ctx.fillText(lab3.testSign > 0 ? '+' : '−', tx - 5, ty + 5);
-    ctx.fillStyle = '#6ee7b7';
-    ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
-    ctx.fillText('F', tx + fx * 52 - 4, ty + fy * 52 + 4);
+    ctx.beginPath(); ctx.arc(tx, ty, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '800 15px monospace'; ctx.fillText(lab3.testSign > 0 ? '+' : '−', tx - 5, ty + 5);
+    ctx.fillStyle = '#6ee7b7'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif'; ctx.fillText('F', tx + fx * 52 - 4, ty + fy * 52 + 4);
   }
 
   function bindLab3Pointer() {
@@ -579,47 +356,27 @@
     window.addEventListener('pointerup', () => { lab3.dragging = false; });
   }
 
-  // ==================== LAB 4 STATE: CURRENT & Q = I t ====================
-  const lab4 = {
-    chargeC: 120,
-    timeVal: 60,
-    timeUnit: 's', // 's' | 'min'
-    flowMode: 'electron' // 'electron' (- -> +) | 'conventional' (+ -> -)
-  };
-
+  // ==================== LAB 4: CURRENT & Q = I t ====================
+  const lab4 = { chargeC: 120, timeVal: 60, timeUnit: 's', flowMode: 'electron' };
   window.updateLab4 = function () {
-    const qEl = document.getElementById('l4-q-slider');
-    const tEl = document.getElementById('l4-t-slider');
-    const uEl = document.getElementById('l4-t-unit');
+    const qEl = document.getElementById('l4-q-slider'), tEl = document.getElementById('l4-t-slider'), uEl = document.getElementById('l4-t-unit');
     if (qEl) lab4.chargeC = Number(qEl.value);
     if (tEl) lab4.timeVal = Number(tEl.value);
     if (uEl) lab4.timeUnit = uEl.value;
     syncLab4UI();
   };
-
-  window.setLab4FlowMode = function (mode) {
-    lab4.flowMode = mode;
-    syncLab4UI();
-  };
+  window.setLab4FlowMode = function (mode) { lab4.flowMode = mode; syncLab4UI(); };
 
   function syncLab4UI() {
     const seconds = lab4.timeUnit === 'min' ? lab4.timeVal * 60 : lab4.timeVal;
     const currentA = lab4.chargeC / Math.max(1, seconds);
-    const electrons = (lab4.chargeC * 6.24e18).toExponential(2);
-
-    const qTxt = document.getElementById('l4-q-val');
-    const tTxt = document.getElementById('l4-t-val');
-    const iOut = document.getElementById('l4-i-out');
-    const eOut = document.getElementById('l4-e-out');
-    const secOut = document.getElementById('l4-sec-out');
-    if (qTxt) qTxt.textContent = `${lab4.chargeC} C`;
-    if (tTxt) tTxt.textContent = `${lab4.timeVal} ${lab4.timeUnit}`;
-    if (iOut) iOut.textContent = `${currentA.toFixed(2)} A`;
-    if (eOut) eOut.textContent = electrons;
-    if (secOut) secOut.textContent = `${seconds} s`;
-
-    const bElec = document.getElementById('l4-mode-elec');
-    const bConv = document.getElementById('l4-mode-conv');
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('l4-q-val', `${lab4.chargeC} C`);
+    setTxt('l4-t-val', `${lab4.timeVal} ${lab4.timeUnit}`);
+    setTxt('l4-i-out', `${currentA.toFixed(2)} A`);
+    setTxt('l4-e-out', (lab4.chargeC * 6.24e18).toExponential(2));
+    setTxt('l4-sec-out', `${seconds} s`);
+    const bElec = document.getElementById('l4-mode-elec'), bConv = document.getElementById('l4-mode-conv');
     if (bElec) bElec.classList.toggle('active', lab4.flowMode === 'electron');
     if (bConv) bConv.classList.toggle('active', lab4.flowMode === 'conventional');
   }
@@ -633,80 +390,486 @@
     const seconds = lab4.timeUnit === 'min' ? lab4.timeVal * 60 : lab4.timeVal;
     const currentA = lab4.chargeC / Math.max(1, seconds);
     const speed = Math.min(220, 24 + currentA * 38);
+    const lx = 75, rx = w - 75, ty = 65, by = h - 70, mx = (lx + rx) / 2;
 
-    // Draw closed rectangular circuit loop
-    const lx = 75, rx = w - 75, ty = 65, by = h - 70;
-    ctx.strokeStyle = '#64748b';
-    ctx.lineWidth = 6;
-    ctx.strokeRect(lx, ty, rx - lx, by - ty);
-
-    // Cell at top centre (+ on left, - on right)
-    const mx = (lx + rx) / 2;
-    ctx.fillStyle = '#020617';
-    ctx.fillRect(mx - 22, ty - 24, 44, 48);
-    // Long positive line (left), short thick negative line (right)
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(mx - 10, ty - 22); ctx.lineTo(mx - 10, ty + 22); ctx.stroke();
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(mx + 10, ty - 12); ctx.lineTo(mx + 10, ty + 12); ctx.stroke();
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 6; ctx.strokeRect(lx, ty, rx - lx, by - ty);
+    ctx.fillStyle = '#020617'; ctx.fillRect(mx - 22, ty - 24, 44, 48);
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(mx - 10, ty - 22); ctx.lineTo(mx - 10, ty + 22); ctx.stroke();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(mx + 10, ty - 12); ctx.lineTo(mx + 10, ty + 12); ctx.stroke();
     ctx.fillStyle = '#ef4444'; ctx.font = '800 14px monospace'; ctx.fillText('+', mx - 28, ty - 12);
     ctx.fillStyle = '#38bdf8'; ctx.fillText('−', mx + 18, ty - 12);
 
-    // Ammeter (in series) on bottom wire
-    ctx.fillStyle = '#0f172a';
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(mx, by, 24, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#6ee7b7';
-    ctx.font = '800 15px JetBrains Mono, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('A', mx, by - 2);
-    ctx.font = '700 10px JetBrains Mono, monospace';
-    ctx.fillText(`${currentA.toFixed(2)}A`, mx, by + 13);
-    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(mx, by, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#6ee7b7'; ctx.font = '800 15px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('A', mx, by - 2); ctx.font = '700 10px JetBrains Mono, monospace'; ctx.fillText(`${currentA.toFixed(2)}A`, mx, by + 13); ctx.textAlign = 'left';
 
-    // Moving charges around perimeter
-    // Perimeter path: top-right -> right -> bottom -> left -> top-left
-    // Conventional (+ -> -): leaves + (left of cell), goes CCW (left -> bottom -> right -> top-right)
-    // Electrons (- -> +): leaves - (right of cell), goes CW (right -> bottom -> left -> top-left)
-    const cw = lab4.flowMode === 'electron';
-    const W = rx - lx, H = by - ty;
-    const perim = 2 * (W + H);
-    const count = 16;
-    for (let i = 0; i < count; i++) {
-      let s = ((i / count) * perim + (cw ? 1 : -1) * elapsed * speed) % perim;
+    const cw = lab4.flowMode === 'electron', W = rx - lx, H = by - ty, perim = 2 * (W + H);
+    for (let i = 0; i < 16; i++) {
+      let s = ((i / 16) * perim + (cw ? 1 : -1) * elapsed * speed) % perim;
       if (s < 0) s += perim;
       let px, py;
       if (s < W) { px = lx + s; py = ty; }
       else if (s < W + H) { px = rx; py = ty + (s - W); }
       else if (s < 2 * W + H) { px = rx - (s - W - H); py = by; }
       else { px = lx; py = by - (s - 2 * W - H); }
-
-      // Skip directly over cell gap & ammeter body
       if (Math.abs(py - ty) < 10 && Math.abs(px - mx) < 26) continue;
       if (Math.abs(py - by) < 10 && Math.abs(px - mx) < 28) continue;
-
-      ctx.fillStyle = cw ? '#38bdf8' : '#facc15';
-      ctx.beginPath();
-      ctx.arc(px, py, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '800 10px monospace';
-      ctx.fillText(cw ? '−' : '+', px - 3, py + 3.5);
+      ctx.fillStyle = cw ? '#38bdf8' : '#facc15'; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 10px monospace'; ctx.fillText(cw ? '−' : '+', px - 3, py + 3.5);
     }
 
-    // Banner caption
-    ctx.fillStyle = cw ? '#7dd3fc' : '#fde047';
-    ctx.font = '700 13px Plus Jakarta Sans, sans-serif';
-    const dirLabel = cw
-      ? (lang === 'zh' ? '🔵 真实自由电子流向：从电池负极 (−) → 正极 (+)' : '🔵 Electron Flow: Negative (−) → Positive (+)')
-      : (lang === 'zh' ? '🟡 传统电流方向：从电池正极 (+) → 负极 (−)' : '🟡 Conventional Current: Positive (+) → Negative (−)');
-    ctx.fillText(dirLabel, 24, 28);
+    ctx.fillStyle = cw ? '#7dd3fc' : '#fde047'; ctx.font = '700 13px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(cw
+      ? (lang === 'zh' ? '🔵 真实自由电子流向：负极 (−) → 正极 (+)' : '🔵 Electron Flow: Negative (−) → Positive (+)')
+      : (lang === 'zh' ? '🟡 传统电流方向：正极 (+) → 负极 (−)' : '🟡 Conventional Current: Positive (+) → Negative (−)'), 24, 28);
+  }
+
+  // ==================== LAB 5: OHM'S LAW, WIRE R ∝ L/A & LIVE I-V CURVE ====================
+  const lab5 = { mode: 'resistor', voltage: 6, length: 1.0, area: 1.0, material: 'nichrome' };
+  const WIRE_RHO = { copper: 2.0, constantan: 4.0, nichrome: 6.0 };
+
+  function computeLab5(V) {
+    const baseR = (WIRE_RHO[lab5.material] || 6.0) * (lab5.length / lab5.area);
+    if (lab5.mode === 'resistor') {
+      const I = V / baseR;
+      return { R: baseR, I, P: V * I };
+    }
+    // Non-ohmic filament lamp: resistance rises with voltage/heating (R(V) = baseR * (1 + 0.14 * V^1.15))
+    const effR = baseR * (1 + 0.16 * Math.pow(Math.abs(V), 1.15));
+    const I = V / effR;
+    return { R: effR, I, P: V * I };
+  }
+
+  window.setLab5Mode = function (m) { lab5.mode = m; syncLab5UI(); };
+  window.updateLab5 = function () {
+    const vEl = document.getElementById('l5-v-slider');
+    const lEl = document.getElementById('l5-l-slider');
+    const aEl = document.getElementById('l5-a-slider');
+    const mEl = document.getElementById('l5-mat-sel');
+    if (vEl) lab5.voltage = Number(vEl.value);
+    if (lEl) lab5.length = Number(lEl.value);
+    if (aEl) lab5.area = Number(aEl.value);
+    if (mEl) lab5.material = mEl.value;
+    syncLab5UI();
+  };
+
+  function syncLab5UI() {
+    const { R, I, P } = computeLab5(lab5.voltage);
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('l5-v-val', `${lab5.voltage.toFixed(1)} V`);
+    setTxt('l5-l-val', `${lab5.length.toFixed(1)} m`);
+    setTxt('l5-a-val', `${lab5.area.toFixed(1)} mm²`);
+    setTxt('l5-r-out', `${R.toFixed(2)} Ω`);
+    setTxt('l5-i-out', `${I.toFixed(2)} A`);
+    setTxt('l5-p-out', `${P.toFixed(2)} W`);
+    const bRes = document.getElementById('l5-mode-res'), bLamp = document.getElementById('l5-mode-lamp');
+    if (bRes) bRes.classList.toggle('active', lab5.mode === 'resistor');
+    if (bLamp) bLamp.classList.toggle('active', lab5.mode === 'lamp');
+  }
+
+  function renderLab5() {
+    const res = setupCanvas(document.getElementById('canvas-lab5'));
+    if (!res) return;
+    const { ctx, w, h } = res;
+    ctx.clearRect(0, 0, w, h);
+
+    // Top wire visual (scales length & thickness)
+    const wireLenPx = 80 + lab5.length * 70;
+    const wireThick = 6 + lab5.area * 8;
+    const wx = 32, wy = 48;
+    ctx.fillStyle = lab5.mode === 'lamp' ? `rgba(250, 204, 21, ${0.25 + 0.7 * (lab5.voltage / 12)})` : 'rgba(245, 158, 11, 0.55)';
+    ctx.strokeStyle = lab5.mode === 'lamp' ? '#facc15' : '#fbbf24';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(wx, wy - wireThick / 2, Math.min(w - 64, wireLenPx), wireThick, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(lab5.mode === 'resistor'
+      ? (lang === 'zh' ? `金属导线 R ∝ L/A (L=${lab5.length.toFixed(1)}m, A=${lab5.area.toFixed(1)}mm²)` : `Wire R ∝ L/A (L=${lab5.length.toFixed(1)}m, A=${lab5.area.toFixed(1)}mm²)`)
+      : (lang === 'zh' ? '白炽钨丝灯：高电压升温 → 电阻增大 → 曲线变弯平缓' : 'Filament Lamp: Heating raises R → I-V curve flattens'), wx, 24);
+
+    // Live I-V Graph axes
+    const gx = 68, gy = 86, gw = w - 108, gh = h - 130;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)'; ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const yy = gy + (gh / 4) * i;
+      ctx.beginPath(); ctx.moveTo(gx, yy); ctx.lineTo(gx + gw, yy); ctx.stroke();
+    }
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+    ctx.fillStyle = '#94a3b8'; ctx.font = '700 11px JetBrains Mono, monospace';
+    ctx.fillText('I (A)', gx - 42, gy + 10);
+    ctx.fillText('V (V)', gx + gw - 26, gy + gh + 22);
+    ctx.fillText('0', gx - 14, gy + gh + 14);
+    ctx.fillText('12V', gx + gw - 16, gy + gh + 14);
+
+    const maxI = Math.max(2.5, computeLab5(12).I * 1.25);
+    ctx.fillText(`${maxI.toFixed(1)}A`, gx - 46, gy + 26);
+
+    // Plot curve from V = 0 to 12 V
+    ctx.strokeStyle = lab5.mode === 'resistor' ? '#38bdf8' : '#facc15';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let s = 0; s <= 48; s++) {
+      const v = (s / 48) * 12;
+      const { I } = computeLab5(v);
+      const px = gx + (v / 12) * gw;
+      const py = gy + gh - Math.min(1, I / maxI) * gh;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Active operating point dot
+    const cur = computeLab5(lab5.voltage);
+    const dotX = gx + (lab5.voltage / 12) * gw;
+    const dotY = gy + gh - Math.min(1, cur.I / maxI) * gh;
+    ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(dotX, dotY, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#6ee7b7'; ctx.font = '700 11px JetBrains Mono, monospace';
+    ctx.fillText(`(${lab5.voltage.toFixed(1)}V, ${cur.I.toFixed(2)}A)`, Math.min(gx + gw - 115, dotX + 10), Math.max(gy + 16, dotY - 10));
+  }
+
+  // ==================== LAB 6: SERIES VS PARALLEL & JUNCTION RULE ====================
+  const lab6 = { mode: 'series', voltage: 12, r1: 6, r2: 3 };
+  window.setLab6Mode = function (m) { lab6.mode = m; syncLab6UI(); };
+  window.updateLab6 = function () {
+    const vEl = document.getElementById('l6-v-slider'), r1El = document.getElementById('l6-r1-slider'), r2El = document.getElementById('l6-r2-slider');
+    if (vEl) lab6.voltage = Number(vEl.value);
+    if (r1El) lab6.r1 = Number(r1El.value);
+    if (r2El) lab6.r2 = Number(r2El.value);
+    syncLab6UI();
+  };
+
+  function calcLab6() {
+    if (lab6.mode === 'series') {
+      const rt = lab6.r1 + lab6.r2;
+      const it = lab6.voltage / rt;
+      return { rt, it, i1: it, i2: it, v1: it * lab6.r1, v2: it * lab6.r2 };
+    }
+    const rt = (lab6.r1 * lab6.r2) / (lab6.r1 + lab6.r2);
+    const i1 = lab6.voltage / lab6.r1;
+    const i2 = lab6.voltage / lab6.r2;
+    return { rt, it: i1 + i2, i1, i2, v1: lab6.voltage, v2: lab6.voltage };
+  }
+
+  function syncLab6UI() {
+    const c = calcLab6();
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('l6-v-val', `${lab6.voltage} V`);
+    setTxt('l6-r1-val', `${lab6.r1} Ω`);
+    setTxt('l6-r2-val', `${lab6.r2} Ω`);
+    setTxt('l6-rt-out', `${c.rt.toFixed(2)} Ω`);
+    setTxt('l6-it-out', `${c.it.toFixed(2)} A`);
+    setTxt('l6-b1-out', `${c.i1.toFixed(2)}A / ${c.v1.toFixed(1)}V`);
+    setTxt('l6-b2-out', `${c.i2.toFixed(2)}A / ${c.v2.toFixed(1)}V`);
+    const bSer = document.getElementById('l6-mode-ser'), bPar = document.getElementById('l6-mode-par');
+    if (bSer) bSer.classList.toggle('active', lab6.mode === 'series');
+    if (bPar) bPar.classList.toggle('active', lab6.mode === 'parallel');
+    const note = document.getElementById('l6-note');
+    if (note) {
+      note.textContent = lab6.mode === 'series'
+        ? (lang === 'zh' ? `✅ 串联：电流处处相等 (${c.it.toFixed(2)} A)，电压分配 (${c.v1.toFixed(1)}V + ${c.v2.toFixed(1)}V = ${lab6.voltage}V)，总电阻相加 R_T = ${c.rt.toFixed(2)} Ω。` : `✅ Series: Same I (${c.it.toFixed(2)} A), V shared (${c.v1.toFixed(1)}V + ${c.v2.toFixed(1)}V = ${lab6.voltage}V), R_T = ${c.rt.toFixed(2)} Ω.`)
+        : (lang === 'zh' ? `✅ 并联：各支路同为 ${lab6.voltage} V，节点规律 ${c.i1.toFixed(2)}A + ${c.i2.toFixed(2)}A = ${c.it.toFixed(2)}A，总电阻 R_T = ${c.rt.toFixed(2)} Ω（小于最小支路！）。` : `✅ Parallel: Both branches get ${lab6.voltage} V, Junction Rule ${c.i1.toFixed(2)}A + ${c.i2.toFixed(2)}A = ${c.it.toFixed(2)}A, R_T = ${c.rt.toFixed(2)} Ω (< smallest!).`);
+    }
+  }
+
+  function renderLab6() {
+    const res = setupCanvas(document.getElementById('canvas-lab6'));
+    if (!res) return;
+    const { ctx, w, h } = res;
+    ctx.clearRect(0, 0, w, h);
+    const c = calcLab6();
+
+    const lx = 64, rx = w - 64, ty = 52, by = h - 52, mx = (lx + rx) / 2;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+
+    if (lab6.mode === 'series') {
+      ctx.strokeRect(lx, ty, rx - lx, by - ty);
+      // Battery top
+      ctx.fillStyle = '#020617'; ctx.fillRect(mx - 26, ty - 18, 52, 36);
+      ctx.fillStyle = '#fde047'; ctx.font = '800 13px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`${lab6.voltage} V`, mx, ty + 5);
+      // Two series resistors on bottom
+      const r1x = lx + (rx - lx) * 0.3, r2x = lx + (rx - lx) * 0.7;
+      [[r1x, lab6.r1, c.v1, 'R₁'], [r2x, lab6.r2, c.v2, 'R₂']].forEach(([x, r, v, lbl]) => {
+        ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+        ctx.fillRect(x - 42, by - 18, 84, 36); ctx.strokeRect(x - 42, by - 18, 84, 36);
+        ctx.fillStyle = '#fff'; ctx.font = '700 12px JetBrains Mono, monospace'; ctx.fillText(`${lbl}=${r}Ω`, x, by + 4);
+        ctx.fillStyle = '#a78bfa'; ctx.fillText(`V=${v.toFixed(1)}V`, x, by - 26);
+      });
+      // Main ammeter on left
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(lx, (ty + by) / 2, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#6ee7b7'; ctx.font = '700 11px JetBrains Mono, monospace'; ctx.fillText(`${c.it.toFixed(2)}A`, lx, (ty + by) / 2 + 4);
+      // Moving dots
+      const dotSpeed = Math.min(180, 28 + c.it * 24);
+      const W = rx - lx, H = by - ty, perim = 2 * (W + H);
+      for (let i = 0; i < 10; i++) {
+        const s = ((i / 10) * perim + elapsed * dotSpeed) % perim;
+        let px, py;
+        if (s < W) { px = lx + s; py = ty; }
+        else if (s < W + H) { px = rx; py = ty + (s - W); }
+        else if (s < 2 * W + H) { px = rx - (s - W - H); py = by; }
+        else { px = lx; py = by - (s - 2 * W - H); }
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.textAlign = 'left';
+    } else {
+      // Parallel: top supply + 2 branches (midY and by)
+      const midY = (ty + by) / 2 + 6;
+      ctx.strokeRect(lx, ty, rx - lx, by - ty);
+      ctx.beginPath(); ctx.moveTo(lx, midY); ctx.lineTo(rx, midY); ctx.stroke();
+
+      ctx.fillStyle = '#020617'; ctx.fillRect(mx - 26, ty - 18, 52, 36);
+      ctx.fillStyle = '#fde047'; ctx.font = '800 13px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`${lab6.voltage} V`, mx, ty + 5);
+
+      // Main ammeter top-left
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(lx + 65, ty, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#6ee7b7'; ctx.font = '700 10px JetBrains Mono, monospace'; ctx.fillText(`${c.it.toFixed(1)}A`, lx + 65, ty + 4);
+
+      // Branch 1 (midY) & Branch 2 (by)
+      [[midY, lab6.r1, c.i1, 'R₁'], [by, lab6.r2, c.i2, 'R₂']].forEach(([y, r, ib, lbl]) => {
+        ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+        ctx.fillRect(mx - 44, y - 16, 88, 32); ctx.strokeRect(mx - 44, y - 16, 88, 32);
+        ctx.fillStyle = '#fff'; ctx.font = '700 12px JetBrains Mono, monospace'; ctx.fillText(`${lbl}=${r}Ω`, mx, y + 4);
+        ctx.fillStyle = '#6ee7b7'; ctx.fillText(`I=${ib.toFixed(2)}A`, lx + 72, y - 10);
+        ctx.fillStyle = '#a78bfa'; ctx.fillText(`${lab6.voltage}V`, rx - 62, y - 10);
+        // Branch animated flow dots (speed proportional to branch current)
+        const sp = Math.min(180, 20 + ib * 24);
+        for (let k = 0; k < 4; k++) {
+          const px = lx + 12 + ((k * ((rx - lx - 24) / 4) + elapsed * sp) % (rx - lx - 24));
+          if (Math.abs(px - mx) < 48) continue;
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(px, y, 5, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+      ctx.textAlign = 'left';
+    }
+  }
+
+  // ==================== LAB 7: POTENTIAL DIVIDER + LDR & THERMISTOR ====================
+  const lab7 = { sensor: 'ldr', env: 50, rFixed: 2.0, vin: 12.0 };
+  window.setLab7Sensor = function (s) { lab7.sensor = s; syncLab7UI(); };
+  window.updateLab7 = function () {
+    const eEl = document.getElementById('l7-env-slider'), rEl = document.getElementById('l7-rf-slider');
+    if (eEl) lab7.env = Number(eEl.value);
+    if (rEl) lab7.rFixed = Number(rEl.value);
+    syncLab7UI();
+  };
+
+  function calcLab7() {
+    // Both LDR (LURD) and NTC Thermistor (TURD): higher env -> LOWER resistance (0.5 kΩ to 9.5 kΩ)
+    const rSensor = 0.5 + ((100 - lab7.env) / 100) * 9.0;
+    let r1, r2;
+    if (lab7.sensor === 'ldr') {
+      r1 = lab7.rFixed;
+      r2 = rSensor; // Output across LDR -> turns ON in DARK!
+    } else {
+      r1 = rSensor; // NTC thermistor on top -> output across fixed R2 -> turns ON when HOT!
+      r2 = lab7.rFixed;
+    }
+    const vout = lab7.vin * (r2 / (r1 + r2));
+    return { rSensor, r1, r2, vout, triggered: vout >= 6.0 };
+  }
+
+  function syncLab7UI() {
+    const c = calcLab7();
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const envLbl = document.getElementById('l7-env-label');
+    if (envLbl) {
+      envLbl.textContent = lab7.sensor === 'ldr'
+        ? (lang === 'zh' ? '☀️ 环境光照强度 (Light Intensity)' : '☀️ Light Intensity')
+        : (lang === 'zh' ? '🌡️ 环境温度 (Temperature)' : '🌡️ Temperature');
+    }
+    setTxt('l7-env-val', lab7.sensor === 'ldr' ? `${lab7.env}%` : `${Math.round(10 + lab7.env * 0.7)} °C`);
+    setTxt('l7-rf-val', `${lab7.rFixed.toFixed(1)} kΩ`);
+    setTxt('l7-rs-out', `${c.rSensor.toFixed(1)} kΩ`);
+    setTxt('l7-vout-out', `${c.vout.toFixed(2)} V`);
+    const loadEl = document.getElementById('l7-load-out');
+    if (loadEl) {
+      loadEl.textContent = c.triggered
+        ? (lab7.sensor === 'ldr' ? (lang === 'zh' ? '🌙 夜灯自动开启 (ON)' : '🌙 Night-Light ON') : (lang === 'zh' ? '💨 散热风扇启动 (ON)' : '💨 Cooling Fan ON'))
+        : (lang === 'zh' ? '⭕ 待机关闭 (OFF)' : '⭕ Standby OFF');
+      loadEl.style.color = c.triggered ? '#10b981' : '#94a3b8';
+    }
+    const bLdr = document.getElementById('l7-mode-ldr'), bTh = document.getElementById('l7-mode-th');
+    if (bLdr) bLdr.classList.toggle('active', lab7.sensor === 'ldr');
+    if (bTh) bTh.classList.toggle('active', lab7.sensor === 'thermistor');
+    const note = document.getElementById('l7-note');
+    if (note) {
+      note.textContent = lab7.sensor === 'ldr'
+        ? (lang === 'zh' ? '💡 LURD 口诀：天黑（光照↓）→ LDR 阻值↑ → LDR 分压 V_out↑ → 达到 6.0 V 自动点亮夜灯！' : '💡 LURD: Dark (Light ↓) → R_LDR ↑ → V_out across LDR ↑ → Switches Night-Light ON at ≥ 6.0 V!')
+        : (lang === 'zh' ? '🔥 TURD 口诀：升温（温度↑）→ NTC 热敏阻值↓ → 下方定值电阻分压 V_out↑ → 达到 6.0 V 自动开启风扇！' : '🔥 TURD: Hot (Temp ↑) → R_thermistor ↓ → V_out across fixed resistor ↑ → Switches Fan ON at ≥ 6.0 V!');
+    }
+  }
+
+  function renderLab7() {
+    const res = setupCanvas(document.getElementById('canvas-lab7'));
+    if (!res) return;
+    const { ctx, w, h } = res;
+    ctx.clearRect(0, 0, w, h);
+    const c = calcLab7();
+
+    const cx = w * 0.34, topY = 48, midY = h * 0.5, botY = h - 48;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx, botY); ctx.stroke();
+    // V_in rail labels
+    ctx.fillStyle = '#ef4444'; ctx.font = '800 13px JetBrains Mono, monospace'; ctx.fillText('+12 V (V_in)', cx - 44, topY - 12);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('0 V', cx - 12, botY + 20);
+
+    // R1 (top) and R2 (bottom)
+    const drawRes = (y, name, val, isSensor) => {
+      ctx.fillStyle = isSensor ? 'rgba(245, 158, 11, 0.25)' : '#1e293b';
+      ctx.strokeStyle = isSensor ? '#f59e0b' : '#38bdf8'; ctx.lineWidth = 2.5;
+      ctx.fillRect(cx - 56, y - 22, 112, 44); ctx.strokeRect(cx - 56, y - 22, 112, 44);
+      ctx.fillStyle = '#fff'; ctx.font = '700 12px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(name, cx, y - 3);
+      ctx.fillStyle = '#fde68a'; ctx.fillText(`${val.toFixed(1)} kΩ`, cx, y + 14);
+      ctx.textAlign = 'left';
+    };
+    drawRes((topY + midY) / 2, lab7.sensor === 'ldr' ? 'R₁ Fixed' : 'R₁ NTC Thermistor', c.r1, lab7.sensor === 'thermistor');
+    drawRes((midY + botY) / 2, lab7.sensor === 'ldr' ? 'R₂ LDR' : 'R₂ Fixed', c.r2, lab7.sensor === 'ldr');
+
+    // Output tap lines to Load (Night-Light or Fan) on right
+    const lx = w * 0.72;
+    ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx, midY); ctx.lineTo(lx, midY); ctx.moveTo(cx, botY); ctx.lineTo(lx, botY); ctx.stroke();
+
+    // Load circle
+    const loadY = (midY + botY) / 2;
+    if (c.triggered) {
+      const grad = ctx.createRadialGradient(lx, loadY, 6, lx, loadY, 54);
+      grad.addColorStop(0, lab7.sensor === 'ldr' ? 'rgba(250, 204, 21, 0.8)' : 'rgba(56, 189, 248, 0.75)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(lx, loadY, 54, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = c.triggered ? '#10b981' : '#64748b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(lx, loadY, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '800 14px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+    ctx.fillText(`${c.vout.toFixed(1)}V`, lx, loadY + 5);
+    ctx.fillStyle = c.triggered ? '#6ee7b7' : '#94a3b8'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(lab7.sensor === 'ldr' ? (c.triggered ? '🌙 LAMP ON' : 'LAMP OFF') : (c.triggered ? '💨 FAN ON' : 'FAN OFF'), lx, loadY - 42);
+    ctx.textAlign = 'left';
+  }
+
+  // ==================== LAB 8: MAINS SAFETY & 3-PIN PLUG ====================
+  const lab8 = { fuseRating: 13, current: 4.0, earthed: true, fault: false, fuseBlown: false };
+
+  window.updateLab8 = function () {
+    const fEl = document.getElementById('l8-fuse-sel'), iEl = document.getElementById('l8-i-slider');
+    if (fEl) lab8.fuseRating = Number(fEl.value);
+    if (iEl) lab8.current = Number(iEl.value);
+    if (lab8.current > lab8.fuseRating) lab8.fuseBlown = true;
+    syncLab8UI();
+  };
+  window.toggleLab8Earth = function () { lab8.earthed = !lab8.earthed; syncLab8UI(); };
+  window.triggerLab8Fault = function () {
+    lab8.fault = true;
+    if (lab8.earthed) lab8.fuseBlown = true; // Earth fault creates huge surge -> blows live fuse!
+    syncLab8UI();
+  };
+  window.resetLab8 = function () {
+    lab8.fault = false;
+    lab8.fuseBlown = lab8.current > lab8.fuseRating;
+    syncLab8UI();
+  };
+
+  function syncLab8UI() {
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('l8-i-val', `${lab8.current.toFixed(1)} A`);
+    const eBtn = document.getElementById('l8-earth-btn');
+    if (eBtn) {
+      eBtn.classList.toggle('active', lab8.earthed);
+      eBtn.textContent = lab8.earthed
+        ? (lang === 'zh' ? '🟢 地线已接金属外壳 (Earthed)' : '🟢 Earth Wire Connected')
+        : (lang === 'zh' ? '🔴 地线已断开！(危险测试)' : '🔴 Earth Disconnected! (Hazard)');
+    }
+    const fOut = document.getElementById('l8-fuse-out'), cOut = document.getElementById('l8-case-out'), note = document.getElementById('l8-note');
+    if (fOut) {
+      fOut.textContent = lab8.fuseBlown ? (lang === 'zh' ? '💥 已熔断断开 (BLOWN)' : '💥 BLOWN (Circuit Broken)') : (lang === 'zh' ? '✅ 完好 (INTACT)' : '✅ INTACT');
+      fOut.style.color = lab8.fuseBlown ? '#f59e0b' : '#10b981';
+    }
+    const liveCaseHazard = lab8.fault && !lab8.earthed && !lab8.fuseBlown;
+    if (cOut) {
+      cOut.textContent = liveCaseHazard ? (lang === 'zh' ? '☠️ 危险！外壳带电 230 V' : '☠️ DANGER! Live 230 V Case') : (lang === 'zh' ? '✅ 安全 0 V' : '✅ Safe 0 V');
+      cOut.style.color = liveCaseHazard ? '#ef4444' : '#10b981';
+    }
+    if (note) {
+      if (liveCaseHazard) {
+        note.textContent = lang === 'zh' ? '⚠️ 致命触电危险！无地线时故障电流无处泄放，保险丝未熔断，金属外壳带 230 V 高压！' : '⚠️ FATAL SHOCK HAZARD! Without Earth wire, fuse does NOT blow and metal casing stays live at 230 V!';
+      } else if (lab8.fault && lab8.fuseBlown) {
+        note.textContent = lang === 'zh' ? '✅ 接地保护成功！火线碰壳 → 地线低阻通路泄放极大故障电流 → 瞬间熔断火线保险丝切断电源！' : '✅ Earth protection succeeded! Low-resistance earth path drew huge surge → melted live fuse immediately!';
+      } else if (lab8.fuseBlown) {
+        note.textContent = lang === 'zh' ? `💥 过载保护！电流 (${lab8.current.toFixed(1)} A) 超过保险丝额定值 (${lab8.fuseRating} A)，火线保险丝熔断断电！` : `💥 Overload! Current (${lab8.current.toFixed(1)} A) exceeded ${lab8.fuseRating} A fuse — live fuse melted!`;
+      } else {
+        note.textContent = lang === 'zh' ? `✅ 正常运行中（功率 ${(lab8.current * 230).toFixed(0)} W）。保险丝额定值 (${lab8.fuseRating} A) 略高于工作电流 (${lab8.current.toFixed(1)} A) 且串联在火线上。` : `✅ Normal operation (${(lab8.current * 230).toFixed(0)} W). Fuse (${lab8.fuseRating} A) on Live wire is safely above ${lab8.current.toFixed(1)} A.`;
+      }
+    }
+  }
+
+  function renderLab8() {
+    const res = setupCanvas(document.getElementById('canvas-lab8'));
+    if (!res) return;
+    const { ctx, w, h } = res;
+    ctx.clearRect(0, 0, w, h);
+
+    // Left: 3-Pin Plug outline
+    const px = 36, py = 46, pw = 210, ph = h - 92;
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.9)'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 16); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+    ctx.fillText('3-Pin Mains Plug (230V AC)', px + 16, py + 22);
+
+    // 3 Pins: Top Earth (Green/Yellow), Left Neutral (Blue), Right Live (Brown) + Fuse
+    const ex = px + pw / 2, ey = py + 58;
+    const nx = px + 46, ny = py + 150;
+    const lx = px + pw - 46, ly = py + 150;
+
+    // Draw wires from plug to metal appliance on right
+    const ax = w - 210, ay = 64, aw = 175, ah = h - 128;
+    const liveHazard = lab8.fault && !lab8.earthed && !lab8.fuseBlown;
+
+    // Metal appliance casing
+    ctx.fillStyle = liveHazard ? 'rgba(239, 68, 68, 0.25)' : 'rgba(148, 163, 184, 0.16)';
+    ctx.strokeStyle = liveHazard ? '#ef4444' : '#94a3b8'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(ax, ay, aw, ah, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = liveHazard ? '#fca5a5' : '#e2e8f0'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(liveHazard ? '⚡ LIVE CASING (230V!)' : 'Metal Appliance Casing', ax + 14, ay + 24);
+
+    // Earth wire (Green/Yellow)
+    ctx.strokeStyle = lab8.earthed ? '#22c55e' : 'rgba(100,116,139,0.35)';
+    ctx.setLineDash(lab8.earthed ? [8, 6] : [3, 6]); ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ax + 30, ay); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Neutral wire (Blue)
+    ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(ax + 50, ay + ah - 36); ctx.stroke();
+
+    // Live wire (Brown) through Fuse box
+    const fx = px + pw - 16, fy = ly;
+    ctx.strokeStyle = '#b45309'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(fx, fy); ctx.stroke();
+    // Fuse cartridge
+    ctx.fillStyle = lab8.fuseBlown ? 'rgba(239, 68, 68, 0.35)' : '#1e293b';
+    ctx.strokeStyle = lab8.fuseBlown ? '#ef4444' : '#facc15'; ctx.lineWidth = 2;
+    ctx.fillRect(fx, fy - 12, 48, 24); ctx.strokeRect(fx, fy - 12, 48, 24);
+    ctx.fillStyle = '#fff'; ctx.font = '700 10px JetBrains Mono, monospace';
+    ctx.fillText(lab8.fuseBlown ? 'BLOWN' : `${lab8.fuseRating}A`, fx + 8, fy + 4);
+
+    // Live wire continuing to appliance (or touching metal casing on fault!)
+    ctx.strokeStyle = lab8.fuseBlown ? 'rgba(180,83,9,0.35)' : '#d97706'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(fx + 48, fy);
+    if (lab8.fault) ctx.lineTo(ax, ay + 48); // Touches casing!
+    else ctx.lineTo(ax + 50, ay + 64);
+    ctx.stroke();
+
+    // Pin badges
+    [[ex, ey, 'E', '#22c55e'], [nx, ny, 'N', '#3b82f6'], [lx, ly, 'L', '#d97706']].forEach(([x, y, t, col]) => {
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 13px JetBrains Mono, monospace'; ctx.textAlign = 'center'; ctx.fillText(t, x, y + 4); ctx.textAlign = 'left';
+    });
   }
 
   // ==================== MAIN ANIMATION LOOP (SINGLE-INSTANCE + VISIBILITY PAUSE) ====================
@@ -720,6 +883,10 @@
     else if (activeLab === 'lab2') renderLab2();
     else if (activeLab === 'lab3') renderLab3();
     else if (activeLab === 'lab4') renderLab4();
+    else if (activeLab === 'lab5') renderLab5();
+    else if (activeLab === 'lab6') renderLab6();
+    else if (activeLab === 'lab7') renderLab7();
+    else if (activeLab === 'lab8') renderLab8();
 
     animationFrameId = requestAnimationFrame(animate);
   }
@@ -756,10 +923,12 @@
   window.toggleElecLang = function () {
     lang = lang === 'zh' ? 'en' : 'zh';
     localStorage.setItem('sky_elec_lang', lang);
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
     applyLang();
   };
 
   function applyLang() {
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
     const btn = document.getElementById('elec-lang-btn');
     if (btn) {
       btn.textContent = lang === 'zh' ? '🌐 中文 / EN' : '🌐 EN / 中文';
@@ -772,6 +941,10 @@
     syncLab2UI();
     syncLab3UI();
     syncLab4UI();
+    syncLab5UI();
+    syncLab6UI();
+    syncLab7UI();
+    syncLab8UI();
   }
 
   window.addEventListener('DOMContentLoaded', () => {

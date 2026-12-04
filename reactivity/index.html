@@ -7,6 +7,28 @@
   <link rel="stylesheet" href="style.css">
   <!-- 生态全域导航组件 -->
   <script src="https://www.igcse.xyz/ecosystem-nav.js" defer></script>
+  <meta name="description" content="Bilingual EN/中文 interactive chemistry simulator for all 25 metals in the IGCSE 0620 Reactivity Series, featuring water/acid reactions, metal displacement, and quick quiz.">
+  <meta property="og:title" content="Reactivity Series of Metals Interactive Chemistry Lab">
+  <meta property="og:description" content="Bilingual EN/中文 interactive chemistry simulator for all 25 metals in the IGCSE 0620 Reactivity Series, featuring water/acid reactions, metal displacement, and quick quiz.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sky.igcse.xyz/reactivity/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Reactivity Series of Metals Interactive Chemistry Lab",
+  "description": "Bilingual EN/中文 interactive chemistry simulator for all 25 metals in the IGCSE 0620 Reactivity Series, featuring water/acid reactions, metal displacement, and quick quiz.",
+  "url": "https://sky.igcse.xyz/reactivity/",
+  "educationalLevel": "Grade 8 / IGCSE",
+  "inLanguage": [
+    "zh-CN",
+    "en"
+  ],
+  "learningResourceType": "Interactive Practice & Simulation",
+  "about": "Chemistry (Reactivity Series of Metals)",
+  "isAccessibleForFree": true
+}
+  </script>
 </head>
 <body>
   <!-- 全域生态顶栏 (Sky 席位高亮) -->
@@ -16,7 +38,7 @@
   <header class="top-header">
     <div class="header-left">
       <a href="https://sky.igcse.xyz/" class="nav-back-to-sky" title="返回 Sky 科学词汇与大练兵首页">
-        ← 返回 Sky 首页
+        <span data-i18n="backHome">← 返回 Sky 首页</span>
       </a>
       <div class="logo-badge">⚗️</div>
       <div>
@@ -41,8 +63,8 @@
     <!-- 左侧：严格复刻原图的交互式金属活动性顺序表 -->
     <section class="chart-panel card-surface" aria-label="金属活动性顺序表">
       <div class="panel-header">
-        <h2>📊 原图交互式活动性顺序表</h2>
-        <span class="hint-tag">点击任意元素查看详情并载入实验室</span>
+        <h2 data-i18n="chartTitle">📊 原图交互式活动性顺序表</h2>
+        <span class="hint-tag" data-i18n="chartHint">点击任意元素查看详情并载入实验室</span>
       </div>
 
       <!-- 复刻原图的三列结构：Metals | 渐变向上箭头 | Reactivity 分区 -->
@@ -78,7 +100,7 @@
               <!-- 箭头头部 -->
               <polygon points="30,6 4,58 19,58 19,834 41,834 41,58 56,58" fill="url(#arrowGrad)" stroke="#334155" stroke-width="1.5" />
             </svg>
-            <div class="arrow-vertical-label">活动性由下往上依次增强 (Increasing Reactivity)</div>
+            <div class="arrow-vertical-label" data-i18n="arrowLabel">活动性由下往上依次增强 (Increasing Reactivity)</div>
           </div>
 
           <!-- 右列：四大反应活性色块区（严格按原图比例 6 : 10 : 1 : 7） -->
@@ -138,26 +160,26 @@
               排在活动性顺序表最顶端！遇冷水立即剧烈反应，熔化成银白色小球四处游动，释放大量热量并点燃生成的氢气，产生淡紫色火焰。
             </p>
             <div class="insp-quick-actions">
-              <button class="btn-primary btn-sm" id="loadToWaterAcidBtn">🧪 送入【水/酸反应实验台】</button>
-              <button class="btn-secondary btn-sm" id="loadToDisplaceBtn">🔄 送入【金属置换反应池】</button>
+              <button class="btn-primary btn-sm" id="loadToWaterAcidBtn" data-i18n="btnToLab1">🧪 送入【水/酸反应实验台】</button>
+              <button class="btn-secondary btn-sm" id="loadToDisplaceBtn" data-i18n="btnToLab2">🔄 送入【金属置换反应池】</button>
             </div>
           </div>
         </div>
         <div class="inspector-grid">
           <div class="insp-item">
-            <span class="insp-label">💧 与水反应 (H₂O)</span>
+            <span class="insp-label" data-i18n="lblWater">💧 与水反应 (H₂O)</span>
             <span class="insp-val" id="inspWaterEq">2K + 2H₂O → 2KOH + H₂↑ (剧烈燃烧，紫焰)</span>
           </div>
           <div class="insp-item">
-            <span class="insp-label">🧪 与稀盐酸反应 (HCl)</span>
+            <span class="insp-label" data-i18n="lblAcid">🧪 与稀盐酸反应 (HCl)</span>
             <span class="insp-val" id="inspAcidEq">2K + 2HCl → 2KCl + H₂↑ (极度剧烈/爆炸风险)</span>
           </div>
           <div class="insp-item">
-            <span class="insp-label">⛏️ 自然界存在与冶炼</span>
+            <span class="insp-label" data-i18n="lblExtract">⛏️ 自然界存在与冶炼</span>
             <span class="insp-val" id="inspExtraction">化合态存在；工业采用电解熔融盐法 (Electrolysis) 冶炼</span>
           </div>
           <div class="insp-item">
-            <span class="insp-label">💡 典型教学考点</span>
+            <span class="insp-label" data-i18n="lblTip">💡 典型教学考点</span>
             <span class="insp-val" id="inspTip">保存在煤油中隔绝空气与水分；切勿在实验室直接投入浓酸。</span>
           </div>
         </div>
@@ -167,16 +189,16 @@
       <div class="lab-workspace card-surface">
         <div class="tabs-bar" role="tablist">
           <button class="tab-btn active" data-tab="tab-water-acid" role="tab">
-            🧪 实验一：与水 / 与酸反应对比
+            <span data-i18n="tab1">🧪 实验一：与水 / 与酸反应对比</span>
           </button>
           <button class="tab-btn" data-tab="tab-displacement" role="tab">
-            🔄 实验二：金属置换反应 (湿法冶金)
+            <span data-i18n="tab2">🔄 实验二：金属置换反应 (湿法冶金)</span>
           </button>
           <button class="tab-btn" data-tab="tab-knowledge" role="tab">
-            📘 核心知识点全景图
+            <span data-i18n="tab3">📘 核心知识点全景图</span>
           </button>
           <button class="tab-btn" data-tab="tab-quiz" role="tab">
-            🎯 随堂闯关问答
+            <span data-i18n="tab4">🎯 随堂闯关问答</span>
           </button>
         </div>
 
@@ -184,11 +206,11 @@
         <div class="tab-content active" id="tab-water-acid">
           <div class="lab-controls-bar">
             <div class="control-group">
-              <label for="lab1MetalSelect">选择投入的金属/元素：</label>
+              <label for="lab1MetalSelect" data-i18n="lblSelectMetal">选择投入的金属/元素：</label>
               <select id="lab1MetalSelect" class="select-input"></select>
             </div>
             <div class="control-group">
-              <label for="lab1MediumSelect">选择烧杯试剂环境：</label>
+              <label for="lab1MediumSelect" data-i18n="lblSelectMedium">选择烧杯试剂环境：</label>
               <select id="lab1MediumSelect" class="select-input">
                 <option value="water">💧 冷水 + 酚酞指示剂 (Cold Water + Phenolphthalein)</option>
                 <option value="acid">🧪 稀盐酸 HCl (Dilute Hydrochloric Acid)</option>
@@ -196,8 +218,8 @@
               </select>
             </div>
             <div class="control-buttons">
-              <button id="lab1StartBtn" class="btn-action">▶ 投入样品开始实验</button>
-              <button id="lab1ResetBtn" class="btn-ghost">↺ 重置烧杯</button>
+              <button id="lab1StartBtn" class="btn-action" data-i18n="btnStartLab1">▶ 投入样品开始实验</button>
+              <button id="lab1ResetBtn" class="btn-ghost" data-i18n="btnResetLab1">↺ 重置烧杯</button>
             </div>
           </div>
 
@@ -212,21 +234,21 @@
 
             <div class="telemetry-panel">
               <div class="telemetry-card">
-                <span class="tele-label">🌡️ 溶液温度</span>
+                <span class="tele-label" data-i18n="teleTempLbl">🌡️ 溶液温度</span>
                 <div class="tele-value" id="teleTemp">25.0 °C</div>
                 <div class="progress-bar"><div class="progress-fill temp-fill" id="teleTempBar" style="width: 15%;"></div></div>
               </div>
               <div class="telemetry-card">
-                <span class="tele-label">🫧 H₂ 产生速率</span>
+                <span class="tele-label" data-i18n="teleGasLbl">🫧 H₂ 产生速率</span>
                 <div class="tele-value" id="teleGasRate">0.0 mL/s</div>
                 <div class="progress-bar"><div class="progress-fill gas-fill" id="teleGasBar" style="width: 0%;"></div></div>
               </div>
               <div class="telemetry-card">
-                <span class="tele-label">🎨 溶液酸碱/离子颜色</span>
+                <span class="tele-label" data-i18n="teleColorLbl">🎨 溶液酸碱/离子颜色</span>
                 <div class="tele-value" id="teleColorDesc">无色透明 (pH = 7.0)</div>
               </div>
               <div class="telemetry-card equation-box">
-                <span class="tele-label">📝 实时化学反应方程式 & 现象记录</span>
+                <span class="tele-label" data-i18n="teleEqLbl">📝 实时化学反应方程式 & 现象记录</span>
                 <div class="tele-equation" id="teleEquation">请选择金属并点击投入样品观察现象</div>
                 <div class="tele-phenomenon" id="telePhenomenon"></div>
               </div>
@@ -238,11 +260,11 @@
         <div class="tab-content" id="tab-displacement">
           <div class="lab-controls-bar">
             <div class="control-group">
-              <label for="dispStripSelect">插入金属片 (单质 M₁)：</label>
+              <label for="dispStripSelect" data-i18n="lblDispStrip">插入金属片 (单质 M₁)：</label>
               <select id="dispStripSelect" class="select-input"></select>
             </div>
             <div class="control-group">
-              <label for="dispSolutionSelect">烧杯盐溶液 (化合物 M₂ⁿ⁺)：</label>
+              <label for="dispSolutionSelect" data-i18n="lblDispSol">烧杯盐溶液 (化合物 M₂ⁿ⁺)：</label>
               <select id="dispSolutionSelect" class="select-input">
                 <option value="Cu">CuSO₄ 硫酸铜溶液 (天蓝色 · Cu²⁺)</option>
                 <option value="Ag">AgNO₃ 硝酸银溶液 (无色 · Ag⁺)</option>
@@ -254,8 +276,8 @@
               </select>
             </div>
             <div class="control-buttons">
-              <button id="dispStartBtn" class="btn-action">⬇️ 浸入金属片</button>
-              <button id="dispResetBtn" class="btn-ghost">↺ 取出并重置</button>
+              <button id="dispStartBtn" class="btn-action" data-i18n="btnDispStart">⬇️ 浸入金属片</button>
+              <button id="dispResetBtn" class="btn-ghost" data-i18n="btnDispReset">↺ 取出并重置</button>
             </div>
           </div>
 
@@ -265,20 +287,20 @@
             </div>
             <div class="telemetry-panel">
               <div class="telemetry-card">
-                <span class="tele-label">⚖️ 活动性位置对比</span>
+                <span class="tele-label" data-i18n="dispRankLbl">⚖️ 活动性位置对比</span>
                 <div class="tele-value" id="dispRankCompare">Fe (#12) vs Cu (#20)</div>
               </div>
               <div class="telemetry-card">
-                <span class="tele-label">⚡ 反应判据 (“强换弱”)</span>
+                <span class="tele-label" data-i18n="dispVerdictLbl">⚡ 反应判据 (“强换弱”)</span>
                 <div class="tele-value" id="dispVerdict">✅ 可以发生置换反应</div>
               </div>
               <div class="telemetry-card equation-box">
-                <span class="tele-label">📝 离子反应与表面析出物观测</span>
+                <span class="tele-label" data-i18n="dispEqLbl">📝 离子反应与表面析出物观测</span>
                 <div class="tele-equation" id="dispEquation">Fe + CuSO₄ → FeSO₄ + Cu↓</div>
                 <div class="tele-phenomenon" id="dispPhenomenon">铁片表面析出紫红色海绵状铜，溶液由天蓝色逐渐变为浅绿色 (Fe²⁺)。</div>
               </div>
               <div class="preset-buttons-box">
-                <span class="tele-label">✨ 经典课堂演示一键载入：</span>
+                <span class="tele-label" data-i18n="dispPresetsLbl">✨ 经典课堂演示一键载入：</span>
                 <div class="preset-chips">
                   <button class="chip-btn" data-strip="Fe" data-sol="Cu">曾青得铁则化为铜 (Fe + CuSO₄)</button>
                   <button class="chip-btn" data-strip="Cu" data-sol="Ag">铜树银花实验 (Cu + AgNO₃)</button>
@@ -361,9 +383,9 @@
             <div class="quiz-options" id="quizOptionsBox"></div>
             <div class="quiz-feedback hidden" id="quizFeedbackBox"></div>
             <div class="quiz-footer">
-              <button id="quizPrevBtn" class="btn-ghost" disabled>← 上一题</button>
-              <button id="quizNextBtn" class="btn-primary">下一题 →</button>
-              <button id="quizRestartBtn" class="btn-outline">🔄 重新测验</button>
+              <button id="quizPrevBtn" class="btn-ghost" disabled data-i18n="quizPrev">← 上一题</button>
+              <button id="quizNextBtn" class="btn-primary" data-i18n="quizNext">下一题 →</button>
+              <button id="quizRestartBtn" class="btn-outline" data-i18n="quizRestart">🔄 重新测验</button>
             </div>
           </div>
         </div>

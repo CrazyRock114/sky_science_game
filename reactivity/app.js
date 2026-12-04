@@ -788,6 +788,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initLab1Events();
   initDisplacementEvents();
   initQuiz();
+  applyReactivityI18n();
   startCanvasAnimation();
 });
 
@@ -947,9 +948,9 @@ function initFilterButtons() {
   });
 
   document.getElementById("langToggleBtn").addEventListener("click", () => {
-    showBilingual = !showBilingual;
-    document.getElementById("langToggleBtn").textContent = showBilingual ? "中 / EN 双语" : "仅英文 (Original EN)";
-    renderMetalsTable();
+    currentLang = currentLang === "zh" ? "en" : "zh";
+    localStorage.setItem("sky_reactivity_lang", currentLang);
+    applyReactivityI18n();
   });
 
   document.getElementById("loadToWaterAcidBtn").addEventListener("click", () => {
@@ -1780,4 +1781,127 @@ function renderQuizQuestion() {
 
   document.getElementById("quizPrevBtn").disabled = quizIndex === 0;
   document.getElementById("quizNextBtn").disabled = quizIndex === QUIZ_QUESTIONS.length - 1;
+}
+
+
+// ============================================================================
+// EN / 中文 双语切换字典与 document.documentElement.lang 同步 (适配 ecosystem-nav v1.1.0)
+// ============================================================================
+let currentLang = localStorage.getItem("sky_reactivity_lang") || "zh";
+showBilingual = currentLang === "zh";
+
+const I18N_UI = {
+  zh: {
+    title: "金属活动性顺序交互式教学实验室",
+    subtitle: "Reactivity Series of Metals — 覆盖全表 25 个元素的视觉化讲解与交互式虚拟化学实验",
+    backHome: "← 返回 Sky 首页",
+    chartTitle: "📊 原图交互式活动性顺序表",
+    chartHint: "点击任意元素查看详情并载入实验室",
+    arrowLabel: "活动性由下往上依次增强 (Increasing Reactivity)",
+    btnToLab1: "🧪 送入【水/酸反应实验台】",
+    btnToLab2: "🔄 送入【金属置换反应池】",
+    lblWater: "💧 与水反应 (H₂O)",
+    lblAcid: "🧪 与稀盐酸反应 (HCl)",
+    lblExtract: "⛏️ 自然界存在与冶炼",
+    lblTip: "💡 典型教学考点",
+    tab1: "🧪 实验一：与水 / 与酸反应对比",
+    tab2: "🔄 实验二：金属置换反应 (湿法冶金)",
+    tab3: "📘 核心知识点全景图",
+    tab4: "🎯 随堂闯关问答",
+    lblSelectMetal: "选择投入的金属/元素：",
+    lblSelectMedium: "选择烧杯试剂环境：",
+    btnStartLab1: "▶ 投入样品开始实验",
+    btnResetLab1: "↺ 重置烧杯",
+    teleTempLbl: "🌡️ 溶液温度",
+    teleGasLbl: "🫧 H₂ 产生速率",
+    teleColorLbl: "🎨 溶液酸碱/离子颜色",
+    teleEqLbl: "📝 实时化学反应方程式 & 现象记录",
+    lblDispStrip: "插入金属片 (单质 M₁)：",
+    lblDispSol: "烧杯盐溶液 (化合物 M₂ⁿ⁺)：",
+    btnDispStart: "⬇️ 浸入金属片",
+    btnDispReset: "↺ 取出并重置",
+    dispRankLbl: "⚖️ 活动性位置对比",
+    dispVerdictLbl: "⚡ 反应判据 (“强换弱”)",
+    dispEqLbl: "📝 离子反应与表面析出物观测",
+    dispPresetsLbl: "✨ 经典课堂演示一键载入：",
+    quizPrev: "← 上一题",
+    quizNext: "下一题 →",
+    quizRestart: "🔄 重新测验",
+    pills: ["全部元素 (25)", "🔴 与水反应 (6)", "🟡 与酸反应 (11)", "⚪ 氢基准 (1)", "🔵 极不活泼 (7)"],
+    toggleBtn: "🌐 中文 / EN"
+  },
+  en: {
+    title: "Reactivity Series Interactive Chemistry Lab",
+    subtitle: "IGCSE 0620 Reactivity Series — Interactive Visual Simulator for All 25 Elements",
+    backHome: "← Sky Word Lab",
+    chartTitle: "📊 Interactive Reactivity Series",
+    chartHint: "Click any element to inspect & load into lab",
+    arrowLabel: "Increasing Reactivity ↑",
+    btnToLab1: "🧪 Load into Water / Acid Lab",
+    btnToLab2: "🔄 Load into Displacement Lab",
+    lblWater: "💧 Reaction with Water (H₂O)",
+    lblAcid: "🧪 Reaction with Dilute HCl",
+    lblExtract: "⛏️ Extraction & Occurrence",
+    lblTip: "💡 IGCSE Exam Key Tip",
+    tab1: "🧪 Lab 1: Water vs Dilute Acid",
+    tab2: "🔄 Lab 2: Metal Displacement",
+    tab3: "📘 Core IGCSE Notes",
+    tab4: "🎯 Quick Quiz",
+    lblSelectMetal: "Select Metal / Element:",
+    lblSelectMedium: "Select Reagent Medium:",
+    btnStartLab1: "▶ Drop Sample & Start",
+    btnResetLab1: "↺ Reset Beaker",
+    teleTempLbl: "🌡️ Temperature",
+    teleGasLbl: "🫧 H₂ Gas Rate",
+    teleColorLbl: "🎨 Solution / Indicator Colour",
+    teleEqLbl: "📝 Live Equation & Observations",
+    lblDispStrip: "Insert Metal Strip (M₁):",
+    lblDispSol: "Salt Solution (M₂ⁿ⁺):",
+    btnDispStart: "⬇️ Dip Metal Strip",
+    btnDispReset: "↺ Remove & Reset",
+    dispRankLbl: "⚖️ Reactivity Rank Comparison",
+    dispVerdictLbl: "⚡ Displacement Verdict",
+    dispEqLbl: "📝 Ionic Equation & Surface Deposit",
+    dispPresetsLbl: "✨ Classic Classroom Presets:",
+    quizPrev: "← Previous",
+    quizNext: "Next →",
+    quizRestart: "🔄 Restart Quiz",
+    pills: ["All Elements (25)", "🔴 Reacts with Water (6)", "🟡 Reacts with Acids (11)", "⚪ Hydrogen Ref (1)", "🔵 Unreactive (7)"],
+    toggleBtn: "🌐 EN / 中文"
+  }
+};
+
+function applyReactivityI18n() {
+  const dict = I18N_UI[currentLang] || I18N_UI.zh;
+  document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+  showBilingual = currentLang === "zh";
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  const pills = document.querySelectorAll("#zoneFilterGroup .pill");
+  dict.pills.forEach((txt, idx) => {
+    if (pills[idx]) pills[idx].textContent = txt;
+  });
+
+  const btn = document.getElementById("langToggleBtn");
+  if (btn) btn.textContent = dict.toggleBtn;
+
+  renderMetalsTable();
+  if (selectedElement) {
+    const nameEl = document.getElementById("inspName");
+    const badgeEl = document.getElementById("inspZoneBadge");
+    if (nameEl) {
+      nameEl.textContent = currentLang === "en"
+        ? `${selectedElement.en} (#${selectedElement.rank})`
+        : `${selectedElement.en} · ${selectedElement.cn} (第 ${selectedElement.rank} 位)`;
+    }
+    if (badgeEl) {
+      badgeEl.textContent = currentLang === "en"
+        ? selectedElement.zoneLabel.split("·")[0].trim()
+        : selectedElement.zoneLabel;
+    }
+  }
 }

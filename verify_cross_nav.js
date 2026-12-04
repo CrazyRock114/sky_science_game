@@ -223,10 +223,34 @@ function runStaticRegressionAssertions() {
   assert.ok(indexHtml.includes('href="electricity/"') && indexHtml.includes('href="g8_phys_exam_rush.html"'), 'index.html must mount electricity/ and g8_phys_exam_rush.html links');
 
   const physBank = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'g8_physics_u3_exercises.json'), 'utf-8'));
-  assert.ok(physBank.length >= 60, `Physics U3 bank must have >= 60 items, got ${physBank.length}`);
+  assert.ok(physBank.length >= 150, `Physics U3 bank must have >= 150 items, got ${physBank.length}`);
   const globalIds = [...chemBank, ...bioP1, ...bioP2, ...physBank].map(x => x.id);
   assert.strictEqual(new Set(globalIds).size, globalIds.length, 'Global Bio+Chem+Phys IDs must be 100% unique');
-  console.log(`  ✓ Physics U3 verified (electricity/ HiDPI+RAF, g8_phys_exam_rush.html print+nav, ${physBank.length} items, ${globalIds.length} unique global IDs)`);
+
+  // 12. Wave E3/W3/W4: 8 electricity labs, Paper A (40) & Paper B (45) mark-sum self-consistency, Reactivity bilingual lang, SEO suite
+  const elecHtml = fs.readFileSync(elecHtmlPath, 'utf-8');
+  for (let i = 1; i <= 8; i++) {
+    assert.ok(elecHtml.includes(`id="lab${i}"`), `electricity/index.html missing lab${i}`);
+  }
+  const physMockCode = fs.readFileSync(path.resolve(__dirname, 'g8_phys_mock_papers.js'), 'utf-8');
+  const physMockPapers = new Function('window', physMockCode + '; return window.PHYS_MOCK_PAPERS;')({});
+  for (const [key, expectedTotal] of [['paperA', 40], ['paperB', 45]]) {
+    const p = physMockPapers[key];
+    assert.ok(p, `Missing ${key} in g8_phys_mock_papers.js`);
+    const sum = [...p.part1_mcq, ...p.part2_calc, ...p.part3_theory].reduce((acc, q) => acc + q.marks, 0);
+    assert.strictEqual(p.totalMarks, expectedTotal, `${key} totalMarks must be ${expectedTotal}`);
+    assert.strictEqual(sum, expectedTotal, `${key} part mark sum must equal ${expectedTotal}, got ${sum}`);
+  }
+  assert.ok(reactivityApp.includes('document.documentElement.lang'), 'reactivity/app.js must sync document.documentElement.lang');
+  assert.ok(fs.existsSync(path.resolve(__dirname, 'robots.txt')), 'Missing robots.txt');
+  assert.ok(fs.existsSync(path.resolve(__dirname, 'sitemap.xml')), 'Missing sitemap.xml');
+  const sitemapXml = fs.readFileSync(path.resolve(__dirname, 'sitemap.xml'), 'utf-8');
+  assert.ok((sitemapXml.match(/<url>/g) || []).length >= 10, 'sitemap.xml must list all 10 routes');
+  for (const seoRel of ['index.html', 'g8_chem_exam_rush.html', 'g8_phys_exam_rush.html', 'electricity/index.html', 'reactivity/index.html']) {
+    const h = fs.readFileSync(path.resolve(__dirname, seoRel), 'utf-8');
+    assert.ok(h.includes('LearningResource') && h.includes('meta name="description"'), `${seoRel} missing SEO meta or LearningResource JSON-LD`);
+  }
+  console.log(`  ✓ Physics U3 full suite verified (8 labs, ${physBank.length} items, ${globalIds.length} unique global IDs, Paper A=40 & Paper B=45, Reactivity bilingual, 5-page SEO + sitemap/robots)`);
 }
 
 function loadPlaywrightOrNull() {

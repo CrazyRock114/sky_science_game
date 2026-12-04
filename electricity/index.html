@@ -10,6 +10,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://www.igcse.xyz/ecosystem-nav.css">
   <link rel="stylesheet" href="style.css">
+  <meta name="description" content="8 HiDPI interactive Canvas physics simulations covering static electricity, conductors/insulators, electric fields, Q=It, Ohm's Law, series/parallel circuits, potential dividers, and 3-pin plug safety.">
+  <meta property="og:title" content="Sky G8 Physics Electricity 8-Lab Interactive Simulator">
+  <meta property="og:description" content="8 HiDPI interactive Canvas physics simulations covering static electricity, conductors/insulators, electric fields, Q=It, Ohm's Law, series/parallel circuits, potential dividers, and 3-pin plug safety.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sky.igcse.xyz/electricity/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Sky G8 Physics Electricity 8-Lab Interactive Simulator",
+  "description": "8 HiDPI interactive Canvas physics simulations covering static electricity, conductors/insulators, electric fields, Q=It, Ohm's Law, series/parallel circuits, potential dividers, and 3-pin plug safety.",
+  "url": "https://sky.igcse.xyz/electricity/",
+  "educationalLevel": "Grade 8 / IGCSE",
+  "inLanguage": [
+    "zh-CN",
+    "en"
+  ],
+  "learningResourceType": "Interactive Practice & Simulation",
+  "about": "Physics (Electricity Interactive Simulations)",
+  "isAccessibleForFree": true
+}
+  </script>
 </head>
 <body>
   <script src="https://www.igcse.xyz/ecosystem-nav.js" defer></script>
@@ -21,7 +43,7 @@
       <div class="subbar-left">
         <a href="../index.html" class="btn-pill-link" data-zh="← 返回 Sky 科学岛首页" data-en="← Sky Word Lab">← 返回 Sky 科学岛首页</a>
         <a href="../g8_phys_exam_rush.html" class="btn-pill-link gold" data-zh="⚡ 物理 U3 冲刺刷题" data-en="⚡ Physics U3 Exam Rush">⚡ 物理 U3 冲刺刷题</a>
-        <h1 class="brand-h1" data-zh="⚡ G8 电学互动实验台 (L1–L6)" data-en="⚡ G8 Electricity Interactive Lab (L1–L6)">⚡ G8 电学互动实验台 (L1–L6)</h1>
+        <h1 class="brand-h1" data-zh="⚡ G8 电学 8 大互动实验台 (L1–L24)" data-en="⚡ G8 Electricity 8-Lab Interactive Suite (L1–L24)">⚡ G8 电学 8 大互动实验台 (L1–L24)</h1>
       </div>
       <button class="lang-btn" id="elec-lang-btn" onclick="toggleElecLang()">🌐 中文 / EN</button>
     </div>
@@ -29,10 +51,14 @@
 
   <main>
     <div class="lab-tabs" role="tablist">
-      <button class="lab-tab active" data-lab="lab1" onclick="switchElecLab('lab1')" data-zh="🎈 1. 摩擦起电与气球贴墙 (L1–L2)" data-en="🎈 1. Friction &amp; Balloon Induction (L1–L2)">🎈 1. 摩擦起电与气球贴墙 (L1–L2)</button>
-      <button class="lab-tab" data-lab="lab2" onclick="switchElecLab('lab2')" data-zh="🔌 2. 导体 vs 绝缘体微观模型 (L3)" data-en="🔌 2. Conductors vs Insulators (L3)">🔌 2. 导体 vs 绝缘体微观模型 (L3)</button>
-      <button class="lab-tab" data-lab="lab3" onclick="switchElecLab('lab3')" data-zh="🧲 3. 电场与电场线实验室 (L4)" data-en="🧲 3. Electric Fields &amp; Patterns (L4)">🧲 3. 电场与电场线实验室 (L4)</button>
-      <button class="lab-tab" data-lab="lab4" onclick="switchElecLab('lab4')" data-zh="⚡ 4. 电流与电荷流计算台 Q=It (L5)" data-en="⚡ 4. Current &amp; Charge Flow Q=It (L5)">⚡ 4. 电流与电荷流计算台 Q=It (L5)</button>
+      <button class="lab-tab active" data-lab="lab1" onclick="switchElecLab('lab1')" data-zh="🎈 1. 摩擦起电 (L1–L2)" data-en="🎈 1. Friction &amp; Induction (L1–L2)">🎈 1. 摩擦起电 (L1–L2)</button>
+      <button class="lab-tab" data-lab="lab2" onclick="switchElecLab('lab2')" data-zh="🔌 2. 导体与绝缘体 (L3)" data-en="🔌 2. Conductors/Insulators (L3)">🔌 2. 导体与绝缘体 (L3)</button>
+      <button class="lab-tab" data-lab="lab3" onclick="switchElecLab('lab3')" data-zh="🧲 3. 电场线 (L4)" data-en="🧲 3. Electric Fields (L4)">🧲 3. 电场线 (L4)</button>
+      <button class="lab-tab" data-lab="lab4" onclick="switchElecLab('lab4')" data-zh="⚡ 4. 电流 Q=It (L5)" data-en="⚡ 4. Current Q=It (L5)">⚡ 4. 电流 Q=It (L5)</button>
+      <button class="lab-tab" data-lab="lab5" onclick="switchElecLab('lab5')" data-zh="📈 5. 欧姆定律与导线电阻 (L11–L13)" data-en="📈 5. Ohm's Law &amp; Wire R (L11–L13)">📈 5. 欧姆定律与导线电阻 (L11–L13)</button>
+      <button class="lab-tab" data-lab="lab6" onclick="switchElecLab('lab6')" data-zh="🔀 6. 串并联与节点规律 (L17–L20)" data-en="🔀 6. Series vs Parallel (L17–L20)">🔀 6. 串并联与节点规律 (L17–L20)</button>
+      <button class="lab-tab" data-lab="lab7" onclick="switchElecLab('lab7')" data-zh="🎚️ 7. 分压器与 LDR/热敏 (L21)" data-en="🎚️ 7. Potential Divider (L21)">🎚️ 7. 分压器与 LDR/热敏 (L21)</button>
+      <button class="lab-tab" data-lab="lab8" onclick="switchElecLab('lab8')" data-zh="🛡️ 8. 三脚插头与熔断安全 (L22)" data-en="🛡️ 8. 3-Pin Plug &amp; Safety (L22)">🛡️ 8. 三脚插头与熔断安全 (L22)</button>
     </div>
 
     <!-- LAB 1 -->
@@ -164,12 +190,156 @@
       </div>
     </section>
 
+    <!-- LAB 5: OHM'S LAW & WIRE RESISTANCE + LIVE I-V CURVE -->
+    <section id="lab5" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="📈 实验室 5：欧姆定律 (R = V/I)、导线电阻 (R ∝ L/A) 与实时 I–V 曲线 (L11 &amp; L13)" data-en="📈 Lab 5: Ohm's Law (R = V/I), Wire Resistance (R ∝ L/A) &amp; Live I–V Curve (L11 &amp; L13)">📈 实验室 5：欧姆定律 (R = V/I)、导线电阻 (R ∝ L/A) 与实时 I–V 曲线 (L11 &amp; L13)</div>
+        <div class="card-sub" data-zh="切换定值电阻（欧姆直线）与白炽钨丝灯（升温弯曲非欧姆曲线），实时调节电压、导线长度 L 与横截面积 A！" data-en="Toggle Fixed Resistor (ohmic straight line) vs Filament Lamp (curving non-ohmic) and vary V, wire length L, and area A!">切换定值电阻（欧姆直线）与白炽钨丝灯（升温弯曲非欧姆曲线），实时调节电压、导线长度 L 与横截面积 A！</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab5" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="btn-row">
+              <button class="sim-btn active" id="l5-mode-res" onclick="setLab5Mode('resistor')" data-zh="📏 定值金属导线 (欧姆直线)" data-en="📏 Fixed Wire Resistor (Ohmic)">📏 定值金属导线 (欧姆直线)</button>
+              <button class="sim-btn" id="l5-mode-lamp" onclick="setLab5Mode('lamp')" data-zh="💡 白炽钨丝灯 (升温弯曲)" data-en="💡 Filament Lamp (Non-Ohmic)">💡 白炽钨丝灯 (升温弯曲)</button>
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="电源电压 V" data-en="Voltage V">电源电压 V</span><span id="l5-v-val">6.0 V</span></label>
+              <input type="range" id="l5-v-slider" min="0" max="12" step="0.5" value="6" oninput="updateLab5()">
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="导线长度 L (R ∝ L)" data-en="Wire Length L (R ∝ L)">导线长度 L (R ∝ L)</span><span id="l5-l-val">1.0 m</span></label>
+              <input type="range" id="l5-l-slider" min="0.5" max="3.0" step="0.5" value="1.0" oninput="updateLab5()">
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="横截面积 A (R ∝ 1/A)" data-en="Cross-Sectional Area A (R ∝ 1/A)">横截面积 A (R ∝ 1/A)</span><span id="l5-a-val">1.0 mm²</span></label>
+              <input type="range" id="l5-a-slider" min="0.5" max="2.5" step="0.5" value="1.0" oninput="updateLab5()">
+            </div>
+            <div class="ctrl-group">
+              <label data-zh="导线材料" data-en="Wire Material">导线材料</label>
+              <select id="l5-mat-sel" onchange="updateLab5()">
+                <option value="copper">铜 Copper (低阻 ρ₀ = 2 Ω·mm²/m)</option>
+                <option value="nichrome" selected>镍铬丝 Nichrome (高阻 ρ₀ = 6 Ω·mm²/m)</option>
+                <option value="constantan">康铜 Constantan (中阻 ρ₀ = 4 Ω·mm²/m)</option>
+              </select>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-card"><div class="readout-label" data-zh="实时电阻 R = V / I" data-en="Live Resistance R">实时电阻 R = V / I</div><div class="readout-val" id="l5-r-out">6.00 Ω</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="电流 I = V / R" data-en="Current I">电流 I = V / R</div><div class="readout-val" id="l5-i-out">1.00 A</div></div>
+              <div class="readout-card" style="grid-column:span 2;"><div class="readout-label" data-zh="实时电功率 P = I V" data-en="Power P = I V">实时电功率 P = I V</div><div class="readout-val" id="l5-p-out">6.00 W</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 6: SERIES VS PARALLEL CIRCUIT & JUNCTION RULE LAB -->
+    <section id="lab6" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="🔀 实验室 6：串联 vs 并联电路与节点电流/并联降阻实验台 (L17–L20)" data-en="🔀 Lab 6: Series vs Parallel Circuit, Junction Rule &amp; Combined Resistance (L17–L20)">🔀 实验室 6：串联 vs 并联电路与节点电流/并联降阻实验台 (L17–L20)</div>
+        <div class="card-sub" data-zh="一键切换串联/并联双电阻电路，实时读取干路电流表 A、支路电流表 A₁/A₂、电压表 V₁/V₂ 与等效总电阻 R_T！" data-en="Toggle Series vs Parallel circuits and inspect live Ammeters (A, A₁, A₂), Voltmeters (V₁, V₂) and total resistance R_T!">一键切换串联/并联双电阻电路，实时读取干路电流表 A、支路电流表 A₁/A₂、电压表 V₁/V₂ 与等效总电阻 R_T！</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab6" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="btn-row">
+              <button class="sim-btn active" id="l6-mode-ser" onclick="setLab6Mode('series')" data-zh="🔗 串联电路 (Series)" data-en="🔗 Series Circuit">🔗 串联电路 (Series)</button>
+              <button class="sim-btn" id="l6-mode-par" onclick="setLab6Mode('parallel')" data-zh="🔀 并联电路 (Parallel)" data-en="🔀 Parallel Circuit">🔀 并联电路 (Parallel)</button>
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="电池总电压 V_in" data-en="Supply Voltage V_in">电池总电压 V_in</span><span id="l6-v-val">12 V</span></label>
+              <input type="range" id="l6-v-slider" min="3" max="24" step="3" value="12" oninput="updateLab6()">
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="电阻 R₁" data-en="Resistor R₁">电阻 R₁</span><span id="l6-r1-val">6 Ω</span></label>
+              <input type="range" id="l6-r1-slider" min="2" max="20" step="1" value="6" oninput="updateLab6()">
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="电阻 R₂" data-en="Resistor R₂">电阻 R₂</span><span id="l6-r2-val">3 Ω</span></label>
+              <input type="range" id="l6-r2-slider" min="2" max="20" step="1" value="3" oninput="updateLab6()">
+            </div>
+            <div class="readout-grid">
+              <div class="readout-card"><div class="readout-label" data-zh="等效总电阻 R_T" data-en="Total Resistance R_T">等效总电阻 R_T</div><div class="readout-val" id="l6-rt-out">9.00 Ω</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="干路总电流 I_T" data-en="Main Current I_T">干路总电流 I_T</div><div class="readout-val" id="l6-it-out">1.33 A</div></div>
+              <div class="readout-card"><div class="readout-label">R₁ (I₁ / V₁)</div><div class="readout-val" id="l6-b1-out">1.33A / 8.0V</div></div>
+              <div class="readout-card"><div class="readout-label">R₂ (I₂ / V₂)</div><div class="readout-val" id="l6-b2-out">1.33A / 4.0V</div></div>
+            </div>
+            <div class="science-note green" id="l6-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 7: POTENTIAL DIVIDER WITH LDR & NTC THERMISTOR -->
+    <section id="lab7" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="🎚️ 实验室 7：串联分压器与 LDR 光敏 / NTC 热敏自动传感实验台 (L21)" data-en="🎚️ Lab 7: Potential Divider with LDR &amp; NTC Thermistor Auto-Sensing (L21)">🎚️ 实验室 7：串联分压器与 LDR 光敏 / NTC 热敏自动传感实验台 (L21)</div>
+        <div class="card-sub" data-zh="核心公式 V_out = V_in · R₂/(R₁+R₂)。拖动光照或温度滑块，观察自动夜灯与高温散热风扇如何触发！" data-en="Formula V_out = V_in · R₂/(R₁+R₂). Drag light or temperature sliders to see automatic night-light &amp; cooling-fan triggers!">核心公式 V_out = V_in · R₂/(R₁+R₂)。拖动光照或温度滑块，观察自动夜灯与高温散热风扇如何触发！</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab7" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="btn-row">
+              <button class="sim-btn active" id="l7-mode-ldr" onclick="setLab7Sensor('ldr')" data-zh="🌙 光敏夜灯 (LDR 在下方 R₂)" data-en="🌙 Night-Light (LDR as R₂)">🌙 光敏夜灯 (LDR 在下方 R₂)</button>
+              <button class="sim-btn" id="l7-mode-th" onclick="setLab7Sensor('thermistor')" data-zh="🔥 高温风扇 (NTC 热敏在上方 R₁)" data-en="🔥 Cooling Fan (Thermistor as R₁)">🔥 高温风扇 (NTC 热敏在上方 R₁)</button>
+            </div>
+            <div class="ctrl-group">
+              <label><span id="l7-env-label">☀️ 环境光照强度 (Light Intensity)</span><span id="l7-env-val">50%</span></label>
+              <input type="range" id="l7-env-slider" min="0" max="100" step="1" value="50" oninput="updateLab7()">
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="定值保护电阻 R_fixed" data-en="Fixed Resistor R_fixed">定值保护电阻 R_fixed</span><span id="l7-rf-val">2.0 kΩ</span></label>
+              <input type="range" id="l7-rf-slider" min="1" max="8" step="0.5" value="2" oninput="updateLab7()">
+            </div>
+            <div class="readout-grid">
+              <div class="readout-card"><div class="readout-label" data-zh="传感器阻值" data-en="Sensor Resistance">传感器阻值</div><div class="readout-val" id="l7-rs-out">3.5 kΩ</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="输出电压 V_out (12V 供电)" data-en="Output V_out (12V Supply)">输出电压 V_out (12V 供电)</div><div class="readout-val" id="l7-vout-out">7.64 V</div></div>
+              <div class="readout-card" style="grid-column:span 2;"><div class="readout-label" data-zh="负载触发状态 (阈值 ≥ 6.0 V)" data-en="Load Trigger (Threshold ≥ 6.0 V)">负载触发状态 (阈值 ≥ 6.0 V)</div><div class="readout-val" id="l7-load-out">✅ ON</div></div>
+            </div>
+            <div class="science-note cyan" id="l7-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 8: MAINS SAFETY & 3-PIN PLUG SIMULATOR -->
+    <section id="lab8" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="🛡️ 实验室 8：家庭市电三脚插头、火线保险丝熔断与金属外壳接地保护 (L22)" data-en="🛡️ Lab 8: 3-Pin Mains Plug, Live Fuse Melt &amp; Earth-Fault Protection (L22)">🛡️ 实验室 8：家庭市电三脚插头、火线保险丝熔断与金属外壳接地保护 (L22)</div>
+        <div class="card-sub" data-zh="火线(棕)接保险丝、零线(蓝)、地线(黄绿)接金属外壳。体验超载熔断与“火线碰金属外壳”接地防触电全过程！" data-en="Live (Brown) with Fuse, Neutral (Blue), Earth (Green-Yellow) to metal casing. Test overload &amp; live-to-casing earth fault!">火线(棕)接保险丝、零线(蓝)、地线(黄绿)接金属外壳。体验超载熔断与“火线碰金属外壳”接地防触电全过程！</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab8" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="ctrl-group">
+              <label data-zh="选择保险丝额定值 (接在火线上)" data-en="Select Fuse Rating (on Live Wire)">选择保险丝额定值 (接在火线上)</label>
+              <select id="l8-fuse-sel" onchange="updateLab8()">
+                <option value="3">3 A 保险丝</option>
+                <option value="5">5 A 保险丝</option>
+                <option value="13" selected>13 A 保险丝</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="电器正常工作电流 (230 V 市电)" data-en="Appliance Current (230 V Mains)">电器正常工作电流 (230 V 市电)</span><span id="l8-i-val">4.0 A</span></label>
+              <input type="range" id="l8-i-slider" min="1" max="16" step="0.5" value="4" oninput="updateLab8()">
+            </div>
+            <div class="btn-row">
+              <button class="sim-btn active" id="l8-earth-btn" onclick="toggleLab8Earth()" data-zh="🟢 地线已接金属外壳 (Earthed)" data-en="🟢 Earth Wire Connected">🟢 地线已接金属外壳 (Earthed)</button>
+              <button class="sim-btn primary" onclick="triggerLab8Fault()" data-zh="⚡ 模拟火线松脱碰触金属外壳！" data-en="⚡ Simulate Live-to-Case Fault!">⚡ 模拟火线松脱碰触金属外壳！</button>
+              <button class="sim-btn" onclick="resetLab8()" data-zh="↺ 更换新保险丝并复位" data-en="↺ Replace Fuse &amp; Reset">↺ 更换新保险丝并复位</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-card"><div class="readout-label" data-zh="火线保险丝状态" data-en="Live Fuse Status">火线保险丝状态</div><div class="readout-val" id="l8-fuse-out">✅ 完好 (INTACT)</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="金属外壳安全状态" data-en="Metal Casing Safety">金属外壳安全状态</div><div class="readout-val" id="l8-case-out">✅ 安全 0 V</div></div>
+            </div>
+            <div class="science-note" id="l8-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="eco-footer">
       <div style="font-weight:800;font-size:0.98rem;" data-zh="🚀 进阶延伸：直达主母舰 IGCSE 0625 物理电学深度精讲" data-en="🚀 Next Level: IGCSE 0625 Physics Master Lessons">🚀 进阶延伸：直达主母舰 IGCSE 0625 物理电学深度精讲</div>
       <div class="eco-links">
         <a href="https://www.igcse.xyz/lesson/0625/4-2-1-electric-charge" target="_blank" rel="noopener" class="eco-link-btn">⚡ IGCSE 0625 · 4.2.1 Electric Charge &amp; Fields ↗</a>
         <a href="https://www.igcse.xyz/lesson/0625/4-2-current-power" target="_blank" rel="noopener" class="eco-link-btn alt">🔋 IGCSE 0625 · 4.2 Current, Voltage &amp; Power ↗</a>
-        <a href="../g8_phys_exam_rush.html" class="eco-link-btn" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">📝 立即前往物理 U3 65 题刷题与 25 分钟阶段卷 →</a>
+        <a href="../g8_phys_exam_rush.html" class="eco-link-btn" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">📝 立即前往物理 U3 155 题刷题与双 45 分钟模拟卷 →</a>
       </div>
     </section>
   </main>
