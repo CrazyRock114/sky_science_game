@@ -180,11 +180,13 @@
   const lab2 = { material: 'copper', voltage: 6 };
   const MATERIALS = {
     copper: { conductor: true, speed: 1.0, noteZh: '金属铜拥有大量自由离域电子海，施加电压后快速定向移动，灯泡明亮发光！', noteEn: 'Copper has a sea of delocalised electrons that drift rapidly under voltage — bright bulb!' },
-    aluminium: { conductor: true, speed: 0.78, noteZh: '铝也是良导体，拥有自由离域电子，广泛用于高压架空电缆。', noteEn: 'Aluminium has free delocalised electrons and conducts well.' },
-    graphite: { conductor: true, speed: 0.52, noteZh: '必考特例！石墨虽是非金属（碳），但层间含自由离域电子，可以导电。', noteEn: 'Key exception! Graphite is a non-metal with delocalised electrons between layers.' },
+    aluminium: { conductor: true, speed: 0.78, noteZh: '铝也是良导体且质量轻、成本低，广泛用于高压架空输电电缆。', noteEn: 'Aluminium has free delocalised electrons, is lightweight & cheap — used in overhead power cables.' },
+    steel: { conductor: true, speed: 0.45, noteZh: '钢勺/金属回形针（Task 3.1 测试物）含铁碳金属键与自由电子，能导电使灯泡发光，但导电率低于铜铝。', noteEn: 'Steel spoon/paperclip (Task 3.1) is a metallic conductor with free electrons — lights the bulb (lower conductivity than Cu/Al).' },
+    graphite: { conductor: true, speed: 0.52, noteZh: '必考特例！石墨虽是非金属（碳），但六边形层状结构层间含自由离域电子，可以导电。', noteEn: 'Key exception! Graphite is a non-metal with delocalised electrons between hexagonal carbon layers.' },
     plastic: { conductor: false, speed: 0, noteZh: '塑料不是没有电子，而是电子被紧紧束缚在原子上无法流动，灯泡熄灭。', noteEn: 'Plastic has tightly bound electrons that cannot flow — bulb stays off.' },
     rubber: { conductor: false, speed: 0, noteZh: '橡胶电子被紧束缚，常用于包裹铜导线防止触电。', noteEn: 'Rubber electrons are tightly bound; used to insulate electrical cables.' },
-    glass: { conductor: false, speed: 0, noteZh: '玻璃常温下电子无法自由移动，是优良电绝缘体。', noteEn: 'Glass has tightly bound electrons and does not conduct.' }
+    glass: { conductor: false, speed: 0, noteZh: '玻璃常温下电子无法自由移动，是优良电绝缘体。', noteEn: 'Glass has tightly bound electrons and does not conduct.' },
+    wood: { conductor: false, speed: 0, noteZh: '干木头/木尺（Task 3.1 铅笔盒测试物）电子被紧紧束缚在分子内，属于绝缘体，灯泡熄灭！', noteEn: 'Dry wood / wooden ruler (Task 3.1) has tightly bound electrons — insulator, bulb stays OFF!' }
   };
 
   window.setLab2Material = function (val) { lab2.material = val; syncLab2UI(); };
@@ -278,22 +280,45 @@
     const bPos = document.getElementById('l3-test-pos'), bNeg = document.getElementById('l3-test-neg');
     if (bPos) bPos.classList.toggle('active', lab3.testSign > 0);
     if (bNeg) bNeg.classList.toggle('active', lab3.testSign < 0);
+    const sel = document.getElementById('l3-pattern-sel');
+    if (sel && sel.value !== lab3.pattern) sel.value = lab3.pattern;
+    const pDip = document.getElementById('l3-preset-dipole');
+    const p13 = document.getElementById('l3-preset-1p3n');
+    const pPl = document.getElementById('l3-preset-plates');
+    if (pDip) pDip.classList.toggle('active', lab3.pattern === 'dipole');
+    if (p13) p13.classList.toggle('active', lab3.pattern === 'one_pos_three_neg');
+    if (pPl) pPl.classList.toggle('active', lab3.pattern === 'plates');
   }
 
   function getFieldAt(x, y, w, h) {
-    if (lab3.pattern === 'plates') return { ex: 1, ey: 0 };
+    if (lab3.pattern === 'plates') return { ex: 1, ey: 0, mag: 2.0, uniform: true, sources: [] };
     const sources = [];
     if (lab3.pattern === 'single_pos') sources.push({ x: w * 0.5, y: h * 0.5, q: 1 });
     else if (lab3.pattern === 'single_neg') sources.push({ x: w * 0.5, y: h * 0.5, q: -1 });
-    else if (lab3.pattern === 'dipole') { sources.push({ x: w * 0.33, y: h * 0.5, q: 1 }); sources.push({ x: w * 0.67, y: h * 0.5, q: -1 }); }
-    else if (lab3.pattern === 'like_pos') { sources.push({ x: w * 0.33, y: h * 0.5, q: 1 }); sources.push({ x: w * 0.67, y: h * 0.5, q: 1 }); }
-    let ex = 0, ey = 0;
+    else if (lab3.pattern === 'dipole') {
+      sources.push({ x: w * 0.33, y: h * 0.5, q: 1 });
+      sources.push({ x: w * 0.67, y: h * 0.5, q: -1 });
+    } else if (lab3.pattern === 'like_pos') {
+      sources.push({ x: w * 0.33, y: h * 0.5, q: 1 });
+      sources.push({ x: w * 0.67, y: h * 0.5, q: 1 });
+    } else if (lab3.pattern === 'one_pos_three_neg') {
+      sources.push({ x: w * 0.28, y: h * 0.5, q: 1 });
+      sources.push({ x: w * 0.72, y: h * 0.24, q: -1 });
+      sources.push({ x: w * 0.72, y: h * 0.5, q: -1 });
+      sources.push({ x: w * 0.72, y: h * 0.76, q: -1 });
+    }
+    let rawEx = 0, rawEy = 0;
     sources.forEach((s) => {
-      const dx = x - s.x, dy = y - s.y, r2 = Math.max(900, dx * dx + dy * dy), r = Math.sqrt(r2);
-      ex += (s.q * dx) / (r2 * r); ey += (s.q * dy) / (r2 * r);
+      const dx = x - s.x, dy = y - s.y;
+      const r2 = Math.max(900, dx * dx + dy * dy);
+      const r = Math.sqrt(r2);
+      rawEx += (s.q * dx) / (r2 * r);
+      rawEy += (s.q * dy) / (r2 * r);
     });
-    const mag = Math.hypot(ex, ey) || 1;
-    return { ex: ex / mag, ey: ey / mag, sources };
+    const rawMag = Math.hypot(rawEx, rawEy);
+    const mag = rawMag * 10000; // Relative inverse-square strength: 1.0 at r = 100px from unit charge
+    const safeMag = rawMag || 1;
+    return { ex: rawEx / safeMag, ey: rawEy / safeMag, mag, uniform: false, sources };
   }
 
   function renderLab3() {
@@ -301,6 +326,17 @@
     if (!res) return;
     const { ctx, w, h } = res;
     ctx.clearRect(0, 0, w, h);
+
+    // Faint PhET-style reference grid for distance comparison
+    const gridStep = 32;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
+    ctx.lineWidth = 1;
+    for (let x = gridStep; x < w; x += gridStep) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = gridStep; y < h; y += gridStep) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
 
     if (lab3.pattern === 'plates') {
       const lx = w * 0.2, rx = w * 0.8;
@@ -320,25 +356,35 @@
         for (let gy = 32; gy < h - 20; gy += step) {
           const f = getFieldAt(gx, gy, w, h);
           if ((f.sources || []).some((s) => Math.hypot(gx - s.x, gy - s.y) < 34)) continue;
-          drawArrow(ctx, gx - f.ex * 11, gy - f.ey * 11, gx + f.ex * 11, gy + f.ey * 11, 'rgba(250, 204, 21, 0.72)', 1.7);
+          const alpha = Math.max(0.28, Math.min(0.92, 0.25 + Math.sqrt(f.mag) * 0.42));
+          drawArrow(ctx, gx - f.ex * 11, gy - f.ey * 11, gx + f.ex * 11, gy + f.ey * 11, `rgba(250, 204, 21, ${alpha.toFixed(2)})`, 1.7);
         }
       }
       (getFieldAt(0, 0, w, h).sources || []).forEach((s) => {
         ctx.fillStyle = s.q > 0 ? '#ef4444' : '#38bdf8';
-        ctx.beginPath(); ctx.arc(s.x, s.y, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(s.x, s.y, 20, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.font = '800 22px monospace'; ctx.fillText(s.q > 0 ? '+' : '−', s.x - 7, s.y + 7);
+        ctx.fillStyle = '#fff'; ctx.font = '800 21px monospace'; ctx.fillText(s.q > 0 ? '+' : '−', s.x - 6.5, s.y + 7);
       });
     }
 
+    // Dynamic test-charge force vector F scaled by true 1/r² field strength mag -> [16px, 72px]
     const tx = lab3.tx * w, ty = lab3.ty * h, f = getFieldAt(tx, ty, w, h);
     const fx = f.ex * lab3.testSign, fy = f.ey * lab3.testSign;
-    drawArrow(ctx, tx, ty, tx + fx * 46, ty + fy * 46, '#10b981', 3.5);
+    const arrowLen = f.uniform ? 46 : Math.max(16, Math.min(72, 16 + Math.sqrt(f.mag) * 24));
+    drawArrow(ctx, tx, ty, tx + fx * arrowLen, ty + fy * arrowLen, '#10b981', 3.5);
     ctx.fillStyle = lab3.testSign > 0 ? '#f97316' : '#a855f7';
     ctx.beginPath(); ctx.arc(tx, ty, 14, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = '800 15px monospace'; ctx.fillText(lab3.testSign > 0 ? '+' : '−', tx - 5, ty + 5);
-    ctx.fillStyle = '#6ee7b7'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif'; ctx.fillText('F', tx + fx * 52 - 4, ty + fy * 52 + 4);
+
+    const readout = f.uniform ? 'F · Uniform' : `F · |E| = ${f.mag.toFixed(1)}`;
+    const lblX = Math.max(8, Math.min(w - 110, tx + fx * (arrowLen + 10) - 18));
+    const lblY = Math.max(18, Math.min(h - 10, ty + fy * (arrowLen + 10) + 4));
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.82)';
+    ctx.beginPath(); ctx.roundRect(lblX - 5, lblY - 13, 98, 18, 6); ctx.fill();
+    ctx.fillStyle = '#6ee7b7'; ctx.font = '700 11px JetBrains Mono, monospace';
+    ctx.fillText(readout, lblX, lblY);
   }
 
   function bindLab3Pointer() {

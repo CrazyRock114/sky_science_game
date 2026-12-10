@@ -212,7 +212,7 @@
     {
       id: 'L3',
       slides: 'Slides 26–35',
-      wbPages: 'Workbook pp. 13–17',
+      wbPages: 'Workbook pp. 22–27 (PDF pp. 26–31)',
       titleEn: 'Lesson 3: Conductors, Insulators & Delocalised Electrons',
       titleCn: '第 3 课：导体、绝缘体、自由离域电子海与石墨特例',
       keywords: ['Conductor 导体', 'Insulator 绝缘体', 'Delocalised Electrons 自由离域电子', 'Graphite 石墨', 'Copper 铜', 'Resistance 电阻'],
@@ -239,8 +239,12 @@
           warn: true
         },
         {
-          en: '3. Key Non-Metal Exception & Engineering Choice: GRAPHITE (pencil lead) conducts electricity! Household wires use COPPER (96.9% IACS, cheap, abundant, resists tarnishing) instead of Silver (106.4%, expensive, tarnishes badly); Gold is used for tiny microchip contacts (never corrodes).',
-          cn: '必考特例与工程选材：石墨（铅笔芯）是能导电的非金属！家用电线首选铜（导电率极接近银、便宜、不易严重氧化发黑），精密芯片触点用永不腐蚀的金。'
+          en: '3. Task 3.3 Engineering Material Comparison (Conductivity · Cost · Corrosion · Use): Silver (106.4% IACS, very expensive, tarnishes badly → NOT household wires) | Copper (96.9% IACS, cheap, abundant, resists tarnishing → household wiring) | Gold (76.9% IACS, very expensive, NEVER corrodes → microchip & precision contacts) | Aluminium (good conductor, very lightweight & cheap → overhead high-voltage cables).',
+          cn: 'Task 3.3 工程选材四金属对照：银（106.4% IACS 导电最强，但极贵且易氧化发黑→不用于家用线）｜铜（96.9% IACS 极接近银、便宜丰富、耐氧化→家用电线首选）｜金（76.9% IACS 极贵但永不腐蚀→芯片微型触点）｜铝（导电良、极轻且低成本→高压架空电缆）。'
+        },
+        {
+          en: '4. Slide 34 Stretch — Why Graphite Conducts: Carbon atoms in graphite bond in flat HEXAGONAL LAYERS (each carbon forms 3 covalent bonds), leaving 1 free DELOCALISED ELECTRON per atom that can move freely between layers to carry current!',
+          cn: 'Slide 34 拔高精讲——石墨为何能导电：石墨中的碳原子排成【六边形层状结构】（每个碳只形成 3 个共价键），多出 1 个自由离域电子在层间自由移动，因此成为能导电的非金属特例！'
         }
       ],
       diagrams: [
@@ -269,6 +273,13 @@
           qCn: '判断正误：\n1. 石墨是“非金属不导电”规则的著名特例。\n2. 绝缘体内部完全没有电子。\n3. 银不用于家用电线是因为它导电性很差。',
           ansEn: '1. TRUE (graphite has delocalised electrons between layers).\n2. FALSE (insulators have electrons, but they are tightly bound to atoms).\n3. FALSE (silver is the BEST conductor at 106.4% IACS, but it is too expensive, rare, and tarnishes badly!).',
           ansCn: '1. 对（石墨层间含自由离域电子）。\n2. 错（绝缘体有电子，只是被紧紧束缚）。\n3. 错（银导电率最高 106.4%，不用是因为太贵、稀有且极易氧化发黑！）。'
+        },
+        {
+          code: 'Task 3.3 & Slide 34 (Engineering Selection & Graphite Structure)',
+          qEn: '1. Compare Copper (96.9% IACS), Silver (106.4%), Gold (76.9%), and Aluminium: why is Aluminium chosen for overhead power cables while Gold is chosen for microchip contacts?\n2. Stretch: Explain in terms of structure why graphite conducts electricity even though it is a non-metal.',
+          qCn: '1. 结合 Task 3.3 四金属对比：为什么高压架空电缆常用铝，而电脑芯片精密触点常用金？\n2. 拔高题：从微观结构解释非金属石墨为什么能导电。',
+          ansEn: '1. Aluminium has good conductivity and is much lighter and cheaper than copper (reducing sag on pylons). Gold never corrodes/oxidises, guaranteeing reliable tiny electrical contacts over years.\n2. Graphite has carbon atoms arranged in hexagonal layers with free delocalised electrons able to move between layers when a voltage is applied.',
+          ansCn: '1. 铝导电性良好且密度极低（轻便）成本低，适合远距离架空输电；金化学性质极稳定永不氧化腐蚀，保证芯片微触点长期接触可靠。\n2. 石墨由碳原子构成六边形层状结构，层间存在可自由移动的离域电子，加电压时定向移动形成电流。'
         }
       ],
       plenaryEn: 'Conductivity is decided at the atomic scale: free delocalised electrons = conductor; tightly bound electrons = insulator.',
@@ -279,7 +290,7 @@
     {
       id: 'L4',
       slides: 'Slides 36–43',
-      wbPages: 'Workbook pp. 18–21',
+      wbPages: 'Workbook pp. 28–33 (PDF pp. 32–37)',
       titleEn: 'Lesson 4: Electric Fields, Field Patterns & Force Direction',
       titleCn: '第 4 课：电场、电场线构型与带电粒子受力方向',
       keywords: ['Electric Field 电场', 'Non-contact Force 非接触力', 'Radial Field 径向场', 'Uniform Field 匀强电场', 'Positive Test Charge 正试探电荷'],
@@ -308,6 +319,15 @@
         {
           en: '3. Three Drawing Rules: (i) Field lines NEVER cross. (ii) Closer lines = stronger field (strongest near sharp points of irregular conductors). (iii) Between oppositely charged parallel plates, the field is UNIFORM (parallel, equally spaced straight lines from + plate to − plate).',
           cn: '绘图三原则：① 永不相交；② 线越密场越强（不规则导体尖端最强）；③ 平行板间为匀强电场（平行等距直线，由正板垂直指向负板）。'
+        },
+        {
+          en: '4. Task 4.1 Classic Demo — Visualising Electric Fields: Semolina seeds sprinkled on insulating CASTOR OIL between high-voltage (+) and (−) electrodes become polarised and line up end-to-end along the electric field lines, revealing the invisible field pattern!',
+          cn: 'Task 4.1 经典演示（电场线可视化）：在绝缘液体【蓖麻油（Castor oil）】表面撒入【粗粒小麦粉（Semolina seeds）】，接入高压正负电极后，小麦粉微粒受电场极化首尾相连，把看不见的电场线构型清晰显现出来！'
+        },
+        {
+          en: '5. Task 4.3 Consolidation — Irregular Conductors & Ion Current: On a charged irregular conductor, excess charge gathers on the OUTER SURFACE and concentrates most densely at SHARP POINTS (strongest electric field!). Also, when neutral atoms gain/lose electrons they become IONS — a flow of moving ions (e.g. salty water conducting electricity, or lightning through ionised air) IS ALSO an electric current!',
+          cn: 'Task 4.3 必考收口（导体尖端与离子电流）：① 带电不规则导体的多余电荷全部分布在【外表面】，且在【尖端处最密集、电场最强】；② 中性原子得失电子变成【离子（Ion）】，定向移动的离子流（如盐溶液导电、闪电击穿电离空气）同样属于电流！（对应题库 PHYS_U3_L4_05～08）',
+          warn: true
         }
       ],
       diagrams: [
@@ -336,6 +356,13 @@
           qCn: '1. 正电荷与负电荷之间电场线箭头指向哪边？\n2. 正试探电荷离点电荷越远，受力矢量箭头如何变化？\n3. 将一个自由电子放入水平向右（→）的匀强电场中，电子向哪个方向受力？',
           ansEn: '1. From positive (+) toward negative (−).\n2. The arrow gets SHORTER — electric field strength weakens with distance.\n3. To the LEFT (←) — opposite to the field line direction because electrons are negative!',
           ansCn: '1. 由正电荷指向负电荷（+ → −）。\n2. 箭头变短——距离越远，电场越弱、静电力越小。\n3. 向左（←）——负电荷受力方向永远与电场线方向相反！'
+        },
+        {
+          code: 'Task 4.3 (Workbook pp. 32–33 · Sharp Points & Ion Current)',
+          qEn: '1. Where on a charged pear-shaped (irregular) metal conductor is the electric field STRONGEST, and how do field lines show this?\n2. When salt dissolves in water, positive and negative ions are free to move. Does a flow of moving ions count as an electric current? Give another real-world example.',
+          qCn: '1. 一个带电的梨形（不规则）金属导体，哪一处电场最强？电场线图上如何体现？\n2. 食盐溶于水后产生可自由移动的正负离子，定向移动的离子流算不算电流？再举一个自然界中的例子。',
+          ansEn: '1. Strongest at the SHARPEST POINT on the outer surface — shown by electric field lines being drawn CLOSEST TOGETHER (most concentrated) there.\n2. YES! Electric current is any flow of charged particles (not only electrons in metals). Moving ions in salty water or ionised air during LIGHTNING are both electric currents.',
+          ansCn: '1. 在外表面【最尖锐的尖端处】电场最强——电场线图上表现为该处线条【最密集】。\n2. 算！电流的本质是任何带电粒子的定向移动（不仅限于金属中的电子）。盐溶液中的离子移动、以及【闪电】中电离空气的离子流，都属于电流。'
         }
       ],
       plenaryEn: 'Electric fields are vector fields: arrow direction = force on +q; line spacing = field strength.',

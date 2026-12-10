@@ -106,10 +106,12 @@
               <select onchange="setLab2Material(this.value)">
                 <option value="copper">铜 Copper (96.9% IACS · 良导体)</option>
                 <option value="aluminium">铝 Aluminium (良导体)</option>
+                <option value="steel">钢勺/回形针 Steel Paperclip (良导体 · Task 3.1)</option>
                 <option value="graphite">石墨 Graphite (导电非金属特例!)</option>
                 <option value="plastic">塑料 Plastic (绝缘体)</option>
                 <option value="rubber">橡胶 Rubber (绝缘体)</option>
                 <option value="glass">玻璃 Glass (绝缘体)</option>
+                <option value="wood">干木头 Dry Wood (绝缘体 · Task 3.1 木尺)</option>
               </select>
             </div>
             <div class="ctrl-group">
@@ -136,13 +138,19 @@
           <div class="controls-box">
             <div class="ctrl-group">
               <label data-zh="选择电场构型 (Field Pattern)" data-en="Select Electric Field Pattern">选择电场构型 (Field Pattern)</label>
-              <select onchange="setLab3Pattern(this.value)">
+              <select id="l3-pattern-sel" onchange="setLab3Pattern(this.value)">
                 <option value="single_pos">孤立正电荷 (+) — 径向向外辐射</option>
                 <option value="single_neg">孤立负电荷 (−) — 径向向内汇聚</option>
                 <option value="dipole">异种电荷偶极子 (+ 与 − 相吸)</option>
                 <option value="like_pos">同种正电荷排斥 (+ 与 + 相斥)</option>
+                <option value="one_pos_three_neg">1正3负叠加 (1+ &amp; 3− · PPT Task 4.2 Q2)</option>
                 <option value="plates">平行板匀强电场 (平行等距 + → −)</option>
               </select>
+              <div class="btn-row" style="margin-top:0.5rem;">
+                <button class="sim-btn" id="l3-preset-dipole" onclick="setLab3Pattern('dipole')" data-zh="🧲 1正1负偶极子" data-en="🧲 1+ &amp; 1− Dipole">🧲 1正1负偶极子</button>
+                <button class="sim-btn" id="l3-preset-1p3n" onclick="setLab3Pattern('one_pos_three_neg')" data-zh="🧲 1+ &amp; 3− (Task 4.2 实测)" data-en="🧲 1+ &amp; 3− (Task 4.2)">🧲 1+ &amp; 3− (Task 4.2 实测)</button>
+                <button class="sim-btn" id="l3-preset-plates" onclick="setLab3Pattern('plates')" data-zh="📏 平行板匀强场" data-en="📏 Uniform Plates">📏 平行板匀强场</button>
+              </div>
             </div>
             <div class="ctrl-group">
               <label data-zh="切换可拖拽试探电荷电性" data-en="Test Charge Polarity (Draggable)">切换可拖拽试探电荷电性</label>
