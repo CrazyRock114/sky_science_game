@@ -495,8 +495,8 @@
           ansCn: '1. 油漆雾滴同带负电互相排斥，自动分散成极其均匀细腻的漆雾；\n2. 带电漆雾被异种电荷/接地车身强烈吸引（连背面和边角都能均匀覆盖），大幅减少油漆浪费与空气污染。'
         }
       ],
-      plenaryEn: 'Housekeeping complete! Click Next Lesson to start Lesson 7 (Circuit Diagrams & 16 Components) or jump into our 10-Lab Suite & 155-Question Exam Rush Hall.',
-      plenaryCn: '前六课复盘完毕！点击“下一课”进入第 7 课（电路图与 16 大元件符号），或直达 10 大互动实验台与 155 题冲刺大厅！',
+      plenaryEn: 'Housekeeping complete! Click Next Lesson to start Lesson 7 (Circuit Diagrams & 16 Components) or jump into our 11-Lab Suite & 155-Question Exam Rush Hall.',
+      plenaryCn: '前六课复盘完毕！点击“下一课”进入第 7 课（电路图与 16 大元件符号），或直达 11 大互动实验台与 155 题冲刺大厅！',
       redlineEn: 'FOUR NEVER-FORGET REDLINES: ① Only electrons move; ② Insulators have tightly bound electrons; ③ Field lines + → − never cross; ④ Convert minutes to seconds in Q = It.',
       redlineCn: '考前四大铁律：① 只转移电子；② 绝缘体电子紧束缚；③ 电场线正出负入永不相交；④ Q=It 时间必化秒。'
     },
@@ -742,6 +742,332 @@
       plenaryCn: '两课联动公式桥：第 5 课 Q = I × t（必化秒）直接无缝衔接第 10 课 W = V × Q（焦耳）！',
       redlineEn: 'EXAM TRAP: Use W (not E) for Work Done when E stands for EMF, and NEVER forget to convert minutes to seconds before calculating Q = I × t!',
       redlineCn: '防坑红线：计算中用 W 表示功/能量（避免与电动势 E 混写），且两步题务必先把分钟乘 60 化为秒！'
+    },
+    {
+      id: 'L11',
+      slides: 'Workbook L11 · Task 11.1',
+      wbPages: 'Workbook pp. 78–82 (PDF pp. 82–86)',
+      titleEn: 'Lesson 11: Electrical Resistance & R = V / I',
+      titleCn: '第 11 课：电阻概念、欧姆定律 R = V/I 与串联灯泡探究实验',
+      keywords: ['Resistance 电阻 (R)', 'Ohm 欧姆 (Ω)', 'R = V / I', 'Heating Effect 发热耗能', 'Independent / Dependent / Control Variables 实验变量'],
+      starter: {
+        en: '1. Imagine water flowing smoothly through a wide pipe — what happens to the flow rate if you put STONES inside the pipe?\n2. If you add a second identical bulb in series with the first bulb (using the same battery), will the current increase, decrease, or stay the same?',
+        cn: '1. 想象水流顺畅通过水管，如果在管中放进石块，水流速度会怎样变化？\n2. 保持电池电压不变，把第二个相同灯泡串联进电路，回路电流会变大、变小还是不变？'
+      },
+      lo: {
+        allEn: 'Define electrical resistance as opposition to current flow, measured in Ohms (Ω).',
+        allCn: '定义电阻为对电流流动的阻碍作用，熟记国际单位欧姆（Ω）。',
+        mostEn: 'Design and evaluate Task 11.1 (series bulbs vs current) identifying Independent, Dependent, and Control variables.',
+        mostCn: '规范完成 Task 11.1 串联灯泡数量对电流影响实验，准确区分自变量、因变量与控制变量。',
+        someEn: 'Calculate and rearrange R = V / I (V = I R, I = V / R) and explain why resistance transfers electrical energy to heat.',
+        someCn: '熟练运用 R = V / I 及其变形计算，并解释为何电阻会导致电能转化为热能散失。'
+      },
+      concepts: [
+        {
+          en: '1. Water Pipe & Stones Analogy (Workbook p. 78): Resistance is the OPPOSITION to the flow of electric current. Like stones obstructing water in a pipe, every circuit component opposes electron flow. As free electrons collide with vibrating lattice ions, electrical energy is transferred into THERMAL ENERGY (heat)!',
+          cn: '水管与石块类比（Workbook p. 78）：电阻是对电流流动的阻碍作用，如同水管中的石块减慢水流。电路中任何元件都有电阻，自由电子与晶格离子碰撞使电能转化为热能（发热耗能）！'
+        },
+        {
+          en: '2. Equation & Unit of Resistance: Resistance R (Ω) = Voltage V (V) / Current I (A), i.e. R = V / I (rearrangements: V = I × R, I = V / R). 1 Ohm (1 Ω) is the resistance when a potential difference of 1 V across a conductor produces a current of 1 A.',
+          cn: '电阻公式与单位：R = V / I（变形 V = I × R、I = V / R），单位欧姆（Ω）。1 Ω 定义为导体两端加 1 V 电压恰好产生 1 A 电流时的阻值。'
+        },
+        {
+          en: '3. Task 11.1 Variables & Temperature Control (Workbook pp. 78, 80–81): Research Question — "How does changing the number of bulbs in a circuit affect the current flowing?" • Independent Variable (IV): Number of identical bulbs in series (1, 2, 3). • Dependent Variables (DV): Current I (A) and Voltage V (V) → calculated Resistance R (Ω). • Control Variables (CV): Same supply voltage (battery), identical bulbs, same connecting wires, constant temperature (use low voltages and open the switch between readings!).',
+          cn: 'Task 11.1 实验变量与控温原则（Workbook pp. 78, 80–81）：① 自变量（IV）：串联相同灯泡的数量（1、2、3 个）；② 因变量（DV）：电流 I (A) 与电压 V (V) → 算得电阻 R (Ω)；③ 控制变量（CV）：相同电源电压、相同型号灯泡、相同导线、保持温度恒定（低电压测量且读数间隙断开开关！）。',
+          warn: true
+        }
+      ],
+      diagrams: [],
+      labNum: 5,
+      labTitleEn: 'Lab 5: Live Ohm\'s Law (R = V / I) & Ohmic vs Filament Lamp I–V Curve',
+      labTitleCn: '嵌入式互动实验 5：欧姆定律 R = V / I 与实时 I–V 曲线探究台',
+      tasks: [
+        {
+          code: 'Task 11.1 (Workbook pp. 80–81 · Series Bulbs Investigation)',
+          qEn: '1. As you increase the number of identical bulbs in series from 1 → 2 → 3 (with a fixed 6 V supply), what happens to (a) total resistance R, and (b) circuit current I?\n2. If 2 bulbs in series carry 0.5 A across a 6 V supply, calculate the total resistance R.\n3. What type of graph (bar chart or line graph) should be drawn for "Number of bulbs vs Resistance" and why?',
+          qCn: '1. 电源固定 6 V 时，串联相同灯泡数由 1 → 2 → 3 递增，(a) 总电阻 R 与 (b) 回路电流 I 如何变化？\n2. 若 2 个串联灯泡在 6 V 电源下电流为 0.5 A，求总电阻 R。\n3. “灯泡数量 vs 电阻”结果适合画柱状图还是折线图？说明理由。',
+          ansEn: '1. (a) Total resistance R INCREASES (proportional to the number of bulbs). (b) Current I DECREASES (I = V / R).\n2. R = V / I = 6 V / 0.5 A = 12 Ω.\n3. A BAR CHART (or discrete scatter/line points without interpolating decimals) because the number of bulbs is DISCRETE (categoric/whole integers: 1, 2, 3 — you cannot have 1.5 bulbs!).',
+          ansCn: '1. (a) 总电阻 R 增大（随灯泡数量线性增加）；(b) 电流 I 减小（I = V / R）。\n2. R = V / I = 6 / 0.5 = 12 Ω。\n3. 适合画柱状图（Bar chart），因为灯泡数量属于离散整数变量（1、2、3 个），不存在 1.5 个灯泡！'
+        }
+      ],
+      plenaryEn: 'Resistance opposes current flow (R = V / I, in Ω) and dissipates electrical energy as heat; always keep temperature steady during resistance experiments.',
+      plenaryCn: '一句话收口：电阻阻碍电流并产生热效应，公式 R = V / I（单位 Ω），测电阻务必控温！',
+      redlineEn: 'EXAM TRAP: Never write R = I / V! Always check V is on TOP of the triangle: R = V / I, and keep temperature constant by switching off between readings.',
+      redlineCn: '防坑红线：严禁写反成 R = I / V！电压 V 永远在分子上（R = V / I），且测电阻时读完数立即断电防发热！'
+    },
+    {
+      id: 'L12',
+      slides: 'Workbook L12 · Housekeeping',
+      wbPages: 'Workbook pp. 83–84 (PDF pp. 87–88)',
+      titleEn: 'Lesson 12: Housekeeping — Mid-Unit Terminology, Metallic Conduction & Resistance Review',
+      titleCn: '第 12 课：阶段复盘（Task 12.1 术语配对 · Task 12.2 金属导电模型 · Task 12.3 电阻巩固）',
+      keywords: ['Task 12.1 Definitions 术语配对', 'Task 12.2 Metallic Conduction 金属导电模型', 'Delocalised Electrons 自由离域电子', 'Potential Difference 电势差', 'Task 12.3 Resistance 电阻巩固'],
+      starter: {
+        en: 'Quick-fire vocabulary check (Task 12.1): Match EMF, Voltage (PD), Current, Oscilloscope, Direct Current, and Resistance to their exact 1-sentence definitions without looking back!',
+        cn: '课前术语快测（Task 12.1）：合上笔记，用一句话精准区分 EMF、Voltage (PD)、Current、Oscilloscope、Direct Current 与 Resistance！'
+      },
+      lo: {
+        allEn: 'Match all six core electricity definitions accurately (Task 12.1).',
+        allCn: '零失误完成 Task 12.1 六大核心电学术语精准配对。',
+        mostEn: 'Explain metallic conduction vs non-metal insulation using all 6 mandatory keywords (Task 12.2).',
+        mostCn: '运用 Task 12.2 全部 6 个采分关键词清晰阐释金属与非金属导电差异。',
+        someEn: 'Apply R = V / I and Q = I t across multi-step review problems (Task 12.3) with clean SI units.',
+        someCn: '综合运用 R = V / I 与 Q = I t 攻克 Task 12.3 电阻专项巩固题。'
+      },
+      concepts: [
+        {
+          en: '1. Task 12.1 Six Official Definitions (Workbook p. 83): • Voltage (PD): the energy transferred per unit of charge between two points (1 V = 1 J/C). • EMF: the total voltage supplied by a source such as a cell or battery. • Current: the flow rate of charge (I = Q / t). • Oscilloscope: a device which displays a graph of voltages and how they change over time. • Direct Current (DC): a current that is only flowing in a single direction. • Resistance: a measure of how difficult it is for a current to flow through a material.',
+          cn: 'Task 12.1 六大官方标准定义（Workbook p. 83）：① Voltage (PD)：两点间每单位电荷转移的能量；② EMF：电池/电源提供的总电动势；③ Current：电荷流动的速率；④ Oscilloscope：显示电压随时间变化图像的仪器；⑤ Direct current：只沿单一方向流动的电流；⑥ Resistance：衡量电流通过材料难易程度的物理量。'
+        },
+        {
+          en: '2. Task 12.2 Metallic Conduction Keyword Checklist (Workbook p. 83): Any full-mark explanation of why metals conduct better than non-metals MUST weave in ALL 6 keywords: ① Conductor ② Insulator ③ Electrons ④ Flow ⑤ Delocalised electrons ⑥ Potential difference / voltage. Model sentence: "Metals are good CONDUCTORS because they contain free DELOCALISED ELECTRONS; when a POTENTIAL DIFFERENCE (VOLTAGE) is applied, these ELECTRONS FLOW as an electric current — whereas in an INSULATOR, electrons are tightly bound to atoms."',
+          cn: 'Task 12.2 金属离域电子导电模型 6 大必含采分词 Checklist：Conductor（导体）、Insulator（绝缘体）、Electrons（电子）、Flow（流动）、Delocalised electrons（自由离域电子）、Potential difference / voltage（电势差/电压）——缺一不可！',
+          warn: true
+        },
+        {
+          en: '3. Task 12.3 Resistance Formula Bridge: Link all equations learned from L5–L11 into one unified toolkit: Q = I × t (Charge), V = W / Q (Voltage/Energy), f = 1 / T (AC Frequency), and R = V / I (Resistance). Always check SI prefixes first: 1 mA = 0.001 A, 1 kΩ = 1000 Ω, 1 min = 60 s.',
+          cn: 'Task 12.3 阶段公式联动库（L5–L11）：Q = I × t、V = W / Q、f = 1 / T、R = V / I。代入前先统一国际单位（mA ÷ 1000、kΩ × 1000、min × 60）。'
+        }
+      ],
+      diagrams: [],
+      labNum: 5,
+      labTitleEn: 'Lab 5: Verify Resistance R = V / I Consolidation Values',
+      labTitleCn: '嵌入式互动实验 5：实时验算 Task 12.3 电阻与欧姆定律数值',
+      tasks: [
+        {
+          code: 'Task 12.1 & 12.3 (Workbook pp. 83–84 · Mixed Consolidation)',
+          qEn: '1. Which instrument displays a graph of voltage changing over time?\n2. A fixed resistor carries a current of 250 mA when connected to a 6.0 V battery. Calculate its resistance R.\n3. Explain in 2 sentences why a copper wire conducts electricity while its PVC plastic coating does not (use at least 4 Task 12.2 keywords).',
+          qCn: '1. 哪种仪器可以显示电压随时间变化的波形图？\n2. 某定值电阻接在 6.0 V 电池两端时电流为 250 mA，求其电阻 R。\n3. 用 2 句话解释为什么铜芯导电而外层 PVC 塑料不导电（至少使用 4 个 Task 12.2 关键词）。',
+          ansEn: '1. An OSCILLOSCOPE.\n2. Convert mA → A first: I = 250 mA = 0.25 A → R = V / I = 6.0 V / 0.25 A = 24 Ω.\n3. Copper is a CONDUCTOR containing free DELOCALISED ELECTRONS that FLOW when a POTENTIAL DIFFERENCE (VOLTAGE) is applied. PVC plastic is an INSULATOR whose ELECTRONS are tightly bound to atoms and cannot flow.',
+          ansCn: '1. 示波器（Oscilloscope）。\n2. 先换算：I = 250 mA = 0.25 A → R = V / I = 6.0 / 0.25 = 24 Ω。\n3. 铜是导体（Conductor），内部含自由离域电子（Delocalised electrons），施加电势差/电压（Voltage）时电子定向流动（Flow）；PVC 塑料是绝缘体（Insulator），其电子被紧紧束缚在原子内无法流动。'
+        }
+      ],
+      plenaryEn: 'Precision in physics definitions and SI unit prefixes turns 2-mark answers into effortless full marks!',
+      plenaryCn: '一句话收口：定义关键词精准 + 单位前缀零失误，即可稳拿期中计算与简答满分！',
+      redlineEn: 'EXAM TRAP: Never confuse EMF (energy supplied by source per coulomb) with Potential Difference (energy transferred by component per coulomb), and always convert mA to A before R = V / I!',
+      redlineCn: '防坑红线：切勿混淆 EMF（电源充能）与 PD（元件放能）；计算 R = V / I 前务必把 mA 除以 1000 化为 A！'
+    },
+    {
+      id: 'L13',
+      slides: 'Workbook L13 · Task 13.1',
+      wbPages: 'Workbook pp. 85–90 (PDF pp. 89–94)',
+      titleEn: 'Lesson 13: Resistance of Wires (R ∝ L / A) & Crocodile-Clip Length Lab',
+      titleCn: '第 13 课：导线电阻影响因素（R ∝ L/A）、10–100 cm 鳄鱼夹实测与异常值分析',
+      keywords: ['R ∝ L / A', 'Nichrome Wire 镍铬丝', 'Crocodile Clips 鳄鱼夹', 'Switch OFF Between Readings 断电防发热', 'Anomalous Result 异常值', 'Kanthal 康泰尔合金丝'],
+      starter: {
+        en: '1. Predict: If you DOUBLE the length of a thin nichrome wire (keeping thickness and material identical), what happens to its resistance?\n2. Why does the Workbook method highlight in bold: "*Turn off the switch whenever the circuit is not in use!*"?',
+        cn: '1. 预测：保持材料和粗细不变，把一根镍铬电阻丝的长度加倍，它的电阻会怎样变化？\n2. 为什么练习册实验步骤专门加粗标出：“*不使用电路时必须立即断开开关！*”？'
+      },
+      lo: {
+        allEn: 'State how wire length (L), cross-sectional area (A), material, and temperature affect wire resistance (R ∝ L / A).',
+        allCn: '准确陈述导线长度 L、横截面积 A、材料与温度对电阻的影响（R ∝ L / A）。',
+        mostEn: 'Execute Task 13.1 (10–100 cm nichrome wire with crocodile clips), take 3 repeats, calculate averages, and plot a line of best fit.',
+        mostCn: '规范完成 Task 13.1（10–100 cm 鳄鱼夹测镍铬丝电阻实验），完成 3 次重复取均值并绘制最佳拟合直线。',
+        someEn: 'Identify and exclude ANOMALOUS results, justify switching off between readings to prevent heating, and sketch a +25% Kanthal wire comparison line.',
+        someCn: '识别并剔除异常值（Anomalous result），阐明断电防发热控温原理，并能预判并绘制高 25% 电阻的 Kanthal 对比线。'
+      },
+      concepts: [
+        {
+          en: '1. Wire Resistance Law (R ∝ L / A): • Longer wire (L ↑) → Resistance INCREASES directly proportionally (R ∝ L) because electrons suffer more collisions with metal ions along a longer path. • Thicker wire (larger cross-sectional area A ↑) → Resistance DECREASES inversely (R ∝ 1 / A) because a wider cross-section provides more parallel pathways for electrons to flow. • Material matters: Nichrome/Kanthal have much higher resistivity than copper.',
+          cn: '导线电阻定律（R ∝ L / A）：① 越长电阻越大（正比 R ∝ L）：路径拉长，自由电子与晶格离子碰撞次数增多；② 越粗电阻越小（反比 R ∝ 1/A）：横截面积变大，电子通行通道更宽；③ 材料不同电阻率不同（镍铬丝/Kanthal 远大于铜）。'
+        },
+        {
+          en: '2. Task 13.1 Experimental Redline — SWITCH OFF BETWEEN READINGS (Workbook pp. 86–87): Equipment: 1 m nichrome wire, 2 crocodile clips, 2 × 1.5 V cells, ammeter (series), voltmeter (parallel across test wire), switch. Test 5 lengths from 10 cm to 100 cm, 3 repeats each. CRITICAL SAFETY & ACCURACY RULE: Open the switch immediately whenever not taking a reading! Otherwise current heats up the wire, raising its temperature → increasing resistance → ruining a fair test (and causing burn hazard!).',
+          cn: 'Task 13.1 绝对实验红线——【不用时必须断开开关】（Workbook pp. 86–87）：用 1 m 镍铬丝与两个鳄鱼夹在 10–100 cm 间测 5 组长度（每组重复 3 次取均值）。红线：每次读完电表必须立刻断开开关！否则持续通电会使电阻丝发热升温，不仅有烫伤风险，更会导致金属电阻随温度升高而偏大，破坏控制变量公平实验！',
+          warn: true
+        },
+        {
+          en: '3. Anomalous Results & Kanthal Comparison (Workbook p. 89): If one of your 3 trials (e.g. Try 2) sits far away from Try 1 & Try 3 (or lies far off the straight line of best fit), circle it as an ANOMALOUS RESULT — caused by loose crocodile-clip contact, misreading the ruler/meter, or wire heating — and EXCLUDE it from the mean! For Q2 (Kanthal wire ~25% higher resistance): sketch a straight line from the origin with a STEEPER gradient (~1.25× higher R at every length), assuming identical thickness/area and constant temperature.',
+          cn: '异常值识别与 Kanthal 对比线（Workbook p. 89）：3 次重复测量中若某次明显偏离其余两次或远离拟合直线，即判定为异常值（Anomalous result，常见原因：鳄鱼夹接触不良、读错刻度或导线过热），算均值时必须剔除！Q2 换用电阻高 25% 的 Kanthal 丝时（假设同粗细、同温度），图像仍过原点但斜率更陡（每处阻值约为原线 1.25 倍）。'
+        }
+      ],
+      diagrams: [],
+      labNum: 5,
+      labTitleEn: 'Lab 5: Vary Wire Length L, Area A & Material (Copper vs Nichrome)',
+      labTitleCn: '嵌入式互动实验 5：调节导线长度 L、截面积 A 与材料实时验证 R ∝ L / A',
+      tasks: [
+        {
+          code: 'Task 13.1 (Workbook pp. 87–89 · Fair Test, Anomalous Data & Kanthal)',
+          qEn: '1. Why must you turn OFF the switch between every measurement in the nichrome wire experiment? Give TWO reasons (accuracy + safety).\n2. At L = 40 cm, three resistance trials give: 4.1 Ω, 6.8 Ω, 4.3 Ω. Identify the anomalous result and calculate the TRUE mean.\n3. A student tests Kanthal wire (~25% higher resistance than nichrome). How does the Kanthal line on a Resistance-vs-Length graph compare, and what control variable must be assumed?',
+          qCn: '1. 在测镍铬丝电阻实验中，为什么每次读数间隙必须断开开关？写出两条理由（实验精度 + 安全）。\n2. 某组 40 cm 长度 3 次测得电阻：4.1 Ω、6.8 Ω、4.3 Ω。指出异常值并计算正确均值。\n3. 若换用电阻高约 25% 的 Kanthal 电阻丝，R–L 图像直线会怎样变化？必须假设什么控制变量相同？',
+          ansEn: '1. (Accuracy) Prevents current from heating the wire, because higher temperature increases metal resistance and makes it an unfair test. (Safety) Prevents burns from a hot wire and saves battery life.\n2. 6.8 Ω is anomalous (far from 4.1 & 4.3 Ω) — EXCLUDE it! True mean = (4.1 + 4.3) / 2 = 4.2 Ω.\n3. Straight line through the origin with a STEEPER gradient (25% higher R at every length). Assumption: same cross-sectional area (thickness) and constant temperature.',
+          ansCn: '1. （精度）防止通电发热导致导线温度升高、电阻变大，破坏控制变量；（安全）防止烫手并节省电池电量。\n2. 6.8 Ω 为异常值（Anomalous result），必须剔除！正确均值 = (4.1 + 4.3) ÷ 2 = 4.2 Ω。\n3. 仍为过原点的倾斜直线，但斜率更陡（各长度下电阻均高 25%）。隐含假设：导线横截面积（粗细）与温度保持完全相同。'
+        }
+      ],
+      plenaryEn: 'Resistance of a uniform wire obeys R ∝ L / A: longer = more R, thicker = less R, and ALWAYS switch off between readings to keep temperature constant.',
+      plenaryCn: '一句话收口：导线越长电阻越大、越粗电阻越小（R ∝ L / A），实验间隙务必断电防发热！',
+      redlineEn: 'SCIENTIFIC REDLINE: Leaving the switch ON heats the wire and invalidates R ∝ L! And NEVER include an anomalous point when computing the mean or drawing a line of best fit.',
+      redlineCn: '实验红线：读数间隙不断电会致导线发热毁掉公平实验；计算均值与画最佳拟合线时严禁把异常值算进去！'
+    },
+    {
+      id: 'L14',
+      slides: 'Workbook L14 · Practical Skills',
+      wbPages: 'Workbook p. 91 (PDF p. 95)',
+      titleEn: 'Lesson 14: Practical Assessment — Fair Testing, Repeats, Anomalies & Best-Fit Graphs',
+      titleCn: '第 14 课：实验评估专项（控制变量、多次重复取均值、剔除异常点与绘图防坑指南）',
+      keywords: ['Control Variables 控制变量', 'Repeats & Mean 重复取均值', 'Anomalous Point 异常点', 'Line / Curve of Best Fit 最佳拟合线', 'Resolution 读数分度值', 'Zero Error 零点误差'],
+      starter: {
+        en: 'Before your Practical Assessment (Workbook p. 91): if a student connects the dots with a jagged zig-zag line instead of a smooth line of best fit, why do they lose IGCSE graph marks?',
+        cn: '实验评估考前热身（Workbook p. 91）：如果某位同学画实验图时用折线把每个点生硬连起来（dot-to-dot），为什么会被扣掉 IGCSE 绘图分？'
+      },
+      lo: {
+        allEn: 'Identify Independent, Dependent, and Control variables clearly and record raw data in tables with units in headers only.',
+        allCn: '精准写出自变量、因变量与控制变量，规范制作仅在表头带单位的实验记录表。',
+        mostEn: 'Perform 3 repeats, spot and circle anomalous data before calculating a mean, and record readings to consistent decimal places.',
+        mostCn: '完成 3 次重复实验，先圈出并剔除异常值再算均值，并保持读数小数位数一致。',
+        someEn: 'Draw a smooth line/curve of best fit (ignoring anomalies), read gradient/interpolations accurately, and evaluate systematic/random errors.',
+        someCn: '绘制平滑最佳拟合直线/曲线（忽略异常点），精准读取插值与斜率，并能评价系统/随机误差与改进方案。'
+      },
+      concepts: [
+        {
+          en: '1. Four-Pillar Practical Assessment Rubric (Workbook p. 91): ① Variables: clearly state IV (what you change), DV (what you measure), and ≥ 3 specific CVs (e.g. wire thickness/material, supply voltage, temperature kept constant by switching off between readings). ② Results Table: IV in left column, units ONLY in column headings like "Length / cm" or "Current / A" (NEVER next to every number inside cells!), consistent decimal places matching meter resolution (e.g. 0.01 A).',
+          cn: '实验评估四大核心评分柱：① 变量：明确 IV、DV 与至少 3 个具体控制变量（如导线粗细/材料、电源电压、读数间隙断电控温）；② 数据表：自变量在最左列，单位只写在表头（如 Length / cm，严禁在表格数字里重复写单位！），小数位数与仪表分度值一致。'
+        },
+        {
+          en: '2. Repeats, Mean & Discarding Anomalies: Always take 3 repeat readings at each value to reduce the effect of RANDOM errors. Before calculating the mean, inspect all 3 values: if one value is clearly out of line (anomalous), CIRCLE it, EXCLUDE it, and average only the remaining concordant readings (keeping the same significant figures/decimal places).',
+          cn: '重复实验、取均值与剔除异常点：每个数据点至少测 3 次以减小随机误差影响；算均值前先查异常点——圈出明显离群的异常值并剔除，仅对吻合良好的读数求平均！'
+        },
+        {
+          en: '3. Five Graph-Drawing Anti-Trap Rules (IGCSE Paper 6 Standard): ① Axes: IV on X-axis, DV on Y-axis, both labelled with quantity + unit. ② Scale: linear, easy multiples (1, 2, 5, 10 — NEVER awkward 3s or 7s!), using > 50% of the graph grid in both directions. ③ Plotting: sharp small × crosses (accurate to half a small square). ④ Line/Curve of Best Fit: ONE smooth thin line/curve with roughly equal points above and below — IGNORE circled anomalies and NEVER play "dot-to-dot"! ⑤ Check zero-error / origin: note if crocodile-clip contact resistance creates a tiny positive y-intercept.',
+          cn: 'IGCSE 实验绘图五大防坑铁律：① 坐标轴：X 轴自变量、Y 轴因变量，均标物理量与单位；② 刻度：均匀线性、易读步长（1/2/5/10，禁选 3 或 7），图像占满半幅网格以上；③ 描点：锐利小叉 ×；④ 最佳拟合线：一笔平滑直线/曲线使两侧点数大致均匀，跳过异常点，严禁折线连点！⑤ 检查鳄鱼夹接触电阻导致的微小截距。',
+          warn: true
+        }
+      ],
+      diagrams: [],
+      labNum: 5,
+      labTitleEn: 'Lab 5: Practice Reading I–V Plots (Linear Best-Fit vs Smooth Curve)',
+      labTitleCn: '嵌入式互动实验 5：对比定值电阻直线拟合与白炽灯平滑曲线拟合',
+      tasks: [
+        {
+          code: 'Practical Assessment Checklist (Workbook p. 91 · Spot the 4 Mistakes)',
+          qEn: 'A student submits a resistance lab report containing 4 mistakes:\n(a) Writes "0.42 A" inside every data cell instead of putting "(A)" in the header.\n(b) Averages trials 1.8 Ω, 1.9 Ω, and 3.4 Ω as 2.37 Ω.\n(c) Draws a zig-zag line connecting every plotted point.\n(d) Leaves the circuit switched ON for 5 minutes while chatting.\nState how to fix EACH mistake for full practical marks.',
+          qCn: '某同学实验报告存在 4 处典型扣分错漏：(a) 每个单元格数字后都写了“A”；(b) 把 1.8 Ω、1.9 Ω、3.4 Ω 直接平均得 2.37 Ω；(c) 用折线逐点相连；(d) 聊天时让开关一直闭合 5 分钟。请逐条给出满分修正方案。',
+          ansEn: '(a) Put units ONCE in the column heading only (e.g. "Current / A") and write bare numbers with consistent decimal places in cells.\n(b) 3.4 Ω is an anomalous result — circle and exclude it! Correct mean = (1.8 + 1.9) / 2 = 1.85 Ω (→ 1.9 Ω to 1 d.p.).\n(c) Draw ONE smooth straight line (or smooth curve) of best fit passing evenly through the points, ignoring anomalies.\n(d) Switch OFF the circuit immediately between readings so the wire does not heat up and change resistance.',
+          ansCn: '(a) 单位只写在表头（如 Current / A），单元格内只填小数位数一致的纯数字。\n(b) 3.4 Ω 是异常点必须圈出剔除！正确均值 = (1.8 + 1.9) ÷ 2 = 1.85 Ω（按原精度记 1.9 Ω）。\n(c) 用直尺画一条平滑最佳拟合直线（或一笔平滑曲线），忽略异常点，切忌折线连点。\n(d) 每次读数间隙立即断开开关，防止电阻丝发热改变阻值破坏公平实验。'
+        }
+      ],
+      plenaryEn: 'Clean units in headers, 3 repeats minus anomalies, >50% linear graph scale, and one smooth best-fit line = Practical Assessment distinction!',
+      plenaryCn: '一句话收口：表头带单位、三次剔异常、满幅匀刻度、一笔拟合线，稳拿实验评估高分！',
+      redlineEn: 'EXAM TRAP: Never connect plotted points dot-to-dot, never average an obvious anomalous reading, and never choose awkward scales like 3 or 7 per square!',
+      redlineCn: '防坑红线：严禁逐点折线连点、严禁把明显异常点算进平均值、严禁选 3 或 7 这类难读刻度！'
+    },
+    {
+      id: 'L15',
+      slides: 'Workbook L15 · Tasks 15.1–15.2',
+      wbPages: 'Workbook pp. 92–101 (PDF pp. 96–105)',
+      titleEn: 'Lesson 15: Energy Transfer & Electric Power (P = I V Derivation & Ladder)',
+      titleCn: '第 15 课：能量转移与电功率（1 W = 1 J/s、三步推导 P = IV 与 Easy→Extreme 阶梯题）',
+      keywords: ['Power 电功率 (P)', 'Watt 瓦特 (1 W = 1 J/s)', 'Kilowatt 千瓦 (1 kW = 1000 W)', 'P = I × V', 'E = P × t', 'Unit Prefixes 单位换算'],
+      starter: {
+        en: '1. A laptop charger is rated at 65 W, while an electric kettle is rated at 2000 W. How many JOULES of energy does each transfer every single second?\n2. How many Watts are in 3.4 kW?',
+        cn: '1. 笔记本电脑充电器额定功率 65 W，电水壶额定功率 2000 W——它们各自【每秒】转移多少焦耳（J）的能量？\n2. 3.4 kW 等于多少瓦（W）？'
+      },
+      lo: {
+        allEn: 'Define electrical power as energy transferred per second (1 W = 1 J/s; 1 kW = 1000 W) and estimate common appliance ratings (Task 15.1).',
+        allCn: '定义电功率为每秒转移的能量（1 W = 1 J/s、1 kW = 1000 W），熟悉常见家电功率量级（Task 15.1）。',
+        mostEn: 'Derive P = V × I in 3 clean steps from P = W/t, V = W/Q, and I = Q/t, and solve P = IV rearrangements.',
+        mostCn: '从 P = W/t、V = W/Q 与 I = Q/t 三步严谨推导出 P = V × I，并熟练变形计算。',
+        someEn: 'Solve multi-step Difficult & Extreme power/energy problems (Task 15.2 Q5–Q7: UK heater, iPod mA/kW, and two-kettle energy comparison).',
+        someCn: '攻克 Task 15.2 压轴阶梯题（英国 240 V 取暖器、iPod 0.0003 kW / 50 mA 联立求解及双电水壶节能辨析）。'
+      },
+      concepts: [
+        {
+          en: '1. Power Definition & Scale (Workbook pp. 92, 95 · Task 15.1): Power is the RATE at which work is done (energy is transferred): P = W / t. Unit: Watt (W), where 1 W = 1 J/s, and 1 kW = 1000 W. Typical household power ratings: LED bulb ~10 W, Filament bulb ~50–100 W, TV ~110 W, Toaster ~550–1000 W, Kettle ~2000–3000 W, Washing machine ~2000–2500 W, Electric shower/heater ~3.4–9 kW.',
+          cn: '电功率定义与家电量级（Workbook pp. 92, 95）：电功率是能量转移的速率（P = W / t），1 W = 1 J/s，1 kW = 1000 W。常见功率量级：节能灯 ~10 W、白炽灯 ~50 W、电视 ~110 W、烤面包机 ~550–1000 W、电水壶 ~2000–3000 W、洗衣机 ~2000–2500 W、英国取暖器 3.4 kW。'
+        },
+        {
+          en: '2. Official 3-Step Derivation of P = V × I (Workbook p. 93): Start from three equations we already know: P = W / t, V = W / Q, and I = Q / t.\n• Step 1: Rearrange V = W / Q → W = V × Q.\n• Step 2: Substitute W into P = W / t → P = (V × Q) / t = V × (Q / t).\n• Step 3: Since I = Q / t, replace (Q / t) with I → P = V × I (so E = W = P × t = V × I × t)!',
+          cn: '教材必考三步推导 P = V × I（Workbook p. 93）：联立已学三公式 P = W/t、V = W/Q、I = Q/t：① 由 V = W/Q 得 W = V × Q；② 代入 P = W/t 得 P = (V × Q) / t = V × (Q / t)；③ 因 I = Q/t，代入得 P = V × I（由此电功总能量 W = P × t = V × I × t）！',
+          warn: true
+        },
+        {
+          en: '3. Prefix Conversion Discipline (Task 15.2 Difficult): Watch out for tiny and huge prefixes before substituting into P = I V, R = V / I, or E = P t! • kW → W: multiply by 1000 (0.0003 kW = 0.3 W; 3.4 kW = 3400 W). • mA → A: divide by 1000 (50 mA = 0.05 A). • minutes/hours → seconds: 2.5 min = 150 s; 1 full day = 24 × 3600 = 86,400 s.',
+          cn: '高难题单位换算红线（Task 15.2）：代入公式前必须先化 SI 国际单位——kW × 1000 → W（0.0003 kW = 0.3 W、3.4 kW = 3400 W）；mA ÷ 1000 → A（50 mA = 0.05 A）；2.5 min = 150 s；1 天 = 24 × 3600 = 86,400 s！'
+        }
+      ],
+      diagrams: [],
+      labNum: 11,
+      labTitleEn: 'Lab 11: Electrical Power (P = I V) & Appliance Presets Simulator',
+      labTitleCn: '嵌入式互动实验 11：电功率 P = IV 联动计算台与教材家电一键预设',
+      tasks: [
+        {
+          code: 'Task 15.2 (Workbook pp. 96–97 · Easy → Fairly Difficult)',
+          qEn: '1. [Easy] A kettle on 220 V mains draws 10 A. Find its power P.\n2. [Medium] A 220 V TV has power 110 W. Find the current I.\n3. [Fairly Difficult · Q5] A UK heater on 240 V mains has power 3.4 kW. Find (a) current I and (b) resistance R.',
+          qCn: '1. [Easy] 220 V 市电电水壶电流 10 A，求功率 P。\n2. [Medium] 220 V 电视功率 110 W，求电流 I。\n3. [Fairly Difficult · Q5] 英国 240 V 取暖器功率 3.4 kW，求 (a) 电流 I 与 (b) 电阻 R。',
+          ansEn: '1. P = I × V = 10 A × 220 V = 2200 W (2.2 kW).\n2. I = P / V = 110 W / 220 V = 0.5 A.\n3. Convert P = 3.4 kW = 3400 W → (a) I = P / V = 3400 / 240 = 14.17 A (14.2 A); (b) R = V / I = 240 / 14.17 ≈ 16.9 Ω.',
+          ansCn: '1. P = I × V = 10 × 220 = 2200 W（2.2 kW）。\n2. I = P / V = 110 ÷ 220 = 0.5 A。\n3. 先化瓦：P = 3.4 kW = 3400 W → (a) I = 3400 ÷ 240 ≈ 14.17 A；(b) R = V / I = 240 ÷ 14.17 ≈ 16.9 Ω。'
+        },
+        {
+          code: 'Task 15.2 (Workbook p. 98 · Difficult Q6: iPod & Extreme Q7: Two Kettles)',
+          qEn: 'Q6 [Difficult]: An iPod has power P = 0.0003 kW and current I = 50 mA.\n(a) What voltage supply V does it need?  (b) What is its resistance R?  (c) How much energy E does it use in 1 full day (24 h)?\nQ7 [Extreme · 6 marks]: Kettle 1 (230 V, 8 A) takes 2.5 minutes to boil water. A student claims Kettle 2 (1500 W, 230 V) boils the SAME water using LESS energy. Calculate Kettle 1\'s energy and evaluate the student\'s claim!',
+          qCn: 'Q6 [Difficult]：一台 iPod 功率 0.0003 kW、电流 50 mA，求：(a) 所需电压 V；(b) 电阻 R；(c) 连续使用 1 整天（24 小时）消耗的能量 E。\nQ7 [Extreme · 6 分压轴]：1 号电水壶（230 V、8 A）烧开一壶水耗时 2.5 分钟。某同学称改用 1500 W 的 2 号水壶烧开【同样多的水】会更省电（消耗更少能量）。计算 1 号水壶耗能并评判该说法！',
+          ansEn: 'Q6: Convert first: P = 0.0003 kW = 0.3 W; I = 50 mA = 0.05 A.\n(a) V = P / I = 0.3 / 0.05 = 6.0 V.\n(b) R = V / I = 6.0 / 0.05 = 120 Ω.\n(c) t = 24 × 3600 = 86,400 s → E = P × t = 0.3 × 86,400 = 25,920 J (25.92 kJ, or 0.0072 kWh).\nQ7: Kettle 1: P₁ = 230 × 8 = 1840 W; t₁ = 2.5 × 60 = 150 s → E₁ = 1840 × 150 = 276,000 J (276 kJ).\nEvaluation: The student\'s claim is INCORRECT! Boiling the same mass of water requires the SAME energy (276 kJ, assuming equal efficiency). The lower-power 1500 W kettle simply transfers energy more slowly, taking LONGER (t₂ = 276,000 / 1500 = 184 s ≈ 3.07 min) to deliver the same 276 kJ!',
+          ansCn: '【Q6 精解】先统一单位：P = 0.0003 kW = 0.3 W，I = 50 mA = 0.05 A。\n(a) V = P / I = 0.3 ÷ 0.05 = 6.0 V；\n(b) R = V / I = 6.0 ÷ 0.05 = 120 Ω；\n(c) t = 24 × 3600 = 86,400 s → E = P × t = 0.3 × 86,400 = 25,920 J（25.92 kJ 或 0.0072 kWh）。\n【Q7 压轴精解】1 号水壶：P₁ = 230 × 8 = 1840 W，t₁ = 2.5 × 60 = 150 s → E₁ = 1840 × 150 = 276,000 J（276 kJ）。\n评判：该同学说法【错误】！把同样质量的水烧开所需的热能完全相同（同效率下均为 276 kJ）；1500 W 水壶只是功率小、加热慢，需要烧更长时间（t₂ = 276,000 ÷ 1500 = 184 s ≈ 3.07 分钟），总耗能并不会减少！'
+        }
+      ],
+      plenaryEn: 'Power is energy per second (P = W / t = I × V); lower power does NOT mean less total energy if the job just takes proportionally longer!',
+      plenaryCn: '一句话收口：电功率 P = W / t = I × V（每秒耗能）；功率低不等于总耗能少，还要看运行时间 t！',
+      redlineEn: 'EXAM TRAP: Always convert kW → W, mA → A, and minutes → seconds BEFORE multiplying in P = I V and E = P t!',
+      redlineCn: '防坑红线：代入 P = IV 与 E = Pt 前务必先将 kW 化 W、mA 化 A、分钟化秒！'
+    },
+    {
+      id: 'L16',
+      slides: 'Workbook L16 · Tasks 16.1–16.3',
+      wbPages: 'Workbook pp. 102–107 (PDF pp. 106–111)',
+      titleEn: 'Lesson 16: Paying for Energy & the Kilowatt-Hour (kWh)',
+      titleCn: '第 16 课：家用电费账单与千瓦时（1 kWh = 3.6×10⁶ J、电表差值读数与 0.1 RMB/kWh 计费）',
+      keywords: ['Kilowatt-Hour 千瓦时 (kWh)', 'Unit of Electricity 度电', '1 kWh = 3.6×10⁶ J', 'Electricity Meter 电表读数', 'E = P(kW) × t(h)', 'Cost = kWh × Price 电费计算'],
+      starter: {
+        en: '1. A 2000 W kettle boils for 30 minutes (0.5 h). How many JOULES of energy is that? Why would electricity bills look ridiculous if written in Joules?\n2. What does "1 unit" on a household electricity bill actually mean?',
+        cn: '1. 一台 2000 W 电水壶累计运行 0.5 小时消耗多少焦耳（J）？如果家庭电费账单用焦耳印出来会怎样？\n2. 家庭电费单上的“1 度电（1 unit）”在物理上精确等于什么？'
+      },
+      lo: {
+        allEn: 'Define 1 kilowatt-hour (1 kWh) as the energy transferred by a 1 kW appliance operating for 1 hour (Task 16.1).',
+        allCn: '准确定义 1 千瓦时（1 kWh = 1 kW 电器运行 1 小时消耗的电能，即 1 度电）。',
+        mostEn: 'Calculate energy in kWh using E = P(kW) × t(h) and prove 1 kWh = 3,600,000 J (3.6 × 10⁶ J).',
+        mostCn: '熟练使用 E = P(kW) × t(h) 计算耗电量，并能推算验证 1 kWh = 3,600,000 J（3.6 × 10⁶ J）。',
+        someEn: 'Calculate household electricity bills from meter-reading differences (Current − Previous) and tariff rates (Tasks 16.2–16.3).',
+        someCn: '熟练通过电表前后读数差与单价（如 0.1 RMB/kWh）计算完整家庭电费账单（Tasks 16.2–16.3）。'
+      },
+      concepts: [
+        {
+          en: '1. Why kWh Instead of Joules? (Workbook pp. 103–104 · Task 16.1): Electricity companies charge for total ENERGY used (not power alone!). Because 1 Joule is far too SMALL for household consumption (millions of joules per day!), suppliers use the KILOWATT-HOUR (kWh, also called 1 "unit"): 1 kWh = energy transferred by a 1 kW (1000 W) appliance running for 1 hour (3600 s) = 1000 W × 3600 s = 3,600,000 J (3.6 × 10⁶ J)!',
+          cn: '为何用千瓦时 kWh 替代焦耳 J（Workbook pp. 103–104）：供电公司按消耗的总能量（而非单纯功率）收费。1 焦耳对家庭用电实在太小（动辄数百万焦耳），故改用千瓦时（1 kWh = 1 度电）：1 kW (1000 W) 电器运行 1 小时 (3600 s) 消耗的能量 = 1000 × 3600 = 3,600,000 J（3.6 × 10⁶ J）！'
+        },
+        {
+          en: '2. Two-Step Electricity Bill Formula (Workbook pp. 104–105): • Step 1: Convert Power to kW (÷ 1000) and Time to HOURS (÷ 60 if in minutes), then E (kWh) = P (kW) × t (h). • Step 2: Total Cost = Energy (kWh) × Price per kWh. Example 1 (Kettle): 2000 W for 0.5 h → 2 kW × 0.5 h = 1.0 kWh (costs 0.10 RMB at 0.1 RMB/kWh, or 2.00 RMB at 2 RMB/kWh). Example 2 (100 W bulb for 4 h): 0.1 kW × 4 h = 0.4 kWh.',
+          cn: '家庭电费两步标准公式（Workbook pp. 104–105）：① 先把功率 ÷ 1000 化为 kW、时间化为小时 h，算 E (kWh) = P (kW) × t (h)；② 电费 Cost = 耗电量 (kWh) × 电价单价！教材示例：2000 W 电水壶用 0.5 h = 2 kW × 0.5 h = 1.0 kWh（0.1 RMB/度时花费 0.10 RMB）；100 W 灯泡亮 4 h = 0.1 × 4 = 0.4 kWh。',
+          warn: true
+        },
+        {
+          en: '3. Reading Household Electricity Meters (Task 16.2–16.3, Workbook pp. 105–106): To find units used during a billing period, subtract the PREVIOUS meter reading from the CURRENT meter reading: Units Used (kWh) = New Reading − Previous Reading. Then multiply Units Used by the unit price (e.g. 0.1 RMB/kWh in Task 16.2; if given in pence, divide by 100 to convert to pounds £).',
+          cn: '家庭电表差值计费法（Task 16.2–16.3）：本期用电量（kWh）= 本期新电表读数 − 上期旧电表读数；再乘以每度电单价（如 Task 16.2 的 0.1 RMB/kWh；若英镑题给便士 pence，除以 100 化为英镑 £）即得总电费！'
+        }
+      ],
+      diagrams: [],
+      labNum: 11,
+      labTitleEn: 'Lab 11: Live Digital kWh Electricity Meter & Bill Calculator (0.1 RMB/kWh)',
+      labTitleCn: '嵌入式互动实验 11：家用电子电表实时滚动读数与 kWh 电费账单计算台',
+      tasks: [
+        {
+          code: 'Task 16.1 (Workbook p. 104 · Kettle & Bulb Worked Demos)',
+          qEn: '1. A 2000 W kettle is used for 0.5 hours (30 min). Calculate (a) energy in kWh, (b) equivalent energy in Joules, and (c) cost at 0.1 RMB/kWh (and at 2 RMB/kWh).\n2. A 100 W light bulb runs for 4 hours. Calculate energy in kWh and cost at 2 RMB/kWh.',
+          qCn: '1. 一台 2000 W 电水壶运行 0.5 小时（可在上方 Lab 11 直接验证）：求 (a) 耗电量 kWh；(b) 等价焦耳 J；(c) 分别按 0.1 RMB/kWh 与 2 RMB/kWh 计算电费。\n2. 一盏 100 W 灯泡亮 4 小时，求耗电量 kWh 及 2 RMB/kWh 时的电费。',
+          ansEn: '1. P = 2000 / 1000 = 2.0 kW → (a) E = 2.0 kW × 0.5 h = 1.0 kWh; (b) E = 2000 W × 1800 s = 3,600,000 J (3.6 × 10⁶ J); (c) Cost = 1.0 × 0.1 = 0.10 RMB (or 1.0 × 2 = 2.00 RMB).\n2. P = 100 / 1000 = 0.1 kW → E = 0.1 kW × 4 h = 0.4 kWh → Cost = 0.4 × 2 = 0.80 RMB.',
+          ansCn: '1. P = 2000 ÷ 1000 = 2.0 kW → (a) E = 2.0 × 0.5 = 1.0 kWh；(b) E = 2000 × 1800 = 3,600,000 J（3.6×10⁶ J）；(c) 0.1 RMB/度时 = 0.10 RMB（2 RMB/度时 = 2.00 RMB）。\n2. P = 100 ÷ 1000 = 0.1 kW → E = 0.1 × 4 = 0.4 kWh → 电费 = 0.4 × 2 = 0.80 RMB。'
+        },
+        {
+          code: 'Task 16.2–16.3 (Workbook pp. 105–106 · Meter-Reading Difference & Multi-Appliance Bill)',
+          qEn: '1. A household electricity meter reads 4,820 kWh at the start of the month and 5,165 kWh at the end of the month. At 0.1 RMB per unit (kWh), calculate the monthly bill.\n2. A family runs a 3.4 kW heater for 2 hours AND a 110 W TV for 5 hours. Calculate the total kWh used and total cost at 0.1 RMB/kWh.',
+          qCn: '1. 某家庭电表月初读数 4,820 kWh，月末读数 5,165 kWh，按 Task 16.2 单价 0.1 RMB/kWh 求本月总电费。\n2. 某晚同时使用了 3.4 kW 取暖器 2 小时与 110 W 电视 5 小时，求总耗电量（kWh）及按 0.1 RMB/kWh 计费的总电费。',
+          ansEn: '1. Units used = 5165 − 4820 = 345 kWh → Cost = 345 × 0.1 RMB = 34.50 RMB.\n2. Heater: 3.4 kW × 2 h = 6.80 kWh. TV: 0.11 kW × 5 h = 0.55 kWh.\nTotal Energy = 6.80 + 0.55 = 7.35 kWh → Total Cost = 7.35 × 0.1 = 0.735 RMB (≈ 0.74 RMB).',
+          ansCn: '1. 本月用电量 = 5165 − 4820 = 345 kWh → 电费 = 345 × 0.1 = 34.50 RMB。\n2. 取暖器：3.4 kW × 2 h = 6.80 kWh；电视：0.11 kW × 5 h = 0.55 kWh。\n总用电量 = 6.80 + 0.55 = 7.35 kWh → 总电费 = 7.35 × 0.1 = 0.735 RMB（约 0.74 RMB）。'
+        }
+      ],
+      plenaryEn: 'For household electricity bills, convert Watts → kW and time → hours, multiply E = P(kW) × t(h) to get kWh (1 kWh = 3.6 × 10⁶ J), then multiply by unit price!',
+      plenaryCn: '一句话收口：算电费必用千瓦乘小时得 kWh（1 度 = 3.6×10⁶ J），切勿把瓦特直接乘分钟！',
+      redlineEn: 'EXAM TRAP: kWh is a unit of ENERGY (not power!), and NEVER multiply Watts by hours without dividing Watts by 1000 first!',
+      redlineCn: '防坑红线：kWh（千瓦时）是【能量】单位而非功率单位！且算 kWh 前务必先把瓦（W）除以 1000 化为千瓦（kW）！'
     }
   ];
 
@@ -804,11 +1130,11 @@
       : `
         <section class="step-card">
           <div class="step-head">
-            <div class="step-badge">🚀 4. Next-Step Practice &amp; Full 10-Lab Suite <span class="cn-only">· 直达刷题与 10 大实验台</span></div>
+            <div class="step-badge">🚀 4. Next-Step Practice &amp; Full 11-Lab Suite <span class="cn-only">· 直达刷题与 11 大实验台</span></div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
             <a class="pager-btn" href="../../g8_phys_exam_rush.html">📝 Physics U3 Exam Rush (155 Qs + Paper A/B) →</a>
-            <a class="pager-btn secondary" href="../index.html">⚡ Open All 10 Electricity Interactive Labs (L1–L24) →</a>
+            <a class="pager-btn secondary" href="../index.html">⚡ Open All 11 Electricity Interactive Labs (L1–L24) →</a>
           </div>
         </section>
       `;
@@ -1084,7 +1410,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     const lParam = params.get('lesson');
-    if (lParam && /^(?:[1-9]|10)$/.test(lParam)) {
+    if (lParam && /^(?:[1-9]|1[0-6])$/.test(lParam)) {
       const parsedIdx = Number(lParam) - 1;
       if (parsedIdx >= 0 && parsedIdx < LESSONS.length) {
         currentLessonIdx = parsedIdx;

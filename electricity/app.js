@@ -1,6 +1,6 @@
 /**
- * Sky G8 Physics Unit 3 — 10 Interactive Electricity Labs (L1-L24)
- * All 8 HiDPI Canvas Simulations share strict dt clamping, single-instance RAF, and visibilitychange pause:
+ * Sky G8 Physics Unit 3 — 11 Interactive Electricity Labs (L1-L24)
+ * All 11 HiDPI Canvas Simulations share strict dt clamping, single-instance RAF, and visibilitychange pause:
  *   1. Friction Charging & Balloon Wall Induction (L1-L2)
  *   2. Conductors vs Insulators Microscopic Model (L3)
  *   3. Electric Fields & Field Patterns (L4)
@@ -9,6 +9,9 @@
  *   6. Series vs Parallel Circuit, Junction Rule & Combined Resistance (L17-L20)
  *   7. Potential Divider with LDR & NTC Thermistor Auto-Sensing (L21)
  *   8. Mains Safety, 3-Pin Plug, Live Fuse Blow & Metal-Casing Earth Fault (L22)
+ *   9. AC/DC Oscilloscope (1 s/div, f = 1/T) & L7 Circuit Fault Clinic (L7-L8)
+ *  10. EMF, Potential Difference & V = W/Q Energy Carrier Lab (L9-L10)
+ *  11. Electrical Power (P = IV) & kWh Household Electricity Bill Meter (L15-L16)
  */
 (function () {
   'use strict';
@@ -808,8 +811,6 @@
     if (iEl) lab8.current = Number(iEl.value);
     if (lab8.current > lab8.fuseRating) lab8.fuseBlown = true;
     syncLab8UI();
-    syncLab9UI();
-    syncLab10UI();
   };
   window.toggleLab8Earth = function () { lab8.earthed = !lab8.earthed; syncLab8UI(); };
   window.triggerLab8Fault = function () {
@@ -1317,6 +1318,224 @@
     ctx.textAlign = 'left';
   }
 
+  // ==================== LAB 11: ELECTRICAL POWER (P = IV) & kWh BILL METER ====================
+  const L11_PRESETS = {
+    kettle: { nameZh: '电水壶 Kettle', nameEn: 'Electric Kettle', watts: 2000, volts: 220, timeVal: 0.5, timeUnit: 'h' },
+    toaster: { nameZh: '烤面包机 Toaster', nameEn: 'Toaster', watts: 550, volts: 220, timeVal: 0.5, timeUnit: 'h' },
+    tv: { nameZh: '电视 Television', nameEn: 'Television', watts: 110, volts: 220, timeVal: 4.0, timeUnit: 'h' },
+    heater: { nameZh: '英国取暖器 UK Heater', nameEn: 'UK Radiator Heater', watts: 3400, volts: 240, timeVal: 2.0, timeUnit: 'h' },
+    custom: { nameZh: '自定义电器 Custom', nameEn: 'Custom Appliance', watts: 1200, volts: 220, timeVal: 1.0, timeUnit: 'h' }
+  };
+  const lab11 = {
+    preset: 'kettle',
+    inputMode: 'p', // 'p' | 'vi'
+    watts: 2000,
+    pUnit: 'W',
+    volts: 220,
+    amps: 2000 / 220,
+    timeVal: 0.5,
+    timeUnit: 'h',
+    rate: 0.10,
+    meterBase: 1428.50
+  };
+
+  window.setLab11Preset = function (key) {
+    const p = L11_PRESETS[key] || L11_PRESETS.custom;
+    lab11.preset = key;
+    lab11.watts = p.watts;
+    lab11.volts = p.volts;
+    lab11.amps = Number((p.watts / p.volts).toFixed(1));
+    lab11.timeVal = p.timeVal;
+    lab11.timeUnit = p.timeUnit;
+    const pSlider = document.getElementById('l11-p-slider');
+    const vSlider = document.getElementById('l11-v-slider');
+    const iSlider = document.getElementById('l11-i-slider');
+    const tSlider = document.getElementById('l11-t-slider');
+    const tUnit = document.getElementById('l11-t-unit');
+    if (pSlider) pSlider.value = lab11.watts;
+    if (vSlider) vSlider.value = lab11.volts;
+    if (iSlider) iSlider.value = Math.min(16, Math.max(0.1, lab11.amps));
+    if (tUnit) tUnit.value = lab11.timeUnit;
+    if (tSlider) {
+      tSlider.min = lab11.timeUnit === 'min' ? '5' : '0.5';
+      tSlider.max = lab11.timeUnit === 'min' ? '180' : '24';
+      tSlider.step = lab11.timeUnit === 'min' ? '5' : '0.5';
+      tSlider.value = lab11.timeVal;
+    }
+    syncLab11UI();
+  };
+
+  window.setLab11InputMode = function (mode) {
+    lab11.inputMode = mode;
+    syncLab11UI();
+  };
+
+  window.updateLab11 = function () {
+    const pSlider = document.getElementById('l11-p-slider');
+    const pUnitEl = document.getElementById('l11-p-unit');
+    const vSlider = document.getElementById('l11-v-slider');
+    const iSlider = document.getElementById('l11-i-slider');
+    const tSlider = document.getElementById('l11-t-slider');
+    const tUnitEl = document.getElementById('l11-t-unit');
+    const rSlider = document.getElementById('l11-rate-slider');
+
+    if (pUnitEl) lab11.pUnit = pUnitEl.value;
+    if (tUnitEl && tUnitEl.value !== lab11.timeUnit) {
+      lab11.timeUnit = tUnitEl.value;
+      if (tSlider) {
+        if (lab11.timeUnit === 'min') {
+          tSlider.min = '5'; tSlider.max = '180'; tSlider.step = '5';
+          tSlider.value = String(Math.min(180, Math.max(5, Math.round(lab11.timeVal * 60 / 5) * 5)));
+        } else {
+          tSlider.min = '0.5'; tSlider.max = '24'; tSlider.step = '0.5';
+          tSlider.value = String(Math.min(24, Math.max(0.5, Math.round((lab11.timeVal / 60) * 2) / 2)));
+        }
+      }
+    }
+    if (lab11.inputMode === 'p') {
+      if (pSlider) lab11.watts = Number(pSlider.value);
+      lab11.amps = lab11.watts / Math.max(1, lab11.volts);
+      if (iSlider) iSlider.value = Math.min(16, Math.max(0.1, Number(lab11.amps.toFixed(1))));
+    } else {
+      if (vSlider) lab11.volts = Number(vSlider.value);
+      if (iSlider) lab11.amps = Number(iSlider.value);
+      lab11.watts = lab11.volts * lab11.amps;
+      if (pSlider) pSlider.value = Math.min(4000, Math.max(50, Math.round(lab11.watts / 50) * 50));
+    }
+    if (tSlider) lab11.timeVal = Number(tSlider.value);
+    if (rSlider) lab11.rate = Number(rSlider.value);
+    syncLab11UI();
+  };
+
+  function calcLab11() {
+    const powerW = lab11.watts;
+    const powerKW = powerW / 1000;
+    const timeH = lab11.timeUnit === 'min' ? lab11.timeVal / 60 : lab11.timeVal;
+    const timeS = lab11.timeUnit === 'min' ? lab11.timeVal * 60 : lab11.timeVal * 3600;
+    const kwh = powerKW * timeH;
+    const joules = powerW * timeS;
+    const cost = kwh * lab11.rate;
+    const amps = powerW / Math.max(1, lab11.volts);
+    return { powerW, powerKW, timeH, timeS, kwh, joules, cost, amps };
+  }
+
+  function syncLab11UI() {
+    const c = calcLab11();
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const isP = lab11.inputMode === 'p';
+    const pBox = document.getElementById('l11-p-box'), viBox = document.getElementById('l11-vi-box');
+    if (pBox) pBox.style.display = isP ? 'block' : 'none';
+    if (viBox) viBox.style.display = isP ? 'none' : 'block';
+    const bP = document.getElementById('l11-mode-p'), bVI = document.getElementById('l11-mode-vi');
+    if (bP) bP.classList.toggle('active', isP);
+    if (bVI) bVI.classList.toggle('active', !isP);
+
+    ['kettle', 'toaster', 'tv', 'heater', 'custom'].forEach((k) => {
+      const btn = document.getElementById(`l11-pre-${k}`);
+      if (btn) btn.classList.toggle('active', lab11.preset === k);
+    });
+
+    setTxt('l11-p-val', lab11.pUnit === 'kW'
+      ? `${c.powerKW.toFixed(2)} kW (= ${Math.round(c.powerW)} W)`
+      : `${Math.round(c.powerW)} W (= ${c.powerKW.toFixed(2)} kW)`);
+    setTxt('l11-v-val', `${Math.round(lab11.volts)} V`);
+    setTxt('l11-i-val', `${c.amps.toFixed(2)} A`);
+    setTxt('l11-t-val', lab11.timeUnit === 'min'
+      ? `${lab11.timeVal} min (= ${c.timeH.toFixed(2)} h / ${Math.round(c.timeS)} s)`
+      : `${lab11.timeVal.toFixed(1)} h (= ${Math.round(c.timeS)} s)`);
+    setTxt('l11-rate-val', `${lab11.rate.toFixed(2)} RMB/kWh`);
+
+    setTxt('l11-p-out', `${Math.round(c.powerW)} W / ${c.powerKW.toFixed(2)} kW`);
+    setTxt('l11-kwh-out', `${c.kwh.toFixed(3)} kWh`);
+    setTxt('l11-j-out', c.joules >= 1e6 ? `${(c.joules / 1e6).toFixed(2)}×10⁶ J` : `${Math.round(c.joules).toLocaleString()} J`);
+    setTxt('l11-cost-out', `${c.cost.toFixed(2)} RMB`);
+
+    const note = document.getElementById('l11-note');
+    if (note) {
+      note.textContent = lang === 'zh'
+        ? `✅ 分步计算：① P = ${Math.round(lab11.volts)} V × ${c.amps.toFixed(2)} A = ${Math.round(c.powerW)} W = ${c.powerKW.toFixed(2)} kW；② E = ${c.powerKW.toFixed(2)} kW × ${c.timeH.toFixed(2)} h = ${c.kwh.toFixed(3)} kWh（等价于 ${Math.round(c.joules).toLocaleString()} J，焦耳数值过大，故家用账单统一用 kWh！）；③ 电费 = ${c.kwh.toFixed(3)} × ${lab11.rate.toFixed(2)} = ${c.cost.toFixed(2)} RMB。`
+        : `✅ Step-by-Step: (1) P = ${Math.round(lab11.volts)} V × ${c.amps.toFixed(2)} A = ${Math.round(c.powerW)} W = ${c.powerKW.toFixed(2)} kW; (2) E = ${c.powerKW.toFixed(2)} kW × ${c.timeH.toFixed(2)} h = ${c.kwh.toFixed(3)} kWh (= ${Math.round(c.joules).toLocaleString()} J — Joules are too small for bills!); (3) Cost = ${c.kwh.toFixed(3)} × ${lab11.rate.toFixed(2)} = ${c.cost.toFixed(2)} RMB.`;
+    }
+  }
+
+  function renderLab11() {
+    const res = setupCanvas(document.getElementById('canvas-lab11'));
+    if (!res) return;
+    const { ctx, w, h } = res;
+    ctx.clearRect(0, 0, w, h);
+
+    const c = calcLab11();
+    const presetObj = L11_PRESETS[lab11.preset] || L11_PRESETS.custom;
+
+    // Digital Household Electricity Meter Casing
+    const mx = 28, my = 24, mw = w - 56, mh = h - 48;
+    ctx.fillStyle = '#0b1526';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(mx, my, mw, mh, 16); ctx.fill(); ctx.stroke();
+
+    // Meter Header
+    ctx.fillStyle = '#fde047'; ctx.font = '800 13px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(lang === 'zh' ? '⚡ 家用数字电子电表 (SMART kWh METER)' : '⚡ HOUSEHOLD DIGITAL kWh METER', mx + 18, my + 28);
+    ctx.fillStyle = '#38bdf8'; ctx.font = '700 12px JetBrains Mono, monospace'; ctx.textAlign = 'right';
+    ctx.fillText(`${lang === 'zh' ? presetObj.nameZh : presetObj.nameEn}`, mx + mw - 18, my + 28);
+    ctx.textAlign = 'left';
+
+    // LCD Odometer Display (live scrolling kWh counter proportional to powerKW)
+    const lcdX = mx + 20, lcdY = my + 44, lcdW = mw - 40, lcdH = 74;
+    ctx.fillStyle = '#052e16';
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(lcdX, lcdY, lcdW, lcdH, 10); ctx.fill(); ctx.stroke();
+
+    const liveKwh = lab11.meterBase + ((elapsed * c.powerKW * 0.12) % 100);
+    const digits = liveKwh.toFixed(2).padStart(7, '0');
+    ctx.fillStyle = '#86efac'; ctx.font = '800 32px JetBrains Mono, monospace';
+    ctx.fillText(`${digits} kWh`, lcdX + 18, lcdY + 46);
+    ctx.fillStyle = '#4ade80'; ctx.font = '700 11px JetBrains Mono, monospace';
+    ctx.fillText(lang === 'zh' ? `本次计费增量: +${c.kwh.toFixed(3)} kWh  |  实时脉冲 LED` : `Session Usage: +${c.kwh.toFixed(3)} kWh  |  Pulse LED`, lcdX + 18, lcdY + 65);
+
+    // Blinking red impulse LED (faster at higher wattage)
+    const blinkFreq = Math.max(0.8, c.powerKW * 2.2);
+    const ledOn = Math.sin(elapsed * Math.PI * 2 * blinkFreq) > 0.25;
+    ctx.fillStyle = ledOn ? '#ef4444' : '#450a0a';
+    ctx.beginPath(); ctx.arc(lcdX + lcdW - 26, lcdY + 34, 8, 0, Math.PI * 2); ctx.fill();
+    if (ledOn) {
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.35)';
+      ctx.beginPath(); ctx.arc(lcdX + lcdW - 26, lcdY + 34, 15, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Power Load Bar (0 to 4000 W)
+    const barX = mx + 20, barY = lcdY + lcdH + 28, barW = mw - 40, barH = 22;
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '700 12px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(lang === 'zh' ? `实时功率负载: ${Math.round(c.powerW)} W (${c.powerKW.toFixed(2)} kW) · ${Math.round(lab11.volts)} V × ${c.amps.toFixed(2)} A` : `Live Power Load: ${Math.round(c.powerW)} W (${c.powerKW.toFixed(2)} kW) · ${Math.round(lab11.volts)} V × ${c.amps.toFixed(2)} A`, barX, barY - 8);
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.roundRect(barX, barY, barW, barH, 8); ctx.fill();
+    const fillRatio = Math.min(1, c.powerW / 4000);
+    const barColor = fillRatio > 0.7 ? '#ef4444' : (fillRatio > 0.35 ? '#f59e0b' : '#10b981');
+    ctx.fillStyle = barColor;
+    ctx.beginPath(); ctx.roundRect(barX, barY, Math.max(10, barW * fillRatio), barH, 8); ctx.fill();
+
+    // Bottom Comparison Cards: kWh vs Joules & Bill
+    const cardY = barY + barH + 22, cardH = mh - (cardY - my) - 18, halfW = (barW - 14) / 2;
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.12)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(barX, cardY, halfW, cardH, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7dd3fc'; ctx.font = '700 11px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(lang === 'zh' ? '为何不用焦耳计费？(1 kWh = 3.6×10⁶ J)' : 'Why kWh instead of Joules?', barX + 12, cardY + 20);
+    ctx.fillStyle = '#fff'; ctx.font = '800 13px JetBrains Mono, monospace';
+    ctx.fillText(`${c.kwh.toFixed(3)} kWh`, barX + 12, cardY + 42);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '700 11px JetBrains Mono, monospace';
+    ctx.fillText(`= ${Math.round(c.joules).toLocaleString()} J`, barX + 12, cardY + 60);
+
+    const rCardX = barX + halfW + 14;
+    ctx.fillStyle = 'rgba(250, 204, 21, 0.12)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(rCardX, cardY, halfW, cardH, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = '700 11px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(lang === 'zh' ? `账单电费 (@ ${lab11.rate.toFixed(2)} RMB/kWh)` : `Electricity Bill (@ ${lab11.rate.toFixed(2)} RMB/kWh)`, rCardX + 12, cardY + 20);
+    ctx.fillStyle = '#fef08a'; ctx.font = '800 18px JetBrains Mono, monospace';
+    ctx.fillText(`¥ ${c.cost.toFixed(2)} RMB`, rCardX + 12, cardY + 48);
+  }
+
   // ==================== MAIN ANIMATION LOOP (SINGLE-INSTANCE + VISIBILITY PAUSE) ====================
   function animate(ts) {
     if (!lastTimestamp) lastTimestamp = ts;
@@ -1334,6 +1553,7 @@
     else if (activeLab === 'lab8') renderLab8();
     else if (activeLab === 'lab9') renderLab9();
     else if (activeLab === 'lab10') renderLab10();
+    else if (activeLab === 'lab11') renderLab11();
 
     animationFrameId = requestAnimationFrame(animate);
   }
@@ -1392,6 +1612,9 @@
     syncLab6UI();
     syncLab7UI();
     syncLab8UI();
+    syncLab9UI();
+    syncLab10UI();
+    syncLab11UI();
   }
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -1407,9 +1630,9 @@
     }
     bindLab3Pointer();
     if (labParam) {
-      const normalized = /^lab(?:[1-9]|10)$/.test(labParam)
+      const normalized = /^lab(?:[1-9]|1[01])$/.test(labParam)
         ? labParam
-        : (/^(?:[1-9]|10)$/.test(labParam) ? `lab${labParam}` : null);
+        : (/^(?:[1-9]|1[01])$/.test(labParam) ? `lab${labParam}` : null);
       if (normalized) {
         activeLab = normalized;
         document.querySelectorAll('.lab-tab').forEach((b) => b.classList.toggle('active', b.dataset.lab === normalized));

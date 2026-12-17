@@ -227,9 +227,9 @@ function runStaticRegressionAssertions() {
   const globalIds = [...chemBank, ...bioP1, ...bioP2, ...physBank].map(x => x.id);
   assert.strictEqual(new Set(globalIds).size, globalIds.length, 'Global Bio+Chem+Phys IDs must be 100% unique');
 
-  // 12. Wave E3/W3/W4 & Wave A: 10 electricity labs, Paper A (40) & Paper B (45) mark-sum self-consistency, Reactivity bilingual lang, SEO suite
+  // 12. Wave E3/W3/W4 & Wave A/B: 11 electricity labs, Paper A (40) & Paper B (45) mark-sum self-consistency, Reactivity bilingual lang, SEO suite
   const elecHtml = fs.readFileSync(elecHtmlPath, 'utf-8');
-  for (let i = 1; i <= 10; i++) {
+  for (let i = 1; i <= 11; i++) {
     assert.ok(elecHtml.includes(`id="lab${i}"`), `electricity/index.html missing lab${i}`);
     assert.ok(elecHtml.includes(`id="canvas-lab${i}"`), `electricity/index.html missing canvas-lab${i}`);
   }
@@ -260,7 +260,7 @@ function runStaticRegressionAssertions() {
   assert.ok(/<igcse-nav\b[^>]*\bactive="sky"[^>]*\bsticky\b[^>]*>/.test(clsHtml), 'electricity/lessons/index.html must include <igcse-nav active="sky" sticky>');
   assert.ok(clsHtml.includes('LearningResource') && clsHtml.includes('meta name="description"'), 'electricity/lessons/index.html missing SEO/JSON-LD');
   const clsJs = fs.readFileSync(clsJsPath, 'utf-8');
-  for (const lid of ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10']) {
+  for (const lid of ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16']) {
     assert.ok(clsJs.includes(`id: '${lid}'`), `electricity/lessons/lessons.js missing lesson ${lid}`);
   }
   const imgMatches = [...clsJs.matchAll(/src:\s*'(images\/[^']+)'/g)].map(m => m[1]);
@@ -274,7 +274,7 @@ function runStaticRegressionAssertions() {
   assert.ok(elecHtml.includes('href="lessons/"'), 'electricity/index.html missing href="lessons/"');
   assert.ok(physRushHtml.includes('href="electricity/lessons/"'), 'g8_phys_exam_rush.html missing href="electricity/lessons/"');
   assert.ok(sitemapXml.includes('/electricity/lessons/'), 'sitemap.xml missing /electricity/lessons/');
-  console.log(`  ✓ Physics U3 full suite verified (10 labs, L1–L10 deck, ${physBank.length} items, ${globalIds.length} unique global IDs, Paper A=40 & Paper B=45, Reactivity bilingual, 5-page SEO + sitemap/robots)`);
+  console.log(`  ✓ Physics U3 full suite verified (11 labs, L1–L16 deck, ${physBank.length} items, ${globalIds.length} unique global IDs, Paper A=40 & Paper B=45, Reactivity bilingual, 5-page SEO + sitemap/robots)`);
 }
 
 function loadPlaywrightOrNull() {

@@ -42,9 +42,9 @@
     <div class="subbar-inner">
       <div class="subbar-left">
         <a href="../index.html" class="btn-pill-link" data-zh="← 返回 Sky 科学岛首页" data-en="← Sky Word Lab">← 返回 Sky 科学岛首页</a>
-        <a href="lessons/" class="btn-pill-link" data-zh="📖 L1–L10 课堂讲义" data-en="📖 L1–L10 Classroom Deck">📖 L1–L10 课堂讲义</a>
+        <a href="lessons/" class="btn-pill-link" data-zh="📖 L1–L16 课堂讲义" data-en="📖 L1–L16 Classroom Deck">📖 L1–L16 课堂讲义</a>
         <a href="../g8_phys_exam_rush.html" class="btn-pill-link gold" data-zh="⚡ 物理 U3 冲刺刷题" data-en="⚡ Physics U3 Exam Rush">⚡ 物理 U3 冲刺刷题</a>
-        <h1 class="brand-h1" data-zh="⚡ G8 电学 10 大互动实验台 (L1–L24)" data-en="⚡ G8 Electricity 10-Lab Interactive Suite (L1–L24)">⚡ G8 电学 10 大互动实验台 (L1–L24)</h1>
+        <h1 class="brand-h1" data-zh="⚡ G8 电学 11 大互动实验台 (L1–L24)" data-en="⚡ G8 Electricity 11-Lab Interactive Suite (L1–L24)">⚡ G8 电学 11 大互动实验台 (L1–L24)</h1>
       </div>
       <button class="lang-btn" id="elec-lang-btn" onclick="toggleElecLang()">🌐 中文 / EN</button>
     </div>
@@ -62,6 +62,7 @@
       <button class="lab-tab" data-lab="lab8" onclick="switchElecLab('lab8')" data-zh="🛡️ 8. 三脚插头与熔断安全 (L22)" data-en="🛡️ 8. 3-Pin Plug &amp; Safety (L22)">🛡️ 8. 三脚插头与熔断安全 (L22)</button>
       <button class="lab-tab" data-lab="lab9" onclick="switchElecLab('lab9')" data-zh="🌊 9. AC/DC 示波器与电路诊所 (L7–L8)" data-en="🌊 9. AC/DC Scope &amp; Fault Clinic (L7–L8)">🌊 9. AC/DC 示波器与电路诊所 (L7–L8)</button>
       <button class="lab-tab" data-lab="lab10" onclick="switchElecLab('lab10')" data-zh="🔋 10. EMF/PD 与 V=W/Q 能量台 (L9–L10)" data-en="🔋 10. EMF/PD &amp; V=W/Q Energy Lab (L9–L10)">🔋 10. EMF/PD 与 V=W/Q 能量台 (L9–L10)</button>
+      <button class="lab-tab" data-lab="lab11" onclick="switchElecLab('lab11')" data-zh="💡 11. 电功率 P=IV 与 kWh 电费账单 (L15–L16)" data-en="💡 11. Power P=IV &amp; kWh Bill Meter (L15–L16)">💡 11. 电功率 P=IV 与 kWh 电费账单 (L15–L16)</button>
     </div>
 
     <!-- LAB 1 -->
@@ -441,6 +442,76 @@
               <div class="readout-card" style="grid-column:span 2;"><div class="readout-label" data-zh="每库仑携带能量 (1 V = 1 J/C)" data-en="Energy per Coulomb (1 V = 1 J/C)">每库仑携带能量 (1 V = 1 J/C)</div><div class="readout-val" id="l10-jpc-out">12.0 J/C</div></div>
             </div>
             <div class="science-note green" id="l10-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 11: ELECTRICAL POWER (P = IV) & kWh HOUSEHOLD ELECTRICITY BILL METER -->
+    <section id="lab11" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="💡 实验室 11：电功率 P = IV 与家用电子电表 kWh 电费账单计算台 (L15–L16)" data-en="💡 Lab 11: Electrical Power (P = IV) &amp; kWh Household Electricity Bill Meter (L15–L16)">💡 实验室 11：电功率 P = IV 与家用电子电表 kWh 电费账单计算台 (L15–L16)</div>
+        <div class="card-sub" data-zh="一键切换常见家用电器（电水壶/烤面包机/电视/英国取暖器），同步对比 kWh 与焦耳 (1 kWh = 3.6×10⁶ J) 并实时计算电费账单！" data-en="Pick household appliance presets, compare kWh vs Joules (1 kWh = 3.6×10⁶ J), and calculate live electricity bills!">一键切换常见家用电器（电水壶/烤面包机/电视/英国取暖器），同步对比 kWh 与焦耳 (1 kWh = 3.6×10⁶ J) 并实时计算电费账单！</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab11" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="ctrl-group">
+              <label data-zh="电器一键预设 (对齐 Workbook Task 15.2 &amp; 16.1)" data-en="Appliance Presets (Workbook Task 15.2 &amp; 16.1)">电器一键预设 (对齐 Workbook Task 15.2 &amp; 16.1)</label>
+              <div class="btn-row">
+                <button class="sim-btn active" id="l11-pre-kettle" onclick="setLab11Preset('kettle')" data-zh="🫖 电水壶 2000W/220V" data-en="🫖 Kettle 2000W/220V">🫖 电水壶 2000W/220V</button>
+                <button class="sim-btn" id="l11-pre-toaster" onclick="setLab11Preset('toaster')" data-zh="🍞 烤面包机 550W/220V" data-en="🍞 Toaster 550W/220V">🍞 烤面包机 550W/220V</button>
+                <button class="sim-btn" id="l11-pre-tv" onclick="setLab11Preset('tv')" data-zh="📺 电视 110W/220V" data-en="📺 TV 110W/220V">📺 电视 110W/220V</button>
+                <button class="sim-btn" id="l11-pre-heater" onclick="setLab11Preset('heater')" data-zh="🔥 英国取暖器 3.4kW/240V" data-en="🔥 UK Heater 3.4kW/240V">🔥 英国取暖器 3.4kW/240V</button>
+                <button class="sim-btn" id="l11-pre-custom" onclick="setLab11Preset('custom')" data-zh="🎛️ 自定义" data-en="🎛️ Custom">🎛️ 自定义</button>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-bottom:0.45rem;">
+              <button class="sim-btn active" id="l11-mode-p" onclick="setLab11InputMode('p')" data-zh="⚡ 直接调功率 P (W / kW)" data-en="⚡ Set Power P (W / kW)">⚡ 直接调功率 P (W / kW)</button>
+              <button class="sim-btn" id="l11-mode-vi" onclick="setLab11InputMode('vi')" data-zh="🔌 调电压 V 与电流 I (P=IV)" data-en="🔌 Set V &amp; I (P = IV)">🔌 调电压 V 与电流 I (P=IV)</button>
+            </div>
+            <div id="l11-p-box">
+              <div class="ctrl-group">
+                <label><span data-zh="电器功率 P" data-en="Appliance Power P">电器功率 P</span><span id="l11-p-val">2000 W (2.00 kW)</span></label>
+                <div style="display:flex;gap:0.5rem;align-items:center;">
+                  <input type="range" id="l11-p-slider" min="50" max="4000" step="50" value="2000" oninput="updateLab11()" style="flex:1;">
+                  <select id="l11-p-unit" onchange="updateLab11()" style="width:76px;">
+                    <option value="W" selected>W</option>
+                    <option value="kW">kW</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div id="l11-vi-box" style="display:none;">
+              <div class="ctrl-group">
+                <label><span data-zh="供电电压 V" data-en="Supply Voltage V">供电电压 V</span><span id="l11-v-val">220 V</span></label>
+                <input type="range" id="l11-v-slider" min="12" max="240" step="2" value="220" oninput="updateLab11()">
+              </div>
+              <div class="ctrl-group">
+                <label><span data-zh="工作电流 I" data-en="Operating Current I">工作电流 I</span><span id="l11-i-val">9.1 A</span></label>
+                <input type="range" id="l11-i-slider" min="0.1" max="16.0" step="0.1" value="9.1" oninput="updateLab11()">
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="运行时间 t" data-en="Run Time t">运行时间 t</span><span id="l11-t-val">0.5 h (= 1800 s)</span></label>
+              <div style="display:flex;gap:0.5rem;align-items:center;">
+                <input type="range" id="l11-t-slider" min="0.5" max="24" step="0.5" value="0.5" oninput="updateLab11()" style="flex:1;">
+                <select id="l11-t-unit" onchange="updateLab11()" style="width:88px;">
+                  <option value="h" selected>小时 (h)</option>
+                  <option value="min">分钟 (min)</option>
+                </select>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="电价单价 (默认 Task 16.2: 0.1 RMB/kWh)" data-en="Tariff Rate (Task 16.2 Default: 0.1 RMB/kWh)">电价单价 (默认 Task 16.2: 0.1 RMB/kWh)</span><span id="l11-rate-val">0.10 RMB/kWh</span></label>
+              <input type="range" id="l11-rate-slider" min="0.05" max="2.50" step="0.05" value="0.10" oninput="updateLab11()">
+            </div>
+            <div class="readout-grid">
+              <div class="readout-card"><div class="readout-label" data-zh="电功率 P = I × V" data-en="Power P = I × V">电功率 P = I × V</div><div class="readout-val" id="l11-p-out">2000 W / 2.00 kW</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="耗电量 E = P(kW) × t(h)" data-en="Energy E (kWh)">耗电量 E = P(kW) × t(h)</div><div class="readout-val" id="l11-kwh-out">1.00 kWh</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="等价焦耳 E = P(W) × t(s)" data-en="Equivalent Joules (J)">等价焦耳 E = P(W) × t(s)</div><div class="readout-val" id="l11-j-out">3.60×10⁶ J</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="电费 Cost = kWh × 单价" data-en="Bill Cost (RMB)">电费 Cost = kWh × 单价</div><div class="readout-val" id="l11-cost-out" style="color:#fde047;">0.10 RMB</div></div>
+            </div>
+            <div class="science-note green" id="l11-note"></div>
           </div>
         </div>
       </div>
