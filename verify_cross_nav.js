@@ -260,9 +260,15 @@ function runStaticRegressionAssertions() {
   assert.ok(/<igcse-nav\b[^>]*\bactive="sky"[^>]*\bsticky\b[^>]*>/.test(clsHtml), 'electricity/lessons/index.html must include <igcse-nav active="sky" sticky>');
   assert.ok(clsHtml.includes('LearningResource') && clsHtml.includes('meta name="description"'), 'electricity/lessons/index.html missing SEO/JSON-LD');
   const clsJs = fs.readFileSync(clsJsPath, 'utf-8');
-  for (const lid of ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16']) {
-    assert.ok(clsJs.includes(`id: '${lid}'`), `electricity/lessons/lessons.js missing lesson ${lid}`);
+  for (let i = 1; i <= 23; i++) {
+    assert.ok(clsJs.includes(`id: 'L${i}'`), `electricity/lessons/lessons.js missing lesson L${i}`);
   }
+  const titleEnCnt = (clsJs.match(/titleEn:\s*'[^']+'/g) || []).length;
+  const titleCnCnt = (clsJs.match(/titleCn:\s*'[^']+'/g) || []).length;
+  assert.strictEqual(titleEnCnt, 23, `Expected 23 bilingual titleEn entries, got ${titleEnCnt}`);
+  assert.strictEqual(titleCnCnt, 23, `Expected 23 bilingual titleCn entries, got ${titleCnCnt}`);
+  const labNumMatches = [...clsJs.matchAll(/labNum:\s*(\d+)/g)].map(m => Number(m[1]));
+  assert.ok(labNumMatches.length >= 22 && labNumMatches.every(n => n >= 1 && n <= 11), `Invalid labNum values: ${labNumMatches}`);
   const imgMatches = [...clsJs.matchAll(/src:\s*'(images\/[^']+)'/g)].map(m => m[1]);
   assert.ok(imgMatches.length >= 8, `Expected >= 8 PPT images in lessons.js, got ${imgMatches.length}`);
   for (const relImg of imgMatches) {
@@ -274,7 +280,7 @@ function runStaticRegressionAssertions() {
   assert.ok(elecHtml.includes('href="lessons/"'), 'electricity/index.html missing href="lessons/"');
   assert.ok(physRushHtml.includes('href="electricity/lessons/"'), 'g8_phys_exam_rush.html missing href="electricity/lessons/"');
   assert.ok(sitemapXml.includes('/electricity/lessons/'), 'sitemap.xml missing /electricity/lessons/');
-  console.log(`  ✓ Physics U3 full suite verified (11 labs, L1–L16 deck, ${physBank.length} items, ${globalIds.length} unique global IDs, Paper A=40 & Paper B=45, Reactivity bilingual, 5-page SEO + sitemap/robots)`);
+  console.log(`  ✓ Physics U3 full suite verified (11 labs, L1–L23 deck, ${physBank.length} items, ${globalIds.length} unique global IDs, Paper A=40 & Paper B=45, Reactivity bilingual, 5-page SEO + sitemap/robots)`);
 }
 
 function loadPlaywrightOrNull() {

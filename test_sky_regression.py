@@ -379,8 +379,26 @@ class TestSkyRegressionVaccines(unittest.TestCase):
         self.assertRegex(css, r"z-index:\s*100000\s*;")
 
         js = cls_js_p.read_text(encoding="utf-8")
-        for lid in ("L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14", "L15", "L16"):
-            self.assertIn(f"id: '{lid}'", js)
+        for i in range(1, 24):
+            self.assertIn(f"id: 'L{i}'", js, f"lessons.js missing L{i}")
+        # Verify all 23 lessons have non-empty bilingual titles, plenary, redline & valid labNum in 1..11
+        title_ens = re.findall(r"titleEn:\s*'([^']+)'", js)
+        title_cns = re.findall(r"titleCn:\s*'([^']+)'", js)
+        plenary_ens = re.findall(r"plenaryEn:\s*'([^']+)'", js)
+        plenary_cns = re.findall(r"plenaryCn:\s*'([^']+)'", js)
+        redline_ens = re.findall(r"redlineEn:\s*'([^']+)'", js)
+        redline_cns = re.findall(r"redlineCn:\s*'([^']+)'", js)
+        self.assertEqual(len(title_ens), 23, f"Expected 23 titleEn, got {len(title_ens)}")
+        self.assertEqual(len(title_cns), 23, f"Expected 23 titleCn, got {len(title_cns)}")
+        self.assertEqual(len(plenary_ens), 23, f"Expected 23 plenaryEn, got {len(plenary_ens)}")
+        self.assertEqual(len(plenary_cns), 23, f"Expected 23 plenaryCn, got {len(plenary_cns)}")
+        self.assertEqual(len(redline_ens), 23, f"Expected 23 redlineEn, got {len(redline_ens)}")
+        self.assertEqual(len(redline_cns), 23, f"Expected 23 redlineCn, got {len(redline_cns)}")
+        lab_nums = [int(m) for m in re.findall(r"labNum:\s*(\d+)", js)]
+        self.assertGreaterEqual(len(lab_nums), 22)
+        for ln in lab_nums:
+            self.assertTrue(1 <= ln <= 11, f"labNum out of range 1..11: {ln}")
+        self.assertIn("../../g8_phys_exam_rush.html", js)
         imgs = re.findall(r"src:\s*'(images/[^']+)'", js)
         self.assertGreaterEqual(len(imgs), 8)
         for rel_img in imgs:

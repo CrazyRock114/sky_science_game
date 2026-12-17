@@ -1,6 +1,6 @@
 /**
- * Sky G8 Physics Unit 3 (Lessons 1–10) — Classroom Integrated Teaching Deck
- * Strictly aligned with Lessons_1-6_combined_student.pptx & G8_U3_Electricity_Student_Workbook_2026_2027.pdf (PDF pp. 8–81).
+ * Sky G8 Physics Unit 3 (Lessons 1–23) — Complete Classroom Integrated Teaching Deck
+ * Strictly aligned with Lessons_1-6_combined_student.pptx & G8_U3_Electricity_Student_Workbook_2026_2027.pdf (PDF pp. 8–169).
  * Features:
  *   - 6-Step Standard Classroom Flow (Starter -> All/Most/Some LO -> Core Concepts & PPT Diagrams -> Live Embedded Lab -> Workbook Tasks with Reveal Toggle -> Plenary & Redline)
  *   - EN (Pure English Projector Mode) / Bilingual (中英双语) toggle syncing <html lang> + embedded lab iframe
@@ -1068,6 +1068,370 @@
       plenaryCn: '一句话收口：算电费必用千瓦乘小时得 kWh（1 度 = 3.6×10⁶ J），切勿把瓦特直接乘分钟！',
       redlineEn: 'EXAM TRAP: kWh is a unit of ENERGY (not power!), and NEVER multiply Watts by hours without dividing Watts by 1000 first!',
       redlineCn: '防坑红线：kWh（千瓦时）是【能量】单位而非功率单位！且算 kWh 前务必先把瓦（W）除以 1000 化为千瓦（kW）！'
+    },
+    {
+      id: 'L17',
+      slides: 'Workbook L17 · Tasks 17.1–17.2',
+      wbPages: 'Workbook pp. 108–113 (PDF pp. 112–117)',
+      titleEn: 'Lesson 17: Series Circuits — Current, Voltage Sharing & Total Resistance',
+      titleCn: '第 17 课：串联电路三大铁律（等流、分压、总电阻相加）与 Task 17.1–17.2',
+      keywords: ['Series Circuit 串联电路', 'I_T = I_1 = I_2 电流处处相等', 'V_T = V_1 + V_2 电压分摊', 'R_T = R_1 + R_2 总电阻相加', 'Single Loop 单一回路'],
+      starter: {
+        en: '1. In a single-loop series circuit with two bulbs, does current get "used up" after passing through the first bulb?\n2. If a 6 V battery powers two IDENTICAL bulbs in series, what voltage does each bulb get?',
+        cn: '1. 在两个灯泡组成的单一串联回路中，电流流过第一个灯泡后会被“用掉”变小吗？\n2. 6 V 电池串联点亮两个完全相同的灯泡，每个灯泡分得多少伏电压？'
+      },
+      lo: {
+        allEn: 'Identify a series circuit (one single continuous loop) and measure current/voltage at multiple points (Task 17.1).',
+        allCn: '识别串联电路（单一闭合回路），并在多点规范测量电流与电压（Task 17.1）。',
+        mostEn: 'State and apply the 3 Series Circuit Rules: I_T = I_1 = I_2, V_T = V_1 + V_2, and R_T = R_1 + R_2.',
+        mostCn: '熟记并应用串联电路三大铁律：电流处处相等、电源电压分摊、总电阻等于各分电阻之和。',
+        someEn: 'Solve multi-component series problems (Task 17.2) combining R_T = R_1 + R_2, I = V / R_T, and individual component voltages V = I R.',
+        someCn: '联立总电阻、欧姆定律与串联分压攻克 Task 17.2 不等阻值串联计算题。'
+      },
+      concepts: [
+        {
+          en: '1. Rule 1 — Current in Series (I_T = I_1 = I_2): Because there is only ONE pathway for charge to flow, the current is the SAME at every single point around a series circuit! Current is NEVER used up by a bulb — only ENERGY is transferred.',
+          cn: '铁律 1 · 电流处处相等（I_T = I_1 = I_2）：串联只有唯一一条通路，电荷无处分流，回路各处电流完全相同！灯泡只消耗电能，绝不消耗电荷或电流。'
+        },
+        {
+          en: '2. Rule 2 — Voltage in Series (V_T = V_1 + V_2): The supply potential difference (EMF) is SHARED across all components in the loop. Identical components share voltage equally; for different resistances, a LARGER resistor takes a LARGER share of the supply voltage (since V = I × R and I is the same!).',
+          cn: '铁律 2 · 电源电压分摊（V_T = V_1 + V_2）：电源总电压被各串联元件共同分担。相同元件平分电压；不同电阻按阻值正比分压——电阻越大，分得的电压越高（V = IR，等流时阻大压大）！',
+          warn: true
+        },
+        {
+          en: '3. Rule 3 — Total Resistance in Series (R_T = R_1 + R_2 + ...): Adding components in series forces current through MORE obstacles in sequence, so total resistance EQUALS the SUM of individual resistances (R_T = R_1 + R_2). Therefore adding more bulbs in series INCREASES total R and DECREASES total current I!',
+          cn: '铁律 3 · 总电阻直接相加（R_T = R_1 + R_2 + ...）：串联元件越多，电荷依次经过的阻碍越多，总电阻等于各分电阻之和；因此在同一电源下多串联一个灯泡，总电阻变大、总电流变小、灯泡变暗！'
+        }
+      ],
+      diagrams: [],
+      labNum: 6,
+      labTitleEn: 'Lab 6 (Series Mode): Live Series Current, Voltage Split & Total R Simulator',
+      labTitleCn: '嵌入式互动实验 6（切换串联模式）：实时验证等流、分压与总电阻相加',
+      tasks: [
+        {
+          code: 'Task 17.1–17.2 (Workbook pp. 109–112 · Series Resistance & Voltage Split)',
+          qEn: '1. A 4 Ω resistor and an 8 Ω resistor are connected IN SERIES to a 12 V battery.\n(a) Calculate the total resistance R_T.\n(b) Calculate the current I flowing from the battery (and through each resistor).\n(c) Calculate the potential difference V₁ across the 4 Ω resistor and V₂ across the 8 Ω resistor, and verify V₁ + V₂ = 12 V.\n2. If ONE bulb in a string of series fairy lights breaks (filament snaps), what happens to all the other bulbs and why?',
+          qCn: '1. 将 4 Ω 与 8 Ω 电阻串联接在 12 V 电池两端（可在上方 Lab 6 串联模式验证）：\n(a) 求总电阻 R_T；\n(b) 求回路电流 I；\n(c) 分别求 4 Ω 与 8 Ω 两端分压 V₁、V₂，并验证 V₁ + V₂ = 12 V。\n2. 如果一串串联彩灯中有一个灯泡灯丝烧断，其余灯泡会怎样？说明原因。',
+          ansEn: '1. (a) R_T = R₁ + R₂ = 4 + 8 = 12 Ω.\n(b) I = V_T / R_T = 12 V / 12 Ω = 1.0 A (same 1.0 A everywhere in series!).\n(c) V₁ = I × R₁ = 1.0 × 4 = 4.0 V; V₂ = I × R₂ = 1.0 × 8 = 8.0 V. Check: 4.0 V + 8.0 V = 12.0 V ✓\n2. ALL other bulbs go OUT immediately — a broken filament opens the single continuous loop so current drops to 0 A everywhere.',
+          ansCn: '1. (a) R_T = 4 + 8 = 12 Ω；\n(b) I = 12 ÷ 12 = 1.0 A（串联处处 1.0 A）；\n(c) V₁ = 1.0 × 4 = 4.0 V，V₂ = 1.0 × 8 = 8.0 V，核验 4 + 8 = 12 V ✓。\n2. 其余灯泡全部熄灭！串联只有唯一一条回路，任一处断开即成开路，全回路电流归零。'
+        }
+      ],
+      plenaryEn: 'Series circuit mantra: ONE loop → SAME current (I_T = I_1 = I_2), SHARED voltage (V_T = V_1 + V_2), ADDED resistance (R_T = R_1 + R_2).',
+      plenaryCn: '一句话收口：串联一根筋——电流处处同、电压按阻分、电阻直接加！',
+      redlineEn: 'EXAM TRAP: Current is NOT smaller after passing through a bulb in series! Ammeters placed before and after a series bulb ALWAYS read the exact same value.',
+      redlineCn: '防坑红线：串联回路中灯泡前后的电流表读数永远完全相等，严禁说“电流流过灯泡变小了”！'
+    },
+    {
+      id: 'L18',
+      slides: 'Workbook L18 · Tasks 18.1–18.5',
+      wbPages: 'Workbook pp. 114–120 (PDF pp. 118–124)',
+      titleEn: 'Lesson 18: Parallel Circuits & The Junction Rule',
+      titleCn: '第 18 课：并联电路、节点分流规律（Junction Rule）与三灯泡混联分析',
+      keywords: ['Parallel Circuit 并联电路', 'Junction Rule 节点规律', 'V_T = V_1 = V_2 各支路等压', 'I_T = I_1 + I_2 干路等于支路和', 'Independent Branches 独立控制'],
+      starter: {
+        en: '1. In your bedroom at home, if you switch OFF the desk lamp, does the ceiling light also turn off? Are household lights wired in series or in parallel?\n2. At a fork in a river, if 10 L/s flows in and 4 L/s goes left, how much MUST go right?',
+        cn: '1. 家里关掉书桌台灯时，头顶吸顶灯会跟着灭吗？家用照明电路是串联还是并联？\n2. 河流分岔口：干流每秒流入 10 升水，左支流分走 4 升/秒，右支流必然是多少？'
+      },
+      lo: {
+        allEn: 'Distinguish series (single branch) from parallel (multiple branches) circuits accurately (Task 18.1).',
+        allCn: '快速判别串联电路（单支路）与并联电路（多支路）（Task 18.1）。',
+        mostEn: 'Apply the Parallel Voltage Rule (V_T = V_1 = V_2) and Junction Rule (I_T = I_1 + I_2) to find missing readings (Tasks 18.2–18.4).',
+        mostCn: '熟练运用并联等压（V_T = V_1 = V_2）与节点分流（I_T = I_1 + I_2）求解干路与支路读数（Tasks 18.2–18.4）。',
+        someEn: 'Explain why a lower-resistance branch draws MORE current and analyse 3-bulb mixed parallel circuits (Task 18.5).',
+        someCn: '解释低电阻支路分得更大电流的原因，并攻克 Task 18.5 三灯泡混联电路电流电压分析。'
+      },
+      concepts: [
+        {
+          en: '1. Parallel Voltage Rule (V_T = V_1 = V_2 · Task 18.3–18.4): Each separate branch in a parallel circuit is connected directly across the power supply, so EVERY branch receives the FULL supply voltage! Example (Workbook p. 118): with three 1.5 V cells in series, total supply EMF = 4.5 V → Branch 1 gets 4.5 V AND Branch 2 gets 4.5 V.',
+          cn: '并联等压铁律（V_T = V_1 = V_2）：每条独立支路两端都直接跨接在电源两极，因此各支路电压完全相等且等于电源总电压！教材例（Task 18.4）：3 节 1.5 V 电池共 4.5 V，则每条并联支路均获 4.5 V。'
+        },
+        {
+          en: '2. The Junction Rule (I_T = I_1 + I_2 · Task 18.2 & 18.4): Electric charge is conserved — at any junction, total current entering equals total current leaving! So main-branch current equals the SUM of branch currents (I_T = I_1 + I_2). Crucially, a LOWER-resistance branch receives MORE current, while a HIGHER-resistance branch receives LESS current (I = V / R with equal V)!',
+          cn: '节点分流铁律（Junction Rule · I_T = I_1 + I_2）：电荷守恒，流入节点的总电流等于流出各支路的电流之和！且各支路按阻值反比分流——【低电阻支路分得更大电流，高电阻支路分得更小电流】（等压下 I = V/R）！',
+          warn: true
+        },
+        {
+          en: '3. Three-Bulb Mixed Circuit (Task 18.5, Workbook p. 119): Branch 1 has ONE bulb (resistance R) while Branch 2 has TWO identical bulbs in series (resistance 2R), both across supply V. • Both branches receive the SAME voltage V (so Branch 1 single bulb gets V, while Branch 2 two bulbs each share V/2 → dimmer!). • Because Branch 1 has HALF the resistance of Branch 2, Branch 1 draws TWICE as much current as Branch 2 (I₁ = 2 I₂), and main current I_T = I₁ + I₂!',
+          cn: 'Task 18.5 三灯泡混联经典模型（支路 1 放 1 个灯泡，支路 2 串联 2 个相同灯泡）：① 两条支路总电压相等（均为电源电压 V），但支路 2 两灯泡各分 V/2，因此支路 1 的单灯最亮、支路 2 的双灯较暗；② 支路 1 电阻仅支路 2 一半，故支路 1 电流是支路 2 的 2 倍（I₁ = 2 I₂），干路电流 I_T = I₁ + I₂！'
+        }
+      ],
+      diagrams: [],
+      labNum: 6,
+      labTitleEn: 'Lab 6 (Parallel Mode): Live Junction Rule (I_T = I_1 + I_2) & Branch Split',
+      labTitleCn: '嵌入式互动实验 6（切换并联模式）：动态演示节点分流与低阻大流现象',
+      tasks: [
+        {
+          code: 'Task 18.4–18.5 (Workbook pp. 118–119 · Junction Rule & 3-Bulb Mixed Circuit)',
+          qEn: '1. Three 1.5 V cells are connected in series to power TWO parallel branches: Branch 1 has a 3 Ω resistor and Branch 2 has a 6 Ω resistor.\n(a) What is the voltage across Branch 1 and across Branch 2?\n(b) Calculate I₁ (Branch 1), I₂ (Branch 2), and the total main-branch current I_T.\n2. In Task 18.5 (1 bulb in Branch 1 vs 2 identical bulbs in series in Branch 2, connected to a 6 V supply): compare the brightness and voltage of the bulbs in Branch 1 vs Branch 2.',
+          qCn: '1. 三节 1.5 V 电池串联给两条并联支路供电：支路 1 为 3 Ω 电阻，支路 2 为 6 Ω 电阻。\n(a) 两条支路电压各为多少？\n(b) 分别求 I₁、I₂ 与干路总电流 I_T。\n2. Task 18.5（6 V 电源，支路 1 放 1 个灯泡，支路 2 串联 2 个相同灯泡）：对比两支路灯泡两端电压与亮度差异。',
+          ansEn: '1. (a) Supply V = 3 × 1.5 = 4.5 V → BOTH Branch 1 and Branch 2 receive 4.5 V.\n(b) I₁ = 4.5 / 3 = 1.5 A; I₂ = 4.5 / 6 = 0.75 A (lower R gets 2× more current!). Total I_T = I₁ + I₂ = 1.5 + 0.75 = 2.25 A.\n2. Branch 1 single bulb gets the full 6 V → BRIGHTEST (and carries twice the current of Branch 2). Branch 2 two series bulbs share 6 V equally (3 V each) → DIMMER.',
+          ansCn: '1. (a) 总电压 = 3 × 1.5 = 4.5 V，两条并联支路均得 4.5 V；\n(b) I₁ = 4.5 ÷ 3 = 1.5 A，I₂ = 4.5 ÷ 6 = 0.75 A（低阻支路电流是高阻支路的 2 倍！），干路 I_T = 1.5 + 0.75 = 2.25 A。\n2. 支路 1 单灯独享 6 V 最亮（且支路电流为支路 2 的 2 倍）；支路 2 两串联灯泡平分 6 V（各 3 V）明显较暗。'
+        }
+      ],
+      plenaryEn: 'Parallel circuit advantages: every appliance gets full mains voltage, can be switched independently, and if one fails the others stay ON!',
+      plenaryCn: '一句话收口：并联各支路等压满额供电、互不干扰可独立开关，节点分流遵循“低阻大流”！',
+      redlineEn: 'EXAM TRAP: Parallel branches do NOT split the supply voltage! Every branch connected directly across the supply gets the FULL supply voltage V_T.',
+      redlineCn: '防坑红线：并联支路绝不分摊电源电压！凡直接跨接电源两端的支路均获完整电源电压 V_T！'
+    },
+    {
+      id: 'L19',
+      slides: 'Workbook L19 · Housekeeping',
+      wbPages: 'Workbook pp. 121–126 (PDF pp. 125–130)',
+      titleEn: 'Lesson 19: Housekeeping — Electricity Bills + Series & Parallel Circuit Mastery',
+      titleCn: '第 19 课：综合复盘（Task 19.1 电费清算 + Task 19.2–19.3 串并联填表与真题演练）',
+      keywords: ['Task 19.1 kWh Bill 电费复盘', 'Task 19.2 Missing Values 串并联填表', 'Task 19.3 Exam Style 真题演练', 'Series vs Parallel Matrix 串并联对照'],
+      starter: {
+        en: 'Rapid-fire table check: Fill in "SAME" or "SHARED/ADDED" for a 2-branch circuit:\n• Series: Current = ___, Voltage = ___\n• Parallel: Current = ___, Voltage = ___',
+        cn: '课前极速矩阵填空（填“相等”或“分摊/相加”）：\n• 串联：电流 = ___，电压 = ___\n• 并联：电流 = ___，电压 = ___'
+      },
+      lo: {
+        allEn: 'Review kWh electricity billing (Task 19.1) with spotless W → kW and min → h conversions.',
+        allCn: '零失误复盘 Task 19.1 kWh 家用电费计算与单位换算。',
+        mostEn: 'Complete missing ammeter & voltmeter values across series and parallel circuit diagrams (Task 19.2).',
+        mostCn: '熟练完成 Task 19.2 串并联电路缺值电流表/电压表填表题。',
+        someEn: 'Tackle IGCSE exam-style multi-step circuit questions (Task 19.3) and design a verifiable custom circuit puzzle (Task 19.4).',
+        someCn: '独立攻克 Task 19.3 IGCSE 风格真题演练，并能基于 Lab 6 自主出题互测（Task 19.4）。'
+      },
+      concepts: [
+        {
+          en: '1. Series vs Parallel Master Decision Matrix (Task 19.2): • SERIES (1 loop): I_T = I_1 = I_2 (same everywhere); V_T = V_1 + V_2 (shared); R_T = R_1 + R_2 (adds up). • PARALLEL (multiple loops): V_T = V_1 = V_2 (same across every branch); I_T = I_1 + I_2 (junction sum); adding branches REDUCES total resistance and INCREASES total current from the supply!',
+          cn: '串并联速查总矩阵（Task 19.2）：【串联】一回路→等流（I_T=I_1=I_2）、分压（V_T=V_1+V_2）、电阻相加；【并联】多支路→等压（V_T=V_1=V_2）、分流（I_T=I_1+I_2）、支路越多总阻越小、干路电流越大！'
+        },
+        {
+          en: '2. Task 19.1 Electricity Bill Cross-Check: Remember the two distinct energy formulas: • Physics lab (Joules): E (J) = P (W) × t (s) = V × I × t. • Utility bill (kWh): E (kWh) = P (kW) × t (h), then Cost = kWh × Price per unit. Never mix Watts with hours or kW with seconds!',
+          cn: 'Task 19.1 电费与焦耳双轨防混检：① 焦耳轨道 E(J) = P(W) × t(s)；② 电费轨道 E(kWh) = P(kW) × t(h) → Cost = kWh × 单价。严禁跨轨混乘（瓦×小时 或 千瓦×秒）！',
+          warn: true
+        },
+        {
+          en: '3. Task 19.3–19.4 Exam-Style Circuit Problem Protocol: Step 1 — Identify Series vs Parallel loops first. Step 2 — Mark all known voltages (remember parallel branches share full supply V!). Step 3 — Use I = V / R on individual branches BEFORE applying the Junction Rule I_T = I_1 + I_2 (or series R_T = R_1 + R_2 BEFORE I = V / R_T).',
+          cn: 'Task 19.3–19.4 电路真题三步破题法：① 先判串并联结构；② 先标各支路电压（并联直接抄电源电压）；③ 串联先求总阻再求电流，并联先用 I=V/R 逐支路求分流再相加得干路电流！'
+        }
+      ],
+      diagrams: [],
+      labNum: 6,
+      labTitleEn: 'Lab 6: Build & Verify Task 19.2–19.4 Custom Series/Parallel Circuits',
+      labTitleCn: '嵌入式互动实验 6：实时搭建并验算 Task 19.2–19.4 串并联填表题',
+      tasks: [
+        {
+          code: 'Task 19.1–19.3 (Workbook pp. 122–125 · Mixed Housekeeping Drill)',
+          qEn: '1. [Task 19.1] A 1500 W microwave runs for 20 minutes. Find energy used in kWh and cost at 0.60 RMB/kWh.\n2. [Task 19.2] Two identical bulbs are in PARALLEL across a 12 V supply. Main ammeter reads 1.6 A. Find (a) voltage across each bulb, (b) current in each branch, and (c) resistance of one bulb.\n3. [Task 19.3] Now rewire the SAME two identical bulbs in SERIES across the same 12 V supply. Predict the new voltage across each bulb and the new total current!',
+          qCn: '1. [Task 19.1] 一台 1500 W 微波炉运行 20 分钟，求耗电量（kWh）及 0.60 RMB/kWh 时的电费。\n2. [Task 19.2] 两个相同灯泡并联在 12 V 电源两端，干路电流表读数 1.6 A，求：(a) 每个灯泡电压；(b) 每条支路电流；(c) 单个灯泡电阻。\n3. [Task 19.3] 若把这两个相同灯泡改为串联接在同一 12 V 电源上，求新单灯电压与新总电流！',
+          ansEn: '1. P = 1500 / 1000 = 1.5 kW; t = 20 / 60 = 1/3 h → E = 1.5 × (1/3) = 0.50 kWh → Cost = 0.50 × 0.60 = 0.30 RMB.\n2. (a) 12 V across each parallel bulb. (b) Identical branches split 1.6 A equally → 0.80 A each. (c) R = V / I = 12 / 0.80 = 15 Ω.\n3. In series: R_T = 15 + 15 = 30 Ω → each bulb gets 12 / 2 = 6 V; new current I = 12 / 30 = 0.40 A (one-quarter of the parallel main current!).',
+          ansCn: '1. P = 1.5 kW，t = 20/60 = 1/3 h → E = 1.5 × 1/3 = 0.50 kWh → 电费 = 0.50 × 0.60 = 0.30 RMB。\n2. (a) 并联每灯 12 V；(b) 相同支路平分干流：1.6 ÷ 2 = 0.80 A；(c) 单灯电阻 R = 12 ÷ 0.80 = 15 Ω。\n3. 改串联后：R_T = 15 + 15 = 30 Ω → 每灯分压 6 V，总电流 I = 12 ÷ 30 = 0.40 A（仅为并联干路电流的 1/4！）。'
+        }
+      ],
+      plenaryEn: 'Same two bulbs in parallel draw 4× the total current of the same two bulbs in series — because each bulb gets 2× the voltage and there are 2 pathways!',
+      plenaryCn: '一句话收口：同电源下两相同灯泡并联的干路总电流是串联时的 4 倍（电压加倍且通道翻倍）！',
+      redlineEn: 'EXAM TRAP: In Task 19.2–19.3, ALWAYS check whether the ammeter is on the MAIN branch (reads I_T = I_1 + I_2) or inside a SINGLE branch (reads I_1 only)!',
+      redlineCn: '防坑红线：做电路填表题务必先看清电流表在干路（测总电流 I_1+I_2）还是在某条支路内（仅测单支路电流）！'
+    },
+    {
+      id: 'L20',
+      slides: 'Workbook L20 · Tasks 20.1–20.3',
+      wbPages: 'Workbook pp. 127–134 (PDF pp. 131–138)',
+      titleEn: 'Lesson 20: Resistors in Parallel (1/R_T = 1/R_1 + 1/R_2 & Highway Analogy)',
+      titleCn: '第 20 课：并联电阻定量计算（总阻必小于任一支路 · 10 Ω ∥ 20 Ω = 6.67 Ω）',
+      keywords: ['1/R_T = 1/R_1 + 1/R_2', 'Product / Sum 积除以和', 'Always Smaller 总阻必更小', 'Highway Lanes 公路增车道类比', 'Reciprocal 倒数还原'],
+      starter: {
+        en: '1. On a busy toll highway, if you open a SECOND toll lane (even a slightly slower lane!), does the total traffic resistance INCREASE or DECREASE?\n2. Predict without calculating: if you wire a 10 Ω bulb and a 20 Ω bulb in parallel, is total resistance bigger than 20 Ω, between 10 and 20 Ω, or SMALLER than 10 Ω?',
+        cn: '1. 繁忙高速公路收费站如果多开一条通道（哪怕稍慢一点），整体通行阻力是变大还是变小？\n2. 先直觉预测：把 10 Ω 与 20 Ω 灯泡并联，总电阻是大于 20 Ω、介于 10–20 Ω 之间，还是【小于 10 Ω】？'
+      },
+      lo: {
+        allEn: 'State the Golden Rule of Parallel Resistance: total resistance is ALWAYS SMALLER than the smallest individual branch resistance (Task 20.1).',
+        allCn: '牢记并联电阻铁律：并联总电阻永远【小于】任一单独支路的电阻（Task 20.1）。',
+        mostEn: 'Calculate total resistance of two parallel resistors using 1/R_T = 1/R_1 + 1/R_2 (and R_T = R_1 R_2 / (R_1 + R_2)), including the 10 Ω ∥ 20 Ω = 6.67 Ω worked example.',
+        mostCn: '熟练运用倒数公式 1/R_T = 1/R_1 + 1/R_2 与两电阻速算 R_1 R_2 / (R_1 + R_2)，掌握 10 Ω ∥ 20 Ω = 6.67 Ω 经典例题。',
+        someEn: 'Solve 3-branch and mixed series-parallel resistance challenges (Tasks 20.2–20.3) and self-check answers with the "smaller-than-smallest" rule.',
+        someCn: '攻克 Task 20.2–20.3 三支路及串并联混合挑战题，并用“总阻小于最小支路”铁律即时验算。'
+      },
+      concepts: [
+        {
+          en: '1. Core Iron Rule & Highway Analogy (Task 20.1, Workbook p. 128): In a parallel circuit, the total resistance is ALWAYS SMALLER than ANY individual branch resistance! Adding more resistors in parallel opens EXTRA PATHWAYS (like opening extra lanes on a congested highway), making it EASIER for total current to flow from the battery → total R DECREASES!',
+          cn: '核心铁律与公路车道类比（Task 20.1）：并联总电阻永远【严格小于】其中阻值最小的那条支路！每多并联一条支路，就如同给堵车高速多开一条新车道，总通流能力增强、总电阻必然减小！',
+          warn: true
+        },
+        {
+          en: '2. Parallel Resistance Equations: • General Formula (2, 3, or more branches): 1 / R_T = 1 / R₁ + 1 / R₂ (+ 1 / R₃ ...). • Two-Resistor Quick Shortcut (Product over Sum): R_T = (R₁ × R₂) / (R₁ + R₂). • Identical-Resistor Shortcut: n identical resistors R in parallel → R_T = R / n (e.g. two 10 Ω in parallel = 5 Ω!).',
+          cn: '并联总电阻三大公式：① 通用倒数式 1/R_T = 1/R₁ + 1/R₂ (+ 1/R₃…)；② 两电阻积除以和速算 R_T = (R₁ × R₂) / (R₁ + R₂)；③ n 个相同电阻 R 并联速算 R_T = R / n（如两个 10 Ω 并联 = 5 Ω）。'
+        },
+        {
+          en: '3. Official Textbook Worked Example (Workbook p. 129 · 10 Ω ∥ 20 Ω): Step 1 — Take reciprocals: 1/10 = 0.10, 1/20 = 0.05. Step 2 — Add fractions: 1/R_T = 0.10 + 0.05 = 0.15. Step 3 — FLIP (take reciprocal!) to get R_T: R_T = 1 / 0.15 = 6.67 Ω! Quick check via shortcut: (10 × 20) / (10 + 20) = 200 / 30 = 6.67 Ω < 10 Ω ✓',
+          cn: '教材经典例题三步法（Workbook p. 129 · 10 Ω ∥ 20 Ω）：① 取倒数 1/10 = 0.10、1/20 = 0.05；② 相加得 1/R_T = 0.15；③ 千万别忘【最后翻倒数】：R_T = 1 ÷ 0.15 = 6.67 Ω！速算核验：(10×20)÷(10+20) = 200÷30 = 6.67 Ω < 10 Ω ✓'
+        }
+      ],
+      diagrams: [],
+      labNum: 6,
+      labTitleEn: 'Lab 6 (Parallel Mode): Dial 10 Ω ∥ 20 Ω & Verify R_T = 6.67 Ω Live',
+      labTitleCn: '嵌入式互动实验 6（并联模式）：调出 10 Ω ∥ 20 Ω 实时验证 R_T = 6.67 Ω',
+      tasks: [
+        {
+          code: 'Task 20.2–20.3 (Workbook pp. 130–133 · Parallel & Mixed Resistance Ladder)',
+          qEn: '1. [Core] Calculate the total resistance of a 6 Ω resistor and a 12 Ω resistor connected in parallel.\n2. [Core] Three resistors (4 Ω, 6 Ω, and 12 Ω) are wired in parallel. Find R_T.\n3. [Challenge · Task 20.3] A 10 Ω and 20 Ω parallel block is connected IN SERIES with a 5 Ω resistor across a 12 V supply. Find (a) total resistance R_total and (b) total supply current I.',
+          qCn: '1. [基础] 求 6 Ω 与 12 Ω 并联的总电阻 R_T。\n2. [进阶] 求 4 Ω、6 Ω、12 Ω 三个电阻并联的总电阻 R_T。\n3. [挑战 · Task 20.3] 将（10 Ω ∥ 20 Ω）并联模块再与一个 5 Ω 电阻串联接在 12 V 电源上，求 (a) 全电路总电阻与 (b) 电源总电流 I。',
+          ansEn: '1. R_T = (6 × 12) / (6 + 12) = 72 / 18 = 4.0 Ω (Check: 4.0 Ω < 6 Ω ✓).\n2. 1/R_T = 1/4 + 1/6 + 1/12 = 3/12 + 2/12 + 1/12 = 6/12 = 1/2 → Flip! R_T = 2.0 Ω (Check: 2.0 Ω < 4 Ω ✓).\n3. (a) Parallel block = (10 × 20) / (10 + 20) = 6.67 Ω; add series 5 Ω → R_total = 6.67 + 5 = 11.67 Ω.\n(b) I = V / R_total = 12 / 11.67 ≈ 1.03 A.',
+          ansCn: '1. R_T = (6×12)÷(6+12) = 72÷18 = 4.0 Ω（小于 6 Ω ✓）。\n2. 1/R_T = 1/4 + 1/6 + 1/12 = 6/12 = 1/2 → 翻倒数得 R_T = 2.0 Ω（小于 4 Ω ✓）。\n3. (a) 先算并联块 10∥20 = 6.67 Ω，再加串联 5 Ω → 总阻 = 11.67 Ω；\n(b) 电源总电流 I = 12 ÷ 11.67 ≈ 1.03 A。'
+        }
+      ],
+      plenaryEn: 'Always check your parallel resistance answer against the smallest branch: if R_T is NOT smaller than the smallest branch, you forgot to flip 1/R_T!',
+      plenaryCn: '一句话收口：算完并联总电阻立刻核对“是否小于最小支路”——若没更小，一定是漏了最后翻倒数！',
+      redlineEn: 'EXAM TRAP: Leaving 1/R_T = 0.15 Ω as the final answer (forgetting to take the reciprocal 1 / 0.15 = 6.67 Ω) is the #1 mistake in Lesson 20!',
+      redlineCn: '防坑红线：算出 1/R_T = 0.15 就直接当最终答案交卷（忘记取倒数 1÷0.15 = 6.67 Ω）是 L20 头号失分坑！'
+    },
+    {
+      id: 'L21',
+      slides: 'Workbook L21 · Tasks 21.1–21.3',
+      wbPages: 'Workbook pp. 135–147 (PDF pp. 139–151)',
+      titleEn: 'Lesson 21: Potential Divider Circuits, LDR Light Sensors & NTC Thermistors',
+      titleCn: '第 21 课：串联分压器（V_out 公式）、LDR 光敏电阻与 NTC 热敏电阻传感器',
+      keywords: ['Potential Divider 分压器', 'V_out = V_in × R_2/(R_1+R_2)', 'LDR 光敏电阻 (亮低暗高)', 'NTC Thermistor 热敏电阻 (热低冷高)', 'Output Inversion 上下反相', 'Free Electrons 自由电子'],
+      starter: {
+        en: '1. Imagine sharing a 12-slice pizza (12 V supply) between two resistors in series (R₁ = 2 kΩ, R₂ = 4 kΩ): which resistor gets the BIGGER slice of voltage?\n2. How does an automatic streetlight "know" it has become dark outside without a human flipping a switch?',
+        cn: '1. 把 12 V 电源比作一张 12 块的大披萨，分给串联的 R₁ = 2 kΩ 与 R₂ = 4 kΩ：哪一个电阻分到的电压“披萨块”更大？\n2. 路灯没有人手动按开关，为什么天一黑就能自动亮起？'
+      },
+      lo: {
+        allEn: 'Explain how a potential divider splits supply voltage between two series resistors and apply V_out = V_in × R_2 / (R_1 + R_2).',
+        allCn: '理解分压器“阻大压大”的分压原理，熟练运用 V_out = V_in × R_2 / (R_1 + R_2) 计算输出电压。',
+        mostEn: 'Describe sliding dimmer control (Task 21.1) and explain LDR resistance changes in bright vs dark light using free electrons (Task 21.2).',
+        mostCn: '描述滑线变阻器调光原理（Task 21.1），并从自由电子数量微观解释 LDR 亮低暗高特性（Task 21.2）。',
+        someEn: 'Predict output voltage inversion when swapping LDR/Thermistor between top (R₁) and bottom (R₂) positions to design automatic streetlights and fire alarms.',
+        someCn: '掌握 LDR/NTC 放在上臂 vs 下臂时的输出反相规律，自主设计天黑自动路灯与高温报警分压电路。'
+      },
+      concepts: [
+        {
+          en: '1. Potential Divider Formula & "Bigger R, Bigger V" (Workbook pp. 135–137): Two resistors R₁ (top) and R₂ (bottom) in series divide supply voltage V_in in direct ratio to their resistances: V_out (across R₂) = V_in × R₂ / (R₁ + R₂). Key idea: "The BIGGER the resistor, the BIGGER its share of the supply voltage!" Moving a potentiometer slider (Task 21.1) smoothly varies the length/resistance ratio from 0 V all the way to full V_in.',
+          cn: '串联分压公式与“阻大压大”铁律（Workbook pp. 135–137）：V_out = V_in × R₂ / (R₁ + R₂)——串联等流下谁阻值占比大，谁分得的电压就大！Task 21.1 滑线变阻器调光通过移动滑片连续改变接入电阻比例，从而将灯泡电压从 0 V 平滑调至满压。'
+        },
+        {
+          en: '2. LDR & NTC Thermistor Microscopic Physics (Task 21.2, Workbook pp. 140, 143): • LDR (Light-Dependent Resistor): BRIGHT light → light gives energy to release MORE FREE ELECTRONS → VERY LOW resistance (a few kΩ); DARK → FEWER FREE ELECTRONS → VERY HIGH resistance (millions of Ω)! • NTC Thermistor: HOT → thermal energy releases more free charge carriers → LOW resistance; COLD → HIGH resistance. An LDR alone only changes resistance — pairing it with a FIXED RESISTOR in a potential divider turns resistance change into a usable VOLTAGE signal V_out!',
+          cn: 'LDR 与 NTC 微观导电机制（Task 21.2）：① 光敏电阻 LDR【亮低暗高】——强光照提供能量激发出更多自由电子→电阻骤降；黑暗中自由电子极少→电阻极高（数兆欧）！② NTC 热敏电阻【热低冷高】——升温释放更多自由载流子→电阻骤降。单独 LDR 只能变电阻，必须与定值电阻串联组成【分压器】才能转成可读电压信号 V_out！',
+          warn: true
+        },
+        {
+          en: '3. Top vs Bottom Position Inversion Rule (Workbook p. 141): Always measure V_out across the BOTTOM component (R₂)! • Case 1 (LDR on TOP, Fixed R on BOTTOM): Bright light → LDR resistance LOW → LDR takes less V → V_out across bottom fixed R goes HIGH! (Dark → V_out LOW). • Case 2 (Fixed R on TOP, LDR on BOTTOM): Dark → LDR resistance VERY HIGH → LDR grabs most of V_in → V_out across bottom LDR goes HIGH! (Ideal for automatic streetlights that switch ON in the dark! Same inversion applies to NTC thermistors: NTC on top → V_out HIGH when HOT for a cooling fan/fire alarm!).',
+          cn: '传感器“在上 vs 在下”输出反相铁律（Workbook p. 141，V_out 恒测下臂 R₂）：① LDR 在上、定值在下→天亮时 LDR 阻小分压少，下臂定值电阻 V_out 升高；② 定值在上、LDR 在下→天黑时 LDR 阻大霸占大部分电压，下臂 V_out 升高（天黑自动开路灯首选！）。NTC 热敏电阻同理：NTC 在上臂时，高温→阻小→下臂 V_out 飙升触发温控风扇/火警！'
+        }
+      ],
+      diagrams: [],
+      labNum: 7,
+      labTitleEn: 'Lab 7: Live Potential Divider, LDR Brightness & NTC Temperature Sensor Lab',
+      labTitleCn: '嵌入式互动实验 7：分压公式实时算台 + LDR 光控与 NTC 温控反相演示',
+      tasks: [
+        {
+          code: 'Task 21.2 (Workbook pp. 141–143 · LDR Micro-Explanation & Position Swap)',
+          qEn: '1. Complete the microscopic explanation (use: electrons, free, high): "In the dark, there are fewer ___ ___ inside the LDR, so its resistance is very ___."\n2. A 12 V supply powers R₁ = 3 kΩ (top) and R₂ = 9 kΩ (bottom). Calculate V_out across R₂.\n3. Challenge (Q14): A student puts the LDR on the BOTTOM of a potential divider and says "In bright light, V_out across the LDR will be HIGH." Is the student correct? Explain why.',
+          qCn: '1. 填空（用词：electrons, free, high）：黑暗中 LDR 内部的___ ___更少，因此其电阻极___。\n2. 12 V 电源串联分压器 R₁ = 3 kΩ（上）、R₂ = 9 kΩ（下），求下臂输出电压 V_out。\n3. 挑战题（Q14）：某同学把 LDR 放在分压器【下臂】，宣称“强光照射时下臂 V_out 会变高”。他说的对吗？说明理由。',
+          ansEn: '1. fewer FREE ELECTRONS → resistance is very HIGH.\n2. V_out = V_in × R₂ / (R₁ + R₂) = 12 × 9 / (3 + 9) = 12 × 9 / 12 = 9.0 V.\n3. INCORRECT! In bright light, the bottom LDR resistance becomes VERY LOW, so it takes a much SMALLER share of the supply voltage → V_out becomes LOW (it goes HIGH in the DARK, which is great for streetlights!).',
+          ansCn: '1. fewer free electrons（更少自由电子）→ resistance is very high（电阻极高）。\n2. V_out = 12 × 9 ÷ (3 + 9) = 9.0 V。\n3. 错误！强光下下臂 LDR 电阻骤降，按“阻大压大”原则它分得的电压份额反而变得极小，因此 V_out 变低（反而在天黑时 V_out 变高，适合做自动路灯！）。'
+        }
+      ],
+      plenaryEn: 'Potential divider mastery in 3 steps: ① Check how Light/Heat changes sensor R (LDR bright=low; NTC hot=low); ② Apply "Bigger R gets Bigger V"; ③ Check whether V_out is across the sensor or the fixed resistor!',
+      plenaryCn: '一句话收口：分压传感器三步必杀——先判阻值升/降（亮低热低）、再套“阻大压大”、最后看清 V_out 测上还是测下！',
+      redlineEn: 'EXAM TRAP: Both LDRs and NTC thermistors have LOWER resistance when light/temperature INCREASES — never confuse them with ordinary metal wires whose resistance rises when hot!',
+      redlineCn: '防坑红线：LDR（越亮阻越低）与 NTC 热敏电阻（越热阻越低）都是半导体“反向变化”，切勿与普通金属丝“越热阻越高”搞反！'
+    },
+    {
+      id: 'L22',
+      slides: 'Workbook L22 · Tasks 22.1–22.5',
+      wbPages: 'Workbook pp. 148–157 (PDF pp. 152–161)',
+      titleEn: 'Lesson 22: Mains Hazards, Three-Pin Plug, Fuses, Earthing & Circuit Breakers',
+      titleCn: '第 22 课：230 V/50 Hz 市电危害、三脚插头接线、地线熔断机制、双重绝缘与 RCCB/断路器',
+      keywords: ['230 V / 50 Hz AC 市电', 'Live Brown / Neutral Blue / Earth Green-Yellow', 'Earthing + Fuse 地线触发熔断', 'Double Insulation 双重绝缘', 'Electromagnetic Circuit Breaker 电磁断路器', 'RCCB 30 mA 漏电保护'],
+      starter: {
+        en: '1. Why is it far more dangerous to touch a faulty electrical switch with WET hands than with dry hands?\n2. Look at a UK 3-pin plug: which wire (Live, Neutral, or Earth) is connected directly to the FUSE, and why?',
+        cn: '1. 为什么湿手触摸漏电开关比干手危险得多？\n2. 观察英标三脚插头：保险丝（Fuse）必须串接在火线、零线还是地线上？为什么？'
+      },
+      lo: {
+        allEn: 'Identify UK mains supply (230 V, 50 Hz AC), four mains hazards (damaged insulation, damp conditions, overloading, live metal case), and all three wire colours/positions (Tasks 22.1–22.2).',
+        allCn: '熟记英国市电参数（230 V / 50 Hz AC）、四大用电危害及三脚插头棕火/蓝零/黄绿地接线与线夹作用（Tasks 22.1–22.2）。',
+        mostEn: 'Explain how Earthing + Fuse protect metal-cased appliances and why double-insulated plastic appliances need NO earth wire (Task 22.3).',
+        mostCn: '讲清“地线 + 火线保险丝”联合保护金属外壳的机制，以及双重绝缘塑料外壳无需地线的原因（Task 22.3）。',
+        someEn: 'Compare Fuses, Electromagnetic Circuit Breakers (MCBs — coil + iron armature + spring), and RCCBs (30 mA residual current in 20–40 ms) (Tasks 22.4–22.5).',
+        someCn: '深度对比保险丝、电磁断路器（线圈+衔铁+弹簧可复位）与 RCCB 漏电差动保护（30 mA / 20–40 ms 极速跳闸）（Tasks 22.4–22.5）。'
+      },
+      concepts: [
+        {
+          en: '1. UK Mains & Three-Pin Plug Wiring (Tasks 22.1–22.2, Workbook pp. 148, 152–153): UK mains = 230 V, 50 Hz AC. • LIVE (Brown, RIGHT pin, ~230 V): carries alternating potential difference from supply; FUSE & SWITCH MUST be in the Live wire! • NEUTRAL (Blue, LEFT pin, ~0 V): completes the circuit and carries current back. • EARTH (Green & Yellow stripes, TOP longest pin, 0 V): safety wire, carries NO current during normal operation. • CABLE GRIP: clamps outer insulation tightly so pulling the cord cannot rip wires out of terminals! Hazards: Damaged insulation (exposed live wire → shock), Damp conditions (impure water & wet skin sharply LOWER resistance → huge fatal shock current), Overloading (too many plugs in one socket → excessive current → overheating & fire).',
+          cn: '230 V / 50 Hz 市电与三脚插头接线（Task 22.1–22.2）：① 火线 Live（棕色、右脚、~230 V，保险丝与开关必接火线！）；② 零线 Neutral（蓝色、左脚、~0 V，构成回路）；③ 地线 Earth（黄绿双色、顶脚最长、0 V，平时无电流）；④ 线夹（Cable grip）夹紧外层护套防拉脱。三大危害：绝缘破损触电、潮湿湿手大幅降低皮肤电阻致致命大电流、插排过载发热起火！'
+        },
+        {
+          en: '2. CORE EXAM POINT — How Earthing ACTUALLY Works & Double Insulation (Task 22.3, Workbook p. 150): If a loose Live wire touches a METAL CASE, the low-resistance Earth wire connected to the case does NOT prevent the fault — instead, it DELIBERATELY creates a HUGE SURGE CURRENT straight to Earth, which IMMEDIATELY MELTS the Live-wire FUSE (or trips the circuit breaker), disconnecting the 230 V supply so nobody gets shocked! Appliances with all-PLASTIC cases (e.g. hairdryers, phone chargers) are DOUBLE-INSULATED (symbol: concentric squares ▣) — users cannot touch any live metal part, so NO earth wire is required.',
+          cn: '必考核心考点——地线如何真正救命 & 双重绝缘（Task 22.3）：当松脱火线碰触金属外壳时，【地线本身并不阻止故障发生】，而是提供极低电阻通路【故意导通极大短路电流】，瞬间熔断火线保险丝（或触发断路器跳闸），彻底切断 230 V 电源！而全塑料外壳电器属于双重绝缘（Double insulation，符号回字框 ▣），人手无法触及带电金属部件，因此无需地线！',
+          warn: true
+        },
+        {
+          en: '3. Fuses vs Electromagnetic Circuit Breakers vs RCCB (Tasks 22.4–22.5, Workbook pp. 151, 155–157): • FUSE: thin wire in Live wire heats up and MELTS when current > rating (cheap, slower, one-time use — must replace!). Choose fuse rating JUST ABOVE normal working current (e.g. 3 A, 5 A, 13 A). • ELECTROMAGNETIC CIRCUIT BREAKER (MCB): excessive current makes a coil electromagnet STRONG enough to pull an iron armature, releasing a spring that snaps the switch OPEN (very fast, RESETTABLE by pushing switch back ON!). • RCCB (Residual Current Circuit Breaker): compares Live vs Neutral currents continuously — if someone touches a live part and ≥ 30 mA (0.03 A) leaks to Earth, the imbalance trips the RCCB in just 20–40 ms (far faster than a fuse or MCB!).',
+          cn: '三大保护装置精辨（Task 22.4–22.5）：① 保险丝 Fuse：串在火线，过流发热熔断（便宜、较慢、一次性需更换，选额略高于正常工作电流）；② 电磁断路器 MCB：过流使线圈电磁铁增强→吸动铁衔铁→释放弹簧弹开开关（快、可一键复位重复用）；③ 漏电保护器 RCCB：实时比对火线与零线电流差，一旦人体触电导致 ≥ 30 mA（0.03 A）电流经大地漏走，20–40 ms 内极速断电救命！'
+        }
+      ],
+      diagrams: [],
+      labNum: 8,
+      labTitleEn: 'Lab 8: UK 3-Pin Plug Wiring, Metal-Case Fault & Fuse / Breaker Trip Simulator',
+      labTitleCn: '嵌入式互动实验 8：三脚插头接线、金属外壳漏电短路熔断与安全保护演练',
+      tasks: [
+        {
+          code: 'Task 22.3–22.5 (Workbook pp. 154–157 · Earthing Mechanism & 5-Mark Circuit Breaker)',
+          qEn: '1. [4 marks] A loose live wire touches the metal casing of an earthed toaster. Explain step-by-step how the Earth wire and Fuse protect the user.\n2. [2 marks] Why does a plastic-cased hairdryer only have a 2-core cable (Live & Neutral) with NO Earth wire?\n3. [5 marks · Task 22.5] Explain step-by-step how an electromagnetic circuit breaker breaks the circuit when too much current flows, and give TWO advantages over a fuse.',
+          qCn: '1. [4 分核心] 烤面包机内部火线松脱碰到金属外壳，分步解释地线与保险丝如何协同保护使用者。\n2. [2 分] 为什么塑料外壳吹风机只需两芯线（火线+零线）而不需要地线？\n3. [5 分 · Task 22.5] 分步阐释电磁断路器在电流过大时的跳闸工作原理，并写出相比保险丝的两大优势。',
+          ansEn: '1. ① The live wire makes the metal casing live (230 V), but the Earth wire provides a VERY LOW resistance path from the casing to Earth. ② A HUGE surge current flows through the Live wire, casing, and Earth wire. ③ This large current exceeds the fuse rating, heating and MELTING the thin fuse wire in the Live wire. ④ The circuit breaks and isolates the toaster from the 230 V supply so the user cannot be electrocuted!\n2. It is DOUBLE-INSULATED (enclosed in an insulating plastic casing) so the user cannot touch any internal metal part that could become live.\n3. ① Excessive current flows through the coil, making the electromagnet much STRONGER. ② The strong electromagnet pulls an iron armature toward it. ③ Moving the armature releases a spring/catch, snapping the switch contacts OPEN to break the circuit immediately. Advantages over fuse: (i) Acts much FASTER; (ii) Can be RESET and reused without replacing anything.',
+          ansCn: '1. ① 松脱火线接触金属外壳，地线为外壳提供极低电阻接地通道；② 火线→外壳→地线瞬间涌过极大故障电流；③ 该大电流远超额定值，瞬间加热熔断火线上的保险丝；④ 彻底切断 230 V 电源，避免使用者触电！\n2. 塑料外壳属于双重绝缘（Double insulation），使用者不可能接触到任何带电金属部件。\n3. ① 过大电流流过线圈使电磁铁磁性骤增；② 强电磁铁吸动铁衔铁（Armature）；③ 衔铁释放弹簧卡扣，迅速弹开开关触点切断回路。两大优势：① 反应速度极快；② 故障排除后可直接推回开关复位复用，无需更换零件。'
+        }
+      ],
+      plenaryEn: 'Brown = Live (Right, 230 V + Fuse), Blue = Neutral (Left, 0 V), Green/Yellow = Earth (Top, triggers fuse on metal-case fault); RCCB saves lives in 20–40 ms at 30 mA!',
+      plenaryCn: '一句话收口：右棕火接保险丝、左蓝零、顶黄绿地；地线靠“制造大电流烧保险丝”救命，塑料外壳靠双重绝缘，漏电保护看 RCCB！',
+      redlineEn: 'EXAM TRAP: NEVER connect the fuse or switch in the Neutral wire (the appliance would stay live at 230 V even when "off" or blown!), and NEVER say "the earth wire prevents a fault" — it triggers the fuse to disconnect the supply!',
+      redlineCn: '防坑红线：保险丝与开关严禁接在零线上（否则断开后电器仍带 230 V 高压！）；且严禁写“地线阻止故障发生”，必须写“导通大电流熔断火线保险丝”！'
+    },
+    {
+      id: 'L23',
+      slides: 'Workbook L23 · Revision Mat',
+      wbPages: 'Workbook pp. 158–165 (PDF pp. 162–169)',
+      titleEn: 'Lesson 23: Unit 3 Revision Mat — 9 Master Equations, 10 Redlines & Mock Exam Launch',
+      titleCn: '第 23 课：Unit 3 全单元总复习（9 大核心公式总表 + 10 条 IGCSE 红线 + 限时模考直达）',
+      keywords: ['9 Master Equations 9大核心公式', '10 IGCSE Redlines 10条必考红线', 'Revision Mat 总复习', 'Paper A (40m) / Paper B (45m)', 'Unit 3 100% Complete 全单元收官'],
+      starter: {
+        en: 'Unit 3 Capstone Warm-Up: Without checking your notes, write down ALL NINE equations from Lessons 1–22 along with the SI unit of every symbol!',
+        cn: '全单元收官热身：合上笔记，默写出第 1–22 课学过的全部【9 大核心公式】及每个物理量的国际单位！'
+      },
+      lo: {
+        allEn: 'Recall all 9 Unit 3 equations, SI units, and key prefixes (mA, kW, kWh, min → s) accurately (Task 23.1–23.2).',
+        allCn: '零失误默写并换算 Unit 3 全部 9 大公式与高频单位前缀（mA、kW、kWh、min → s）。',
+        mostEn: 'Audit your understanding against the 10 IGCSE Electricity Redlines to eliminate common mark-losing misconceptions.',
+        mostCn: '逐条对照 10 条 IGCSE 电学必考红线清零易错概念（电子转移、串联等流、并联总阻、地线机制等）。',
+        someEn: 'Launch timed Paper A (40 marks) & Paper B (45 marks) mock exams in the Physics U3 Exam Rush Hall for full exam readiness.',
+        someCn: '直达物理冲刺大厅完成 Paper A（40 分）与 Paper B（45 分）限时模考，实现 G8 Unit 3 满血通关。'
+      },
+      concepts: [
+        {
+          en: '1. Complete Unit 3 Nine Master Equations Sheet (L1–L22):\n① Charge & Current (L5): Q = I × t   [C = A × s]\n② AC Frequency & Period (L8): f = 1 / T   [Hz = 1 / s]\n③ EMF & Potential Difference (L9–10): V = W / Q  (E = W / Q)   [1 V = 1 J/C]\n④ Resistance & Ohm Law (L11–13): R = V / I  (and R ∝ L / A)   [Ω = V / A]\n⑤ Electrical Power (L15): P = W / t = I × V   [1 W = 1 J/s; E = V I t]\n⑥ Household Energy & Cost (L16): E(kWh) = P(kW) × t(h); 1 kWh = 3.6 × 10⁶ J; Cost = kWh × Price\n⑦ Series Circuits (L17): I_T = I₁ = I₂  |  V_T = V₁ + V₂  |  R_T = R₁ + R₂\n⑧ Parallel Circuits (L18 & L20): V_T = V₁ = V₂  |  I_T = I₁ + I₂  |  1/R_T = 1/R₁ + 1/R₂  (2-R: R₁R₂/(R₁+R₂))\n⑨ Potential Divider (L21): V_out = V_in × R₂ / (R₁ + R₂)',
+          cn: 'Unit 3 全部 9 大核心公式总表（L1–L22 一网打尽）：\n① 电荷与电流（L5）：Q = I × t（C = A × s，分钟必×60）\n② 交流频率周期（L8）：f = 1 / T（Hz = 1/s，T 为完整 1 个波）\n③ 电动势与电势差（L9–10）：V = W / Q、E = W / Q（1 V = 1 J/C）\n④ 电阻与欧姆定律（L11–13）：R = V / I（导线 R ∝ L / A，单位 Ω）\n⑤ 电功率与电功（L15）：P = W / t = I × V（1 W = 1 J/s，E = VIt）\n⑥ 家用电费（L16）：E(kWh) = P(kW) × t(h)，1 kWh = 3.6×10⁶ J，Cost = kWh × 单价\n⑦ 串联三律（L17）：I_T = I₁ = I₂ ｜ V_T = V₁ + V₂ ｜ R_T = R₁ + R₂\n⑧ 并联与总阻（L18/20）：V_T = V₁ = V₂ ｜ I_T = I₁ + I₂ ｜ 1/R_T = 1/R₁ + 1/R₂（两阻 R₁R₂/(R₁+R₂)）\n⑨ 分压公式（L21）：V_out = V_in × R₂ / (R₁ + R₂)'
+        },
+        {
+          en: '2. Ten Mandatory IGCSE Electricity Redlines Checklist (Check Off All 10!):\n① Static charging moves ONLY outer ELECTRONS (−) — protons (+) NEVER move! Only REPULSION proves both objects are charged.\n② Insulators DO have electrons — they are tightly bound to atoms and cannot flow (Graphite conducts via delocalised electrons between hexagonal layers).\n③ Electric field lines point + → − (force on +q), NEVER cross, and electrons feel force in the OPPOSITE direction.\n④ Conventional current flows + → −, whereas free electrons drift − → +; Ammeter in SERIES, Voltmeter in PARALLEL.\n⑤ Always convert SI prefixes BEFORE multiplying: min × 60 → s, mA ÷ 1000 → A, kW × 1000 → W (for Joules), W ÷ 1000 → kW (for kWh).\n⑥ Wire resistance lab (L13–14): SWITCH OFF between readings so wire stays cool; circle & exclude ANOMALOUS results; draw ONE smooth best-fit line (never dot-to-dot!).\n⑦ Series circuits: current is NEVER used up (same everywhere); bigger R gets bigger V.\n⑧ Parallel circuits: total R is ALWAYS SMALLER than the smallest branch — never forget to FLIP 1/R_T at the end!\n⑨ Sensors (L21): LDR (bright = low R) and NTC thermistor (hot = low R) invert V_out when swapped between top and bottom.\n⑩ Mains safety (L22): Fuse & switch ALWAYS in Brown LIVE wire (right); Earth wire creates a large surge current to MELT the fuse; plastic double-insulated cases need NO earth wire.',
+          cn: '10 条 IGCSE 电学必考红线纠错清单（考前逐条打勾！）：\n① 摩擦起电只转移核外电子（质子绝不移动）；只有“同种相斥”能 100% 证明两物体都带电。\n② 绝缘体不是没有电子，而是电子被紧紧束缚无法流动（石墨靠六边形层间离域电子导电）。\n③ 电场线正出负入（+q 受力方向）、永不相交，负电子受力方向与箭头完全相反。\n④ 传统电流 + → −，电子实际漂移 − → +；电流表必须串联，电压表必须并联。\n⑤ 计算前先统一单位：min×60 化秒、mA÷1000 化安、算焦耳 kW×1000 化瓦、算电费 W÷1000 化千瓦。\n⑥ 导线电阻实验（L13–14）：读数间隙必断电防发热；圈出并剔除异常点；画一笔平滑拟合线禁折线连点。\n⑦ 串联电路电流绝不被消耗（处处相等），阻大压大。\n⑧ 并联总电阻永远小于最小支路电阻，算 1/R_T 最后千万别忘取倒数！\n⑨ 传感器（L21）：LDR 亮低暗高、NTC 热低冷高，置于上臂 vs 下臂时输出 V_out 规律完全反相。\n⑩ 市电安全（L22）：保险丝与开关必接棕色火线（右脚）；地线故意导通大电流熔断火线保险丝；双重绝缘塑料外壳无需地线。',
+          warn: true
+        }
+      ],
+      diagrams: [],
+      labNum: 8,
+      labTitleEn: 'Lab 8: Final Safety Check & Jump Straight to Timed Mock Exams Below',
+      labTitleCn: '嵌入式互动实验 8：考前安全用电终检 + 下方直达限时模考大厅',
+      tasks: [
+        {
+          code: 'Task 23.1–23.2 (Workbook pp. 159–165 · Unit 3 Capstone Synthesis)',
+          qEn: 'Final 3-Part Unit 3 Boss Check:\n(a) [L15–16 & L22] A 230 V, 2.3 kW kettle boils water in 3 minutes. Find its normal current I, choose the safest UK plug fuse (3 A, 5 A, or 13 A), and calculate the energy in kWh.\n(b) [L20] Two resistors (15 Ω and 30 Ω) are wired in parallel across a 12 V supply. Find total resistance R_T and total supply current I_T.\n(c) [L21] In a 9 V potential divider with a 4 kΩ fixed resistor on top and an LDR on the bottom, the LDR resistance rises to 8 kΩ in dim light. Calculate V_out across the LDR.',
+          qCn: '全单元终极三连测（Task 23.1–23.2）：\n(a) [L15–16 & L22] 一台 230 V、2.3 kW 电水壶烧水 3 分钟：求正常工作电流 I、选配最合适的英标保险丝（3 A / 5 A / 13 A）并计算耗电量（kWh）。\n(b) [L20] 15 Ω 与 30 Ω 电阻并联在 12 V 电源上，求总电阻 R_T 与干路总电流 I_T。\n(c) [L21] 9 V 分压器上臂为 4 kΩ 定值电阻、下臂为 LDR，昏暗时 LDR 阻值升至 8 kΩ，求下臂 V_out。',
+          ansEn: '(a) P = 2300 W → I = P / V = 2300 / 230 = 10.0 A → choose a 13 A fuse (just above 10 A!). Time t = 3 / 60 = 0.05 h → E = 2.3 kW × 0.05 h = 0.115 kWh.\n(b) R_T = (15 × 30) / (15 + 30) = 450 / 45 = 10.0 Ω (< 15 Ω ✓) → I_T = V / R_T = 12 / 10.0 = 1.2 A.\n(c) V_out = 9 × 8 / (4 + 8) = 9 × 8 / 12 = 6.0 V.',
+          ansCn: '(a) P = 2300 W → I = 2300 ÷ 230 = 10.0 A → 选略高于 10 A 的 13 A 保险丝！t = 3/60 = 0.05 h → E = 2.3 × 0.05 = 0.115 kWh。\n(b) R_T = (15×30)÷(15+30) = 10.0 Ω（< 15 Ω ✓）→ 干路总电流 I_T = 12 ÷ 10.0 = 1.2 A。\n(c) V_out = 9 × 8 ÷ (4 + 8) = 6.0 V。'
+        }
+      ],
+      plenaryEn: 'Congratulations — you have completed 100% of G8 Physics Unit 3 Electricity (Lessons 1–23)! Launch the Exam Rush Hall below to challenge Paper A (40 marks) and Paper B (45 marks).',
+      plenaryCn: '恭喜完成 G8 物理 Unit 3 电学全单元 23 课（L1–L23）100% 学习！点击下方按钮直达冲刺大厅挑战 Paper A（40 分）与 Paper B（45 分）限时模考！',
+      redlineEn: 'FINAL EXAM STRATEGY: Write Formula → Unit Conversion → Substitution → Final Answer + SI Unit on EVERY calculation for guaranteed method marks!',
+      redlineCn: '考场满分策略：每道计算题坚持写全“公式 → 单位换算 → 代入 → 答案带国际单位”，稳拿步骤分与满分！',
+      cta: [
+        { href: '../../g8_phys_exam_rush.html', labelEn: '🚀 Launch Timed Mock Exams (Paper A 40m / Paper B 45m & 155 Qs) →', labelCn: '🚀 直达限时模考大厅（Paper A 40分 / Paper B 45分 + 155题） →', primary: true },
+        { href: '../index.html', labelEn: '⚡ Revisit All 11 Electricity Interactive Labs →', labelCn: '⚡ 复盘全部 11 大电学互动实验台 →', primary: false }
+      ]
     }
   ];
 
@@ -1134,7 +1498,7 @@
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
             <a class="pager-btn" href="../../g8_phys_exam_rush.html">📝 Physics U3 Exam Rush (155 Qs + Paper A/B) →</a>
-            <a class="pager-btn secondary" href="../index.html">⚡ Open All 11 Electricity Interactive Labs (L1–L24) →</a>
+            <a class="pager-btn secondary" href="../index.html">⚡ Open All 11 Electricity Interactive Labs (L1–L23) →</a>
           </div>
         </section>
       `;
@@ -1244,8 +1608,8 @@
         <div class="concept-list">
           ${l.concepts.map((c) => `
             <div class="concept-point ${c.warn ? 'warn' : ''}">
-              <div class="concept-en">${esc(c.en)}</div>
-              <div class="concept-cn cn-only">${esc(c.cn)}</div>
+              <div class="concept-en">${nl2br(c.en)}</div>
+              <div class="concept-cn cn-only">${nl2br(c.cn)}</div>
             </div>
           `).join('')}
         </div>
@@ -1278,6 +1642,11 @@
           <div><strong>⚠️ ${esc(l.redlineEn)}</strong></div>
           <div class="cn-only" style="margin-top:0.25rem;">${esc(l.redlineCn)}</div>
         </div>
+        ${Array.isArray(l.cta) && l.cta.length ? `
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
+            ${l.cta.map((b) => `<a class="pager-btn ${b.primary ? '' : 'secondary'}" href="${esc(b.href)}">${esc(b.labelEn)}<span class="cn-only"> · ${esc(b.labelCn)}</span></a>`).join('')}
+          </div>
+        ` : ''}
       </section>
 
       <div class="lesson-pager">
@@ -1410,7 +1779,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     const lParam = params.get('lesson');
-    if (lParam && /^(?:[1-9]|1[0-6])$/.test(lParam)) {
+    if (lParam && /^(?:[1-9]|1\d|2[0-3])$/.test(lParam)) {
       const parsedIdx = Number(lParam) - 1;
       if (parsedIdx >= 0 && parsedIdx < LESSONS.length) {
         currentLessonIdx = parsedIdx;
