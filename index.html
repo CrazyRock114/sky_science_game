@@ -50,67 +50,49 @@
       box-shadow: 0 4px 20px rgba(0,0,0,0.3);
       position: relative;
     }
-    .nav-cross-link {
-      display: inline-flex;
+    .word-header-top {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 0.3rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.3rem 0.75rem;
-      border-radius: 9999px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .nav-link-exercise {
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-    .nav-link-exercise:hover {
-      background: rgba(56, 189, 248, 0.2);
-      color: #7dd3fc;
-    }
-    .nav-link-rush {
-      color: #0f172a;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      font-weight: 800;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
-    }
-    .nav-link-rush:hover {
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.6);
-      transform: translateY(-1px);
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
     }
     h1 {
-      font-size: 1.4rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
     h1 span.tag {
       font-size: 0.75rem;
-      background: rgba(255,255,255,0.2);
-      padding: 2px 8px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 2px 9px;
       border-radius: 8px;
-      margin-left: 0.5rem;
       font-weight: 500;
+      color: #e2e8f0;
     }
     .sound-toggle {
-      position: absolute;
-      top: 1rem;
-      right: 1.5rem;
+      position: static;
       background: rgba(255, 255, 255, 0.15);
       color: white;
       border: 1.5px solid rgba(255, 255, 255, 0.4);
-      padding: 0.4rem 0.8rem;
+      padding: 0.32rem 0.78rem;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .sound-toggle:hover {
-      background: rgba(255, 255, 255, 0.3);
-      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.28);
+      transform: scale(1.03);
     }
     .sound-toggle.on {
       background: rgba(16, 185, 129, 0.85);
@@ -125,10 +107,101 @@
     }
     @keyframes pulse-hint-anim {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.3); }
+      50% { transform: scale(1.12); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.3); }
     }
     @media (max-width: 600px) {
-      .sound-toggle { top: 0.7rem; right: 0.7rem; padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+      .sound-toggle { padding: 0.28rem 0.65rem; font-size: 0.75rem; }
+      .tabs { gap: 0.38rem; }
+      .tabs button { padding: 0.38rem 0.72rem; font-size: 0.8rem; }
+    }
+
+    /* ============ G8 科学三科直达矩阵 ============ */
+    .subject-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 860px) {
+      .subject-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .subject-matrix { grid-template-columns: 1fr; }
+    }
+    .subject-card {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: left;
+    }
+    .subject-card.is-current {
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 26px rgba(14, 165, 233, 0.14);
+    }
+    .subject-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .subject-card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0;
+    }
+    .subject-current-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .subject-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .subject-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.52rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .subject-link-btn:hover {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .subject-link-btn .arrow {
+      color: #94a3b8;
+      font-size: 0.82rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .subject-link-btn:hover .arrow {
+      color: #93c5fd;
+      transform: translateX(2px);
     }
     .tabs {
       display: flex;
@@ -1446,19 +1519,9 @@
   <igcse-nav active="sky" sticky></igcse-nav>
 
   <header class="word-header">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.4rem;">
-      <h1 style="margin:0; font-size:1.25rem;">🧪 Sky's Science Word Lab <span class="tag">L01 · Balanced Diet</span></h1>
-      <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-        <a href="exercise_lab.html" class="nav-cross-link nav-link-exercise">🧬 267题大练兵</a>
-        <a href="g8_exam_rush.html" class="nav-cross-link nav-link-rush">🎯 考前突击大厅</a>
-        <a href="reactivity/" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(239, 68, 68, 0.25) 0%, rgba(245, 158, 11, 0.25) 100%); border:1px solid rgba(245, 158, 11, 0.45); color:#fef08a;">⚗️ 金属活动性实验</a>
-        <a href="inquiry/" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(56, 189, 248, 0.25) 100%); border:1px solid rgba(56, 189, 248, 0.45); color:#bae6fd;">🔬 G8 深度探究</a>
-        <a href="g8_chem_exam_rush.html" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%); border:1px solid rgba(110, 231, 183, 0.55); color:#d1fae5;">🧪 化学考前冲刺卷</a>
-        <a href="electricity/lessons/" class="header-link" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.45);color:#7dd3fc;">📖 L1–L23 课堂讲义</a>
-                    <a href="electricity/" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(250, 204, 21, 0.28) 0%, rgba(56, 189, 248, 0.28) 100%); border:1px solid rgba(250, 204, 21, 0.55); color:#fef08a;">⚡ 电学互动实验</a>
-        <a href="g8_phys_exam_rush.html" class="nav-cross-link" style="background:linear-gradient(135deg, rgba(59, 130, 246, 0.32) 0%, rgba(139, 92, 246, 0.32) 100%); border:1px solid rgba(147, 197, 253, 0.6); color:#e0f2fe;">⚡ 物理U3冲刺</a>
-        <button class="sound-toggle off" id="sound-toggle" title="iOS 移动端需要先点这里解锁声音" style="position:static; margin:0; padding:0.3rem 0.75rem; font-size:0.8rem;">🔇 开启声音</button>
-      </div>
+    <div class="word-header-top">
+      <h1>🧪 Sky's Science Word Lab <span class="tag">L40 · Static Electricity &amp; Electric Fields</span></h1>
+      <button class="sound-toggle off" id="sound-toggle" title="iOS 移动端需要先点这里解锁声音">🔇 开启声音</button>
     </div>
     <nav class="tabs">
       <button data-tab="home" class="active">🏠 Home</button>
@@ -1490,13 +1553,46 @@
 
     <!-- ================ Home ================ -->
     <section id="home" class="game active">
+      <div class="subject-matrix" aria-label="G8 科学三科直达矩阵">
+        <article class="subject-card is-current">
+          <div class="subject-card-head">
+            <h3 class="subject-card-title">⚡ 物理 · Unit 3 电学</h3>
+            <span class="subject-current-badge">当前主修</span>
+          </div>
+          <div class="subject-links">
+            <a href="electricity/lessons/" class="subject-link-btn"><span>📖 L1–L23 课堂讲义</span><span class="arrow">→</span></a>
+            <a href="electricity/" class="subject-link-btn"><span>⚡ 11 个电学互动实验</span><span class="arrow">→</span></a>
+            <a href="g8_phys_exam_rush.html" class="subject-link-btn"><span>🎯 物理 U3 冲刺卷</span><span class="arrow">→</span></a>
+          </div>
+        </article>
+        <article class="subject-card">
+          <div class="subject-card-head">
+            <h3 class="subject-card-title">⚗️ 化学 · Unit 2 酸碱与盐</h3>
+          </div>
+          <div class="subject-links">
+            <a href="reactivity/" class="subject-link-btn"><span>⚗️ 金属活动性实验室</span><span class="arrow">→</span></a>
+            <a href="inquiry/" class="subject-link-btn"><span>🔬 G8 深度探究</span><span class="arrow">→</span></a>
+            <a href="g8_chem_exam_rush.html" class="subject-link-btn"><span>🧪 化学 U2 冲刺卷</span><span class="arrow">→</span></a>
+          </div>
+        </article>
+        <article class="subject-card">
+          <div class="subject-card-head">
+            <h3 class="subject-card-title">🧬 生物 · 人体生理学</h3>
+          </div>
+          <div class="subject-links">
+            <a href="exercise_lab.html" class="subject-link-btn"><span>🧬 267 题大练兵</span><span class="arrow">→</span></a>
+            <a href="g8_exam_rush.html" class="subject-link-btn"><span>🎯 生物考前突击大厅</span><span class="arrow">→</span></a>
+          </div>
+        </article>
+      </div>
+
       <div class="panel welcome">
         <h2>欢迎来到 Sky 的科学单词实验室 🚀</h2>
         <p>6 个单词游戏，45 个单元（G8 物理电学 L40~L45 + 化学酸碱 L34~L39 + 生物生理学 L01~L33，共 291 个核心科学词汇），助你全面攻克 IGCSE 科学词汇与拼写陷阱！选择单元后点击下方卡片开启挑战 🚀</p>
         <div class="home-unit-hub">
           <div class="home-hub-header">
             <span class="hub-label">🎯 当前特训专题与单元：</span>
-            <span class="hub-badge" id="home-hub-badge">⚗️ G8 化学第二单元 (当前进行中)</span>
+            <span class="hub-badge" id="home-hub-badge">⚡ G8 物理第三单元·电学 (本周新课)</span>
           </div>
           <div class="subject-filter-group" id="home-subject-filter">
             <button class="subj-pill-btn active" data-subj="phys" onclick="setSubjectFilter('phys')">⚡ 物理电学 (L40-L45 · 本周新课)</button>
@@ -1513,11 +1609,6 @@
           </div>
         </div>
         <div class="game-intro">
-          <a href="reactivity/" class="card" style="text-decoration:none; color:inherit; cursor:pointer; background:linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(245, 158, 11, 0.16) 100%); border:1px solid rgba(245, 158, 11, 0.45); grid-column: span 2;">
-            <div class="emoji">⚗️</div>
-            <h4 style="color:#fef08a;">G8 金属活动性顺序交互实验室</h4>
-            <p>全表 25 种金属元素活动性递变规律、与水/酸置换反应虚拟实验及沉淀置换模拟。</p>
-          </a>
           <div class="card" data-tab="bee" style="cursor:pointer;">
             <div class="emoji">📝</div>
             <h4>Spelling Bee 拼写闯关</h4>
@@ -3005,11 +3096,14 @@
       L45: { name: 'Unit 3 Physics Review (Electricity Comprehensive)', mode: 'review', sourceUnits: ["L40", "L41", "L42", "L43", "L44"] }
     };
 
-    // 学科分类与当前活跃单元 (默认进入化学时态 L34)
-    let currentSubjectFilter = localStorage.getItem('sky_science_subject_filter') || 'chem';
-    let activeUnit = localStorage.getItem('sky_active_unit') || (currentSubjectFilter === 'chem' ? 'L34' : 'L01');
+    // 学科分类与当前活跃单元 (默认进入物理电学 L40)
+    let currentSubjectFilter = localStorage.getItem('sky_science_subject_filter') || 'phys';
+    let activeUnit = localStorage.getItem('sky_active_unit') || (
+      currentSubjectFilter === 'phys' ? 'L40' :
+      currentSubjectFilter === 'chem' ? 'L34' : 'L01'
+    );
     if (!UNITS[activeUnit]) {
-      activeUnit = 'L34';
+      activeUnit = 'L40';
     }
 
     function getUnitSubject(unitId) {
