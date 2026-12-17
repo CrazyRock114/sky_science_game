@@ -1,6 +1,6 @@
 /**
- * Sky G8 Physics Unit 3 (Lessons 1–6) — Classroom Integrated Teaching Deck
- * Strictly aligned with the 57-slide Lessons_1-6_combined_student.pptx & G8_U3_Electricity_Student_Workbook_2026_2027.pdf (pp.8–48).
+ * Sky G8 Physics Unit 3 (Lessons 1–10) — Classroom Integrated Teaching Deck
+ * Strictly aligned with Lessons_1-6_combined_student.pptx & G8_U3_Electricity_Student_Workbook_2026_2027.pdf (PDF pp. 8–81).
  * Features:
  *   - 6-Step Standard Classroom Flow (Starter -> All/Most/Some LO -> Core Concepts & PPT Diagrams -> Live Embedded Lab -> Workbook Tasks with Reveal Toggle -> Plenary & Redline)
  *   - EN (Pure English Projector Mode) / Bilingual (中英双语) toggle syncing <html lang> + embedded lab iframe
@@ -373,7 +373,7 @@
     {
       id: 'L5',
       slides: 'Slides 44–55',
-      wbPages: 'Workbook pp. 22–28',
+      wbPages: 'Workbook pp. 34–39 (PDF pp. 38–43)',
       titleEn: 'Lesson 5: Electric Current, Charge Flow & Q = I t Calculations',
       titleCn: '第 5 课：电流定义、传统电流 vs 电子流向与 Q = I t 计算',
       keywords: ['Current 电流 (I)', 'Ampere 安培 (A)', 'Charge 电荷量 (Q)', 'Coulomb 库仑 (C)', 'Ammeter 电流表', 'Conventional Current 传统电流'],
@@ -445,49 +445,303 @@
     },
     {
       id: 'L6',
-      slides: 'Slides 56–57',
-      wbPages: 'Workbook pp. 29–48 & Homework Booklet',
-      titleEn: 'Lesson 6: Mid-Unit Review, Consolidation & Exam Rush Gateway',
-      titleCn: '第 6 课：L1–L5 期中单元复盘、知识脉络串联与考前冲刺直通车',
-      keywords: ['Static vs Current 静电与电流', 'Induction 静电感应', 'Delocalised Electrons 自由电子', 'Electric Field 电场', 'Q = I t 公式三角'],
+      slides: 'Slides 56–57 · Housekeeping',
+      wbPages: 'Workbook pp. 40–48 (PDF pp. 44–52)',
+      titleEn: 'Lesson 6: Housekeeping — L1–L5 Four-Module Review & Real-World Research',
+      titleCn: '第 6 课：期中复盘（Task 6.1–6.4 四大模块清算 + Task 6.5 真实电学研究）',
+      keywords: ['Task 6.1 Charge 电荷', 'Task 6.2 Transfer 电荷转移', 'Task 6.3 Electric Fields 电场', 'Task 6.4 Current 电流', 'Task 6.5 Research 真实电学探究'],
       starter: {
-        en: 'Look back through Lessons 1–5: which topic felt hardest — (1) Static & Electroscope, (2) Conductors/Insulators, (3) Electric Fields, or (4) Q = I t unit conversions?',
-        cn: '回顾第 1–5 课：哪一个模块最容易失分——(1) 静电与验电器、(2) 导体与绝缘体、(3) 电场线还是 (4) Q = I t 单位换算？'
+        en: 'Look back through Lessons 1–5 (Tasks 6.1–6.4): which module felt hardest — (1) Charge, (2) Transferring charge, (3) Electric fields, or (4) Current & Q = I t unit conversions?',
+        cn: '对照练习册 Task 6.1–6.4 回顾前五课：哪一个模块最容易失分——(1) 电荷、(2) 电荷转移、(3) 电场还是 (4) 电流与 Q = I t 单位换算？'
       },
       lo: {
-        allEn: 'Review all L1–L5 core vocabulary and laws with zero scientific misconceptions.',
-        allCn: '系统复盘 L1–L5 全部核心术语与定律，清零科学误区。',
-        mostEn: 'Connect microscopic electron models across static electricity, conduction, and circuit current.',
-        mostCn: '打通“电子”这条主线，串联静电、导体导电与闭合回路电流。',
-        someEn: 'Complete targeted Workbook/Homework drills and full 45-minute mock papers in the Physics U3 Exam Rush Hall.',
-        someCn: '直达物理 U3 冲刺大厅完成 155 题真题强化与 Paper A / Paper B 双 45 分钟模考。'
+        allEn: 'Consolidate all four L1–L5 modules (Task 6.1 Charge, 6.2 Transfer, 6.3 Electric Fields, 6.4 Current) with zero misconceptions.',
+        allCn: '完成 Task 6.1–6.4 四大模块知识清算，清零科学误区。',
+        mostEn: 'Connect microscopic electron models across static electricity, conduction, electric fields, and circuit current.',
+        mostCn: '用“电子”主线串联静电起电、导体导电、电场受力与闭合回路电流。',
+        someEn: 'Investigate one real-world electricity context (Task 6.5) and transition smoothly into Lesson 7 Circuit Diagrams.',
+        someCn: '完成 Task 6.5 真实世界电学专题研究，无缝衔接第 7 课电路图与元件符号。'
       },
       concepts: [
         {
-          en: '1. The Golden Thread of L1–L5 (Electrons!): Static = electrons transferred & trapped on insulators → Electroscope = electrons repelled down metal stem → Conductors = sea of delocalised electrons → Electric Field = force region (+ out, − in) → Current = steady flow of electrons (− → +) measured by I = Q / t.',
-          cn: 'L1–L5 知识金线（一切围绕“电子”）：摩擦起电（电子转移滞留绝缘体）→ 验电器（电子受斥下移）→ 导体（自由离域电子海）→ 电场（正出负入力场）→ 电流（自由电子持续定向漂移，I = Q/t）。'
+          en: '1. Task 6.1 & 6.2 Consolidation (Charge & Transferring Charge): Atoms start neutral; rubbing insulators transfers ONLY outer electrons (−), never protons (+). Like charges repel (the ONLY 100% proof both objects are charged); opposite charges attract (and charged objects also attract neutral objects by induction). Earthing drains static safely via a low-resistance conductor.',
+          cn: 'Task 6.1 电荷 & Task 6.2 电荷转移复盘：摩擦起电只转移外层电子（质子绝不移动）；只有“同种相斥”才能 100% 证明两物体都带电（相吸可能是静电感应）；接地（Earthing）用低电阻导体安全泄放静电防火花。'
         },
         {
-          en: '2. Next Up (L7–L24 Already Live!): Jump straight into our 8-Lab Interactive Suite (Ohm\'s Law, Series/Parallel, Potential Dividers, 3-Pin Plug Safety) and 155-Question Exam Rush Hall!',
-          cn: '进阶预告：L7–L24 全单元 8 大互动实验台（欧姆定律、串并联、分压传感器、三脚插头安全）与 155 题冲刺大厅均已全量上线，可直接一键进入！',
+          en: '2. Task 6.3 & 6.4 Consolidation (Electric Fields & Current): Electric field lines point + → − (force on positive test charge +q), never cross, and crowd closest at sharp points. Conductors (metals & graphite) have free delocalised electrons; insulators have tightly bound electrons. Current I = Q / t (1 A = 1 C/s), measured by an ammeter in series; conventional current (+ → −) opposes electron flow (− → +).',
+          cn: 'Task 6.3 电场 & Task 6.4 电流复盘：电场线正出负入（+q 受力方向）、永不相交、尖端最密；导体（金属/石墨）靠自由离域电子导电，绝缘体电子紧束缚；电流 I = Q/t（1 A = 1 C/s），电流表串联测量，传统电流（+ → −）与电子流（− → +）反向。',
           warn: true
+        },
+        {
+          en: '3. Task 6.5 Five Real-World Electricity Research Topics (Workbook pp. 46–48): ① Lightning & Lightning Conductors (charge separation in storm clouds + earthing path); ② Electrostatic Paint Spraying (charged paint droplets repel to form an even mist and attract to earthed car body); ③ Inkjet Printers & Photocopiers (electrostatic deflection & toner attraction); ④ Electrostatic Precipitators (removing flue ash in coal power stations); ⑤ Antistatic Wrist Straps & Aircraft Refuelling Earthing (preventing sparks & microchip ESD damage).',
+          cn: 'Task 6.5 五大真实世界电学研究专题（Workbook pp. 46–48）：① 闪电与避雷针（云层摩擦带电 + 粗金属条低阻接地）；② 汽车静电喷漆（带同种电漆雾互斥均匀雾化并被接地车身吸附，省漆无死角）；③ 喷墨打印机与复印机（静电场偏转墨滴 / 碳粉吸附成像）；④ 燃煤电厂静电除尘（高压电栅带电 + 接地极板吸附烟灰）；⑤ 防静电手环与飞机加油接地（防电火花引燃燃油及防静电击穿精密芯片）。'
         }
       ],
       diagrams: [],
       labNum: null,
       tasks: [
         {
-          code: 'Mid-Unit Synthesis Check (L1–L5)',
-          qEn: 'Connect all 5 lessons in 4 quick questions:\n(1) Which particle moves in static charging?\n(2) Which non-metal conducts electricity?\n(3) Which way do electric field lines point?\n(4) Find charge Q when 0.5 A flows for 2 minutes.',
-          qCn: '一题速测前五课全部底线：\n(1) 摩擦起电移动什么粒子？\n(2) 哪种非金属能导电？\n(3) 电场线箭头方向如何规定？\n(4) 0.5 A 电流流过 2 分钟，求总电荷量 Q。',
-          ansEn: '(1) Outer electrons (−) only (NEVER protons).\n(2) Graphite.\n(3) Out of positive (+) and into negative (−) — force direction on a positive test charge.\n(4) t = 2 × 60 = 120 s → Q = 0.5 × 120 = 60 C.',
-          ansCn: '(1) 仅核外电子（质子绝不移动）。\n(2) 石墨（Graphite）。\n(3) 正出负入（正试探电荷受力方向）。\n(4) t = 120 s → Q = 0.5 × 120 = 60 C。'
+          code: 'Task 6.1–6.4 Mid-Unit Synthesis Check (L1–L5)',
+          qEn: 'Connect all four review modules in 4 quick questions:\n(1) [6.1/6.2] Which particle moves in static charging, and why does ONLY repulsion prove both objects are charged?\n(2) [6.2] Which non-metal conducts electricity and why?\n(3) [6.3] Which way do electric field lines point, and which way does an electron accelerate in a field pointing RIGHT?\n(4) [6.4] Find charge Q when 0.5 A flows for 2 minutes.',
+          qCn: '一题速测 Task 6.1–6.4 全部底线：\n(1) [6.1/6.2] 摩擦起电移动什么粒子？为何只有相斥能 100% 证明两物体都带电？\n(2) [6.2] 哪种非金属能导电？微观原因是什么？\n(3) [6.3] 电场线方向如何规定？向右电场中的电子向哪边受力？\n(4) [6.4] 0.5 A 电流流过 2 分钟，求总电荷量 Q。',
+          ansEn: '(1) Outer electrons (−) only (NEVER protons). Attraction can happen with a neutral object via induction, whereas repulsion requires like charges on BOTH objects.\n(2) Graphite — carbon atoms form hexagonal layers with free delocalised electrons between layers.\n(3) Out of (+) into (−) (force on +q). A negative electron experiences force to the LEFT (opposite to the field).\n(4) t = 2 × 60 = 120 s → Q = 0.5 × 120 = 60 C.',
+          ansCn: '(1) 仅核外电子（质子绝不移动）。相吸可能是带电体感应吸引中性物体，只有相斥才能确认双方均带同种电荷。\n(2) 石墨——六边形层状结构层间含自由离域电子。\n(3) 正出负入（正试探电荷受力方向）；负电子受力向左（与电场线反向）。\n(4) t = 120 s → Q = 0.5 × 120 = 60 C。'
+        },
+        {
+          code: 'Task 6.5 (Real-World Application Explain)',
+          qEn: 'In electrostatic car paint spraying, why are the paint droplets given a negative charge while the metal car body is earthed (or slightly positive)? Give TWO advantages.',
+          qCn: '在汽车静电喷漆中，为什么要让油漆雾滴带负电，同时将金属车身接地（或带正电）？写出两条工程优势。',
+          ansEn: '1. All paint droplets have the same (−) charge so they REPEL each other, spreading into a fine, even mist.\n2. Droplets are ATTRACTED to the opposite/earthed car body (even around edges and corners), giving an even coat with much less wasted paint.',
+          ansCn: '1. 油漆雾滴同带负电互相排斥，自动分散成极其均匀细腻的漆雾；\n2. 带电漆雾被异种电荷/接地车身强烈吸引（连背面和边角都能均匀覆盖），大幅减少油漆浪费与空气污染。'
         }
       ],
-      plenaryEn: 'Ready for exam practice? Launch the 155-Question Physics U3 Exam Rush Hall or test Labs 5–8 right now!',
-      plenaryCn: '课堂复盘完毕！立即点击下方入口进入 155 题真题强化与 Paper A / Paper B 双 45 分钟全真模考！',
+      plenaryEn: 'Housekeeping complete! Click Next Lesson to start Lesson 7 (Circuit Diagrams & 16 Components) or jump into our 10-Lab Suite & 155-Question Exam Rush Hall.',
+      plenaryCn: '前六课复盘完毕！点击“下一课”进入第 7 课（电路图与 16 大元件符号），或直达 10 大互动实验台与 155 题冲刺大厅！',
       redlineEn: 'FOUR NEVER-FORGET REDLINES: ① Only electrons move; ② Insulators have tightly bound electrons; ③ Field lines + → − never cross; ④ Convert minutes to seconds in Q = It.',
       redlineCn: '考前四大铁律：① 只转移电子；② 绝缘体电子紧束缚；③ 电场线正出负入永不相交；④ Q=It 时间必化秒。'
+    },
+    {
+      id: 'L7',
+      slides: 'Workbook L7 · Tasks 7.1–7.3',
+      wbPages: 'Workbook pp. 49–54 (PDF pp. 53–58)',
+      titleEn: 'Lesson 7: Circuit Diagrams, 16 Component Symbols & Fault Finding',
+      titleCn: '第 7 课：标准电路图画法、16 大元件符号与电路故障诊所',
+      keywords: ['Circuit Symbol 元件符号', 'Cell vs Battery 电池/电池组', 'Diode 二极管', 'Fuse 保险丝', 'Ammeter / Voltmeter 电流表/电压表', 'Fault Finding 故障排查'],
+      starter: {
+        en: '1. Why do engineers across the world draw standard circuit SYMBOLS instead of realistic 3D pictures of bulbs and batteries?\n2. In a cell symbol, is the LONGER thin line the positive (+) or negative (−) terminal?',
+        cn: '1. 为什么全球工程师都用统一电路符号而不是画灯泡、电池的实物简笔画？\n2. 在单节电池符号中，较长较细的竖线代表正极 (+) 还是负极 (−)？'
+      },
+      lo: {
+        allEn: 'Recognise and draw the 16 standard IGCSE circuit symbols (Task 7.1) using ruler straight lines.',
+        allCn: '规范识别并绘制 Task 7.1 的 16 个标准电路元件符号。',
+        mostEn: 'Construct clean rectangular circuit diagrams (Task 7.2) following all international drawing rules.',
+        mostCn: '严格遵守国际规范绘制直角闭合电路图（Task 7.2）。',
+        someEn: 'Diagnose and fix real circuit faults (Task 7.3: open circuit, voltmeter in series, reversed diode, opposing cells).',
+        someCn: '快速诊断并修复 Task 7.3 四大经典电路故障（开路、电压表误串联、二极管反接、电池反接抵消）。'
+      },
+      concepts: [
+        {
+          en: '1. Four Golden Circuit Drawing Rules (Task 7.2): ① Always use a RULER and sharp pencil to draw straight wires meeting at 90° RIGHT ANGLES (rectangular box). ② Ensure a COMPLETELY CLOSED loop with zero gaps where wires meet components. ③ NEVER place any component on a corner! ④ In a cell symbol, LONG thin line = Positive (+), SHORT thick line = Negative (−).',
+          cn: '电路图绘制四大铁律（Task 7.2）：① 必须用直尺画横平竖直的 90° 直角矩形导线；② 导线与元件连接严密无断口（闭合回路）；③ 严禁把任何元件画在拐角处！④ 电池符号“长细正 (+)、短粗负 (−)”。',
+          warn: true
+        },
+        {
+          en: '2. Task 7.1 — 16 Core Component Symbols & Functions (Group A · Sources & Meters): ① Cell (single chemical energy source); ② Battery (2+ cells in series, dashed middle); ③ DC Power Supply (+ / − steady one-way); ④ AC Power Supply (sine wave ~); ⑤ Open / Closed Switch (breaks/completes loop); ⑥ Lamp / Bulb (circle with ×, converts electrical energy to light & heat); ⑦ Ammeter (A in circle — ALWAYS in SERIES, very low resistance); ⑧ Voltmeter (V in circle — ALWAYS in PARALLEL, very high resistance).',
+          cn: 'Task 7.1 必背 16 大元件（上篇 · 电源/开关/仪表）：① 单节电池 Cell；② 电池组 Battery（两节及以上串联）；③ 直流电源 DC supply；④ 交流电源 AC supply（波浪线 ~）；⑤ 断开/闭合开关 Switch；⑥ 灯泡 Lamp（圆圈加 ×）；⑦ 电流表 Ammeter（必须串联，电阻极小）；⑧ 电压表 Voltmeter（必须并联，电阻极大）。'
+        },
+        {
+          en: '3. Task 7.1 — 16 Core Component Symbols & Functions (Group B · Resistors, Control & Safety): ⑨ Fixed Resistor (plain rectangle — limits current); ⑩ Variable Resistor / Rheostat (rectangle + diagonal arrow — adjusts current); ⑪ Fuse (rectangle with wire running straight through — melts to break circuit if current is too high); ⑫ Diode (triangle + bar — allows current in ONE direction only, arrow direction); ⑬ LED (diode + two outward light arrows — emits light when forward-biased); ⑭ Thermistor (resistor + hockey-stick line — resistance drops as temperature rises); ⑮ LDR (resistor in circle + two inward light arrows — resistance drops in bright light); ⑯ Motor (M in circle — electrical → kinetic energy).',
+          cn: 'Task 7.1 必背 16 大元件（下篇 · 电阻/控制/安全）：⑨ 定值电阻 Fixed resistor（矩形）；⑩ 滑动变阻器 Variable resistor（矩形加斜箭头）；⑪ 保险丝 Fuse（导线贯穿矩形，过流熔断保护）；⑫ 二极管 Diode（三角形加竖杠，单向导电）；⑬ 发光二极管 LED（二极管加向外光箭头）；⑭ 热敏电阻 Thermistor（温度升→电阻降）；⑮ 光敏电阻 LDR（光照强→电阻降）；⑯ 电动机 Motor（圆圈 M，电能→动能）。'
+        }
+      ],
+      diagrams: [],
+      labNum: 9,
+      labTitleEn: 'Lab 9 (Fault Clinic Tab): Interactive L7 Circuit Fault Diagnosis',
+      labTitleCn: '嵌入式互动实验 9（切换至“L7 电路故障诊所”）：四大故障实时排雷',
+      tasks: [
+        {
+          code: 'Task 7.1 (Workbook pp. 49–50 · Symbol Check)',
+          qEn: 'Distinguish these easily confused symbol pairs:\n(a) Fixed resistor vs Fuse.\n(b) Diode vs LED.\n(c) Ammeter connection vs Voltmeter connection.',
+          qCn: '区分三组极易画混的元件符号与接法：\n(a) 定值电阻 vs 保险丝；\n(b) 普通二极管 vs 发光二极管（LED）；\n(c) 电流表接法 vs 电压表接法。',
+          ansEn: '(a) Fixed resistor is a hollow rectangle (wire stops at both ends); a FUSE has the straight wire running CONTINUOUSLY through the middle of the rectangle.\n(b) Both have the triangle + bar, but an LED adds TWO small arrows pointing OUTWARD (representing emitted light).\n(c) Ammeter is always connected IN SERIES; Voltmeter is always connected IN PARALLEL across a component.',
+          ansCn: '(a) 定值电阻是空心矩形（导线止于两侧），保险丝的导线直接贯穿矩形正中；\n(b) 二极管为三角形+竖杠，LED 在此基础上多出两道向外射出的光线小箭头；\n(c) 电流表必须串联接入主路，电压表必须并联跨接在元件两端。'
+        },
+        {
+          code: 'Task 7.3 (Workbook pp. 53–54 · Circuit Fault Clinic)',
+          qEn: 'In each faulty circuit below, the bulb fails to light. State the fault AND how to fix it:\n(1) Switch is left open / wire gap.\n(2) Voltmeter is connected in SERIES with the bulb.\n(3) Two 1.5 V cells are placed positive-to-positive (+ facing +).\n(4) A diode points against the conventional current direction.',
+          qCn: '以下 4 个故障电路中灯泡都不亮，请分别指出故障原因与修复方法（可在上方 Lab 9 故障诊所实时验证）：\n(1) 开关断开/导线有断口；\n(2) 电压表串联在灯泡主路上；\n(3) 两节 1.5 V 电池正极对正极放置；\n(4) 二极管箭头逆着传统电流方向。',
+          ansEn: '(1) Open circuit — no complete loop for charge to flow. Fix: close the switch / reconnect wire.\n(2) A voltmeter has VERY HIGH resistance, blocking current in series (almost 0 A). Fix: move voltmeter IN PARALLEL across the bulb.\n(3) Opposing cells cancel out (1.5 V − 1.5 V = 0 V net EMF). Fix: reverse one cell so + connects to − (3.0 V).\n(4) Reverse-biased diode blocks current completely. Fix: flip the diode so its arrow points from + to −.',
+          ansCn: '(1) 开路故障：回路断开无电流→闭合开关或接好断线。\n(2) 电压表误串联：电压表内阻极大几乎阻断全部电流→改为并联跨接在灯泡两端。\n(3) 电池反接抵消：净电动势 1.5 − 1.5 = 0 V→将其中一节反向使首尾相连（+ 接 −）得 3.0 V。\n(4) 二极管反偏阻断：二极管只允许单向导通→翻转二极管使箭头顺着传统电流（+ → −）方向。'
+        }
+      ],
+      plenaryEn: 'A great circuit diagram is rectangular, closed, drawn with a ruler, has zero components on corners, and wires ammeters in series & voltmeters in parallel.',
+      plenaryCn: '满分电路图口诀：直尺直角、严密闭合、拐角禁放元件、电流表串联、电压表并联！',
+      redlineEn: 'EXAM TRAP: Putting a voltmeter in SERIES blocks the circuit because of its huge resistance; and never draw a component right on a 90° corner!',
+      redlineCn: '防坑红线：电压表严禁串联进主路（内阻极大断流）；画图时严禁把元件画在直角拐角上！'
+    },
+    {
+      id: 'L8',
+      slides: 'Workbook L8 · Tasks 8.1–8.3',
+      wbPages: 'Workbook pp. 55–62 (PDF pp. 59–66)',
+      titleEn: 'Lesson 8: Metallic Conduction, AC vs DC & Oscilloscope Traces',
+      titleCn: '第 8 课：金属导电、交流/直流对比、电流之战与示波器读数（f = 1/T）',
+      keywords: ['Direct Current 直流 (DC)', 'Alternating Current 交流 (AC)', 'Oscilloscope 示波器', 'Period 周期 (T)', 'Frequency 频率 (f = 1/T)', 'HVDC 高压直流'],
+      starter: {
+        en: '1. Does a wall socket (mains electricity) supply the same type of current as a AA battery in a torch?\n2. If you flip a battery around in a simple DC circuit, what happens to the direction of current?',
+        cn: '1. 墙上插座里的市电与手电筒里的干电池提供的是同一种电流吗？\n2. 如果把直流电路里的电池正负极反接，电流方向会发生什么变化？'
+      },
+      lo: {
+        allEn: 'Distinguish Direct Current (DC, one direction) from Alternating Current (AC, periodically reversing direction).',
+        allCn: '准确区分直流电（DC，单向恒定）与交流电（AC，周期性往复反向）。',
+        mostEn: 'Interpret oscilloscope traces (Task 8.1–8.2): flat horizontal line for DC (flips below 0 V when battery is reversed) vs sine wave for AC.',
+        mostCn: '熟练判读示波器波形（Task 8.1–8.2）：DC 水平直线（反接翻至负半轴）vs AC 正弦波。',
+        someEn: 'Measure period T from an oscilloscope time-base grid (Task 8.3) and calculate frequency f = 1 / T, plus evaluate Tesla vs Edison & modern HVDC.',
+        someCn: '从示波器网格读取完整周期 T 并精确计算频率 f = 1/T，并能评析特斯拉 vs 爱迪生“电流之战”与现代 HVDC。'
+      },
+      concepts: [
+        {
+          en: '1. Metallic Conduction & DC vs AC: In a metal wire, free delocalised electrons carry charge. In DIRECT CURRENT (DC — cells, batteries, solar panels), electrons drift steadily in ONE direction only. In ALTERNATING CURRENT (AC — mains wall sockets, UK/China 50 Hz, US 60 Hz), electrons oscillate BACK AND FORTH around fixed positions as the polarity reverses periodically.',
+          cn: '金属导电与 DC/AC 本质：金属靠自由离域电子导电。直流电（DC，如电池/太阳能板）电子沿单一方向稳定漂移；交流电（AC，如家用市电 50 Hz）极性周期性反转，电子在原地来回往复振荡！'
+        },
+        {
+          en: '2. Reading Oscilloscope Traces (Task 8.1–8.3): Horizontal axis = Time (e.g. 1 s/div); Vertical axis = Voltage (V). A steady DC cell gives a FLAT horizontal line above 0 V; adding cells raises the line height; REVERSING the battery flips the line to the NEGATIVE half-axis (−V)! An AC trace is a repeating SINE WAVE: Period T (seconds) = time for ONE complete cycle (crest-to-crest); Frequency f = 1 / T (in Hertz, Hz = cycles per second).',
+          cn: '示波器波形读数铁律（Task 8.1–8.3）：横轴时间、纵轴电压。DC 为水平直线（加电池升高，反接电池翻至 0 V 下方负半轴）；AC 为周期正弦波：周期 T = 1 个完整波耗时（秒），频率 f = 1 / T（单位赫兹 Hz = 每秒完整周期数）。',
+          warn: true
+        },
+        {
+          en: '3. History & Modern Grid (Workbook p. 57 — War of the Currents): In the 1880s, Thomas Edison championed DC, but low-voltage DC suffered huge heating losses beyond ~1 mile (~1.6 km). Nikola Tesla & George Westinghouse championed AC because transformers could easily step AC voltage up for low-loss long-distance transmission and step it back down safely for homes. Today, modern electronics enable HVDC (High-Voltage DC) for ultra-long subsea cables & interconnecting grids with even lower loss!',
+          cn: '科学史与现代电网（电流之战）：1880 年代爱迪生力推直流电，但低压 DC 输送超约 1 英里即损耗惨重；特斯拉力推交流电，借助变压器轻松升压远程低损输电、入户降压而胜出。而今借助大功率电力电子技术，超长跨海与跨洲输电正广泛应用高压直流（HVDC）！'
+        }
+      ],
+      diagrams: [],
+      labNum: 9,
+      labTitleEn: 'Lab 9: Live AC/DC Oscilloscope (1 s/div) & Free-Electron Drift Simulator',
+      labTitleCn: '嵌入式互动实验 9：AC/DC 实时示波器（1 s/格，支持反接电池与 T/f 读数）',
+      tasks: [
+        {
+          code: 'Task 8.1–8.2 (Workbook pp. 58–60 · DC Reversal & Trace Height)',
+          qEn: '1. A single 1.5 V cell produces a flat line 1.5 divisions ABOVE the 0 V centre axis on an oscilloscope. Describe what happens to the trace when:\n(a) You connect TWO 1.5 V cells in series.\n(b) You reverse the connections to the single 1.5 V cell.\n2. How does the motion of free electrons in an AC wire differ from a DC wire?',
+          qCn: '1. 一节 1.5 V 电池在示波器 0 V 中轴上方 1.5 格处画出一条水平直线。描述下列变化后的波形：\n(a) 串联接入两节 1.5 V 电池；\n(b) 将这节 1.5 V 电池正负极反接。\n2. AC 导线与 DC 导线中自由电子的运动方式有何不同？',
+          ansEn: '1. (a) Flat horizontal line rises to 3.0 divisions ABOVE 0 V (double the voltage).\n(b) Flat horizontal line flips to 1.5 divisions BELOW the 0 V axis (−1.5 V, reversed polarity).\n2. In DC, free electrons drift continuously in one direction; in AC, they oscillate back and forth about fixed positions.',
+          ansCn: '1. (a) 水平直线上升至 0 V 上方 3.0 格（电压加倍）；\n(b) 水平直线翻转至 0 V 轴下方 1.5 格（−1.5 V，极性反向）。\n2. DC 中自由电子持续单向漂移；AC 中自由电子原地往复来回振荡。'
+        },
+        {
+          code: 'Task 8.3 (Workbook pp. 61–62 · Period T & Frequency f = 1 / T)',
+          qEn: 'On an oscilloscope set to 1.0 s per large square (div):\n(a) An AC wave completes ONE full cycle across 2.0 large squares. Find period T and frequency f.\n(b) Another AC wave has frequency f = 0.25 Hz. How many seconds is one full period T?\n(c) UK/China mains electricity is 50 Hz. Calculate its period T.',
+          qCn: '在横轴 1.0 秒/大格的示波器上：\n(a) 某交流波 1 个完整周期占 2.0 大格，求周期 T 与频率 f；\n(b) 另一交流波频率 f = 0.25 Hz，求 1 个完整周期 T；\n(c) 中国/英国市电频率 50 Hz，求周期 T。',
+          ansEn: '(a) T = 2.0 s → f = 1 / T = 1 / 2.0 = 0.50 Hz.\n(b) T = 1 / f = 1 / 0.25 = 4.0 s (4 large squares per cycle).\n(c) T = 1 / 50 = 0.02 s (20 ms — direction reverses 100 times every second!).',
+          ansCn: '(a) T = 2.0 s → f = 1 / 2.0 = 0.50 Hz；\n(b) T = 1 / 0.25 = 4.0 s（占 4 大格）；\n(c) T = 1 / 50 = 0.02 s（每秒 50 个周期，即每秒改变方向 100 次！）。'
+        }
+      ],
+      plenaryEn: 'DC = steady one-way flow (flat line); AC = periodic back-and-forth oscillation (sine wave) governed by f = 1 / T.',
+      plenaryCn: '一句话收口：DC 单向平直、反接翻负轴；AC 往复正弦、周期频率互倒数 f = 1/T！',
+      redlineEn: 'EXAM TRAP: Period T is ONE FULL wave (crest → trough → next crest), NOT half a wave (zero-to-zero)! Always double-check before doing f = 1 / T.',
+      redlineCn: '防坑红线：周期 T 必须数【完整的一个波（波峰到下一波峰）】，切勿只数半个波！'
+    },
+    {
+      id: 'L9',
+      slides: 'Workbook L9 · Tasks 9.1–9.2',
+      wbPages: 'Workbook pp. 63–67 (PDF pp. 67–71)',
+      titleEn: 'Lesson 9: Electromotive Force (EMF) & Potential Difference (PD)',
+      titleCn: '第 9 课：电动势（EMF）、电势差（PD）与电压表并联测量',
+      keywords: ['EMF 电动势 (E)', 'Potential Difference 电势差 (V)', 'Volt 伏特 (1 V = 1 J/C)', 'Voltmeter 电压表', 'In Parallel 并联', 'Work Done 能量转移 (W)'],
+      starter: {
+        en: '1. What does "1.5 V" printed on the side of an AA battery actually mean in terms of ENERGY and CHARGE?\n2. If current is the rate of flow of charge, what is the "push" or energy given to each coulomb of charge?',
+        cn: '1. 干电池侧面印着的“1.5 V”在能量与电荷层面上究竟代表什么含义？\n2. 电流是电荷流动的快慢，那么给每库仑电荷提供的“能量推力”又叫什么？'
+      },
+      lo: {
+        allEn: 'State that voltage (EMF & PD) is measured in Volts (V) using a voltmeter connected IN PARALLEL.',
+        allCn: '知道电动势与电势差均以伏特（V）为单位，使用电压表并联测量。',
+        mostEn: 'Define 1 Volt = 1 Joule per Coulomb (1 V = 1 J/C) and distinguish EMF (source) from PD (component).',
+        mostCn: '准确定义 1 V = 1 J/C，清晰区分电源电动势（EMF）与元件电势差（PD）。',
+        someEn: 'Explain why a cell terminal voltage reads maximum (full EMF) on open circuit and slightly drops under load.',
+        someCn: '解释为何电池开路时测得最大电压（完整 EMF），接入负载闭合回路后端电压会略微下降。'
+      },
+      concepts: [
+        {
+          en: '1. What Is 1 Volt? (Task 9.2 Core): Voltage is the WORK DONE (energy transferred, W) per unit CHARGE (Q). 1 Volt = 1 Joule per Coulomb (1 V = 1 J/C). For example, a 6 V battery gives 6 Joules of electrical energy to EVERY 1 Coulomb of charge passing through it!',
+          cn: '1 伏特的物理本质（Task 9.2 核心）：电压 = 每单位电荷（1 C）所转移的能量（Work Done, W），即 1 V = 1 J/C！例如 6 V 电池会给流过它的每 1 库仑电荷装填 6 焦耳的电能。'
+        },
+        {
+          en: '2. EMF vs Potential Difference (PD): Both are measured in Volts (V), but at DIFFERENT places in the circuit! • EMF (Electromotive Force, E): electrical work done BY A SOURCE (cell/battery) in moving unit charge around a complete circuit (energy GAINED per coulomb — chemical → electrical). • Potential Difference (PD, V): work done BY UNIT CHARGE passing THROUGH A COMPONENT (bulb/resistor) (energy RELEASED per coulomb — electrical → light/heat).',
+          cn: '电动势 EMF vs 电势差 PD 精准辨析：两者单位都是伏特（V），但角色相反——① EMF（电动势 E）：电源给每库仑电荷“充能”（化学能→电能），是驱动全回路的源头电压；② PD（电势差 V）：每库仑电荷流经用电器（灯泡/电阻）时“放能”（电能→光/热能）。',
+          warn: true
+        },
+        {
+          en: '3. Voltmeter Connection & Open-Circuit Rule (Task 9.1): A voltmeter MUST always be connected IN PARALLEL (across the two sides of a cell or component) so it compares the energy per coulomb entering vs leaving. Across an unconnected (open-circuit) cell, it reads the maximum EMF; when the switch closes and current flows, terminal PD across the cell can dip slightly because a tiny bit of energy is lost inside the cell itself.',
+          cn: '电压表并联与开路规则（Task 9.1）：电压表必须【并联】跨接在电源或元件两端，以对比电荷进入前后的能量差！电池未接负载（开路）时测得最大电动势 EMF；闭合回路通电后，由于电池内部自身也有微小耗能，端电压会略微下降。'
+        }
+      ],
+      diagrams: [],
+      labNum: 10,
+      labTitleEn: 'Lab 10: EMF vs PD Energy-Carrier Animation & Parallel Voltmeter',
+      labTitleCn: '嵌入式互动实验 10：1 C 电荷能量搬运动画与电压表并联跨接演示',
+      tasks: [
+        {
+          code: 'Task 9.2 (Workbook pp. 66–67 · EMF vs PD Distinction)',
+          qEn: '1. State the definition of 1 Volt in words.\n2. A 9 V battery is connected to a single lamp. In terms of energy and coulombs, explain the difference between:\n(a) the 9 V EMF of the battery, and\n(b) the 9 V potential difference (PD) across the lamp.',
+          qCn: '1. 用文字写出 1 伏特（1 V）的定义。\n2. 一节 9 V 电池只接一个灯泡。从“每库仑电荷与焦耳能量”的角度区分：\n(a) 电池的 9 V 电动势（EMF）；\n(b) 灯泡两端的 9 V 电势差（PD）。',
+          ansEn: '1. 1 Volt is 1 Joule of work done (energy transferred) per Coulomb of charge (1 V = 1 J/C).\n2. (a) EMF (9 V): the battery supplies 9 J of electrical energy to every 1 C of charge (chemical → electrical).\n(b) PD (9 V): every 1 C of charge transfers 9 J of electrical energy into light and thermal energy as it passes through the lamp.',
+          ansCn: '1. 1 伏特 = 每 1 库仑电荷转移 1 焦耳能量（1 V = 1 J/C）。\n2. (a) 电池 EMF = 9 V：电池将化学能转化为电能，给每 1 C 电荷提供 9 J 电能；\n(b) 灯泡 PD = 9 V：每 1 C 电荷流过灯泡时释放 9 J 电能转化为光能与热能。'
+        },
+        {
+          code: 'Task 9.1 (Measuring Voltage Safely)',
+          qEn: 'A student wants to measure the potential difference across a resistor. Should the voltmeter be placed in series or in parallel? Explain what happens if placed incorrectly.',
+          qCn: '一位同学想测电阻两端的电势差，电压表应串联还是并联？若接错会发生什么？',
+          ansEn: 'Connect the voltmeter IN PARALLEL across the resistor. If placed in series, its extremely high resistance stops almost all current from flowing in the circuit.',
+          ansCn: '必须并联跨接在电阻两端。若误串联进主路，电压表极大的内阻会几乎完全阻断回路电流！'
+        }
+      ],
+      plenaryEn: 'EMF = energy GAINED per coulomb at the source; PD = energy TRANSFERRED per coulomb at a component; BOTH are measured in Volts (1 V = 1 J/C) with a voltmeter in parallel.',
+      plenaryCn: '一句话收口：电源充能叫 EMF、元件放能叫 PD，本质都是 J/C，电压表永远并联！',
+      redlineEn: 'EXAM TRAP: Despite the word "Force" in Electromotive Force, EMF is NOT a mechanical force in Newtons — it is energy per unit charge measured in Volts (J/C)!',
+      redlineCn: '防坑红线：EMF（电动势）虽然英文含 Force，但它绝不是牛顿（N）表示的机械力，而是单位电荷的能量（J/C = V）！'
+    },
+    {
+      id: 'L10',
+      slides: 'Workbook L10 · Tasks 10.1–10.4',
+      wbPages: 'Workbook pp. 68–77 (PDF pp. 72–81)',
+      titleEn: 'Lesson 10: EMF & PD Calculations (V = W / Q & Two-Step Energy Problems)',
+      titleCn: '第 10 课：EMF 与电势差公式计算（严格使用 W：V = W/Q 与两步联立计算）',
+      keywords: ['E = W / Q', 'V = W / Q', 'W = V × Q', 'Q = W / V', 'Work Done 功/能量 (W, J)', 'Two-Step Calculation 两步联立'],
+      starter: {
+        en: '1. If a 12 V car battery gives 12 J to every 1 C of charge, how much energy (Work Done W) does it transfer to 20 C of charge?\n2. Which equation from Lesson 5 links charge Q, current I, and time t?',
+        cn: '1. 如果 12 V 车载电池给每 1 C 电荷提供 12 J 能量，那么 20 C 电荷共转移多少能量（Work Done, W）？\n2. 第 5 课学过哪个公式把电荷 Q、电流 I 和时间 t 联系起来？'
+      },
+      lo: {
+        allEn: 'Recall and use V = W / Q and E = W / Q with correct SI units (V, J, C).',
+        allCn: '准确记忆并运用学校标准符号公式 V = W / Q 与 E = W / Q（单位 V、J、C）。',
+        mostEn: 'Rearrange the formula triangle cleanly to find W = V × Q and Q = W / V (Tasks 10.1–10.2).',
+        mostCn: '熟练变形公式三角求 W = V × Q 与 Q = W / V（Tasks 10.1–10.2）。',
+        someEn: 'Solve two-step exam problems combining Q = I × t and W = V × Q with minutes → seconds conversion (Tasks 10.3–10.4).',
+        someCn: '熟练攻克 Task 10.3–10.4 两步联立压轴计算题（先 Q = I × t 化秒，再 W = V × Q）。'
+      },
+      concepts: [
+        {
+          en: '1. School Standard Equation Triangle (Strictly Using W for Work Done!): V = W / Q (for PD) and E = W / Q (for EMF) → Rearrangements: W = V × Q  |  Q = W / V. Units: W = Work Done / Energy transferred in Joules (J), Q = Charge in Coulombs (C), V or E = Voltage in Volts (V).',
+          cn: '校内统一符号公式三角（严格用 W 表示 Work Done 功/能量，避免与 EMF 的 E 混淆！）：V = W / Q（或 E = W / Q）→ 变形 W = V × Q、Q = W / V。单位：W 焦耳（J）、Q 库仑（C）、V/E 伏特（V）。',
+          warn: true
+        },
+        {
+          en: '2. Two-Step Master Strategy (Tasks 10.3–10.4): When a problem gives Voltage V, Current I, and Time t (and asks for energy W): Step 1 — Convert time to SECONDS (min × 60) and calculate Q = I × t; Step 2 — Substitute Q into W = V × Q to find Work Done W in Joules! (Notice: W = V × I × t automatically emerges!)',
+          cn: '两步联立计算通关模板（Task 10.3–10.4）：题目给出 V、I、t 求能量 W 时——① 先把时间化为秒（分钟 × 60），算 Q = I × t；② 再代入 W = V × Q 算出能量 W（焦耳 J）！（两步合并即为电功公式 W = VIt）。'
+        },
+        {
+          en: '3. Showing Full Working for IGCSE Marks: Always write (1) Formula, (2) Unit conversion if needed, (3) Substitution, (4) Final answer with SI unit (J, C, or V). Never skip the minutes → seconds step!',
+          cn: 'IGCSE 满分书写四步法：① 写公式；② 写单位换算（如 min → s、kJ → J）；③ 代入数值；④ 写答案并带国际单位（J / C / V）。'
+        }
+      ],
+      diagrams: [],
+      labNum: 10,
+      labTitleEn: 'Lab 10: Interactive V = W / Q & Two-Step (Q = It → W = VQ) Calculator',
+      labTitleCn: '嵌入式互动实验 10：V = W / Q 与两步联立计算控制台（支持 s / min 切换）',
+      tasks: [
+        {
+          code: 'Task 10.3 (Workbook p. 74 · Two-Step Worked Example)',
+          qEn: 'A 12 V car headlamp carries a current of 0.8 A for 25 s.\n(a) Step 1: Calculate the charge Q passing through the lamp.\n(b) Step 2: Calculate the work done (energy transferred) W by the lamp.',
+          qCn: '一盏 12 V 汽车大灯通入 0.8 A 电流持续 25 s（可在上方 Lab 10 调至 12 V / 0.8 A / 25 s 实时验算）：\n(a) 第一步：计算流过灯泡的总电荷量 Q；\n(b) 第二步：计算灯泡转移的总能量 W。',
+          ansEn: '(a) Step 1: Q = I × t = 0.8 A × 25 s = 20 C.\n(b) Step 2: W = V × Q = 12 V × 20 C = 240 J.',
+          ansCn: '(a) 第一步：Q = I × t = 0.8 × 25 = 20 C；\n(b) 第二步：W = V × Q = 12 × 20 = 240 J。'
+        },
+        {
+          code: 'Task 10.3 (Workbook p. 75 · Minutes-to-Seconds Trap)',
+          qEn: 'A 3.7 V smartphone battery delivers a steady current of 0.25 A for 20 minutes. Calculate the total charge Q and total energy W transferred.',
+          qCn: '一块 3.7 V 手机电池以 0.25 A 电流持续供电 20 分钟，求总电荷量 Q 与总转移能量 W。',
+          ansEn: 'Convert time first: t = 20 min × 60 = 1200 s.\nStep 1: Q = I × t = 0.25 A × 1200 s = 300 C.\nStep 2: W = V × Q = 3.7 V × 300 C = 1110 J (1.11 kJ).',
+          ansCn: '先化秒：t = 20 × 60 = 1200 s！\n第一步：Q = 0.25 × 1200 = 300 C；\n第二步：W = 3.7 × 300 = 1110 J（1.11 kJ）。'
+        },
+        {
+          code: 'Task 10.4 (Workbook pp. 76–77 · Two-Circuit Comparison Challenge)',
+          qEn: 'Compare Circuit A (1.5 V, 0.4 A for 5 minutes) vs Circuit B (9 V, 0.2 A for 200 s).\n(a) Which circuit transfers MORE charge Q?\n(b) Which circuit transfers MORE energy W, and by how many times?',
+          qCn: '对比挑战（Task 10.4）：电路 A（1.5 V、0.4 A、5 分钟）vs 电路 B（9 V、0.2 A、200 s）：\n(a) 哪个电路通过的电荷量 Q 更多？\n(b) 哪个电路转移的总能量 W 更多？是另一个的几倍？',
+          ansEn: 'Circuit A: t = 5 × 60 = 300 s → Q_A = 0.4 × 300 = 120 C → W_A = 1.5 × 120 = 180 J.\nCircuit B: t = 200 s → Q_B = 0.2 × 200 = 40 C → W_B = 9 × 40 = 360 J.\n(a) Circuit A transfers 3× more charge (120 C vs 40 C).\n(b) Circuit B transfers TWICE as much energy (360 J vs 180 J) because each coulomb carries 6× higher voltage (9 V vs 1.5 V)!',
+          ansCn: '电路 A：t = 5 × 60 = 300 s → Q_A = 0.4 × 300 = 120 C → W_A = 1.5 × 120 = 180 J；\n电路 B：t = 200 s → Q_B = 0.2 × 200 = 40 C → W_B = 9 × 40 = 360 J。\n(a) 电路 A 通过的电荷量更多（120 C > 40 C，是 B 的 3 倍）；\n(b) 电路 B 转移的总能量反而更多（360 J > 180 J，是 A 的 2 倍！），因为 B 每库仑携带的能量高达 9 J/C！'
+        }
+      ],
+      plenaryEn: 'Master the two-step bridge: Lesson 5 (Q = I × t, in seconds!) feeds straight into Lesson 10 (W = V × Q, in Joules!).',
+      plenaryCn: '两课联动公式桥：第 5 课 Q = I × t（必化秒）直接无缝衔接第 10 课 W = V × Q（焦耳）！',
+      redlineEn: 'EXAM TRAP: Use W (not E) for Work Done when E stands for EMF, and NEVER forget to convert minutes to seconds before calculating Q = I × t!',
+      redlineCn: '防坑红线：计算中用 W 表示功/能量（避免与电动势 E 混写），且两步题务必先把分钟乘 60 化为秒！'
     }
   ];
 
@@ -526,7 +780,7 @@
     const bar = document.getElementById('cls-progress-fill');
     if (bar) bar.style.width = pct + '%';
     const progTxt = document.getElementById('proj-progress-txt');
-    if (progTxt) progTxt.textContent = `${l.id} / L6 (${pct}%)`;
+    if (progTxt) progTxt.textContent = `${l.id} / L${LESSONS.length} (${pct}%)`;
 
     const labLangParam = langMode === 'en' ? 'en' : 'zh';
     const labSection = l.labNum
@@ -550,11 +804,11 @@
       : `
         <section class="step-card">
           <div class="step-head">
-            <div class="step-badge">🚀 4. Next-Step Practice &amp; Full 8-Lab Suite <span class="cn-only">· 直达刷题与 8 大实验台</span></div>
+            <div class="step-badge">🚀 4. Next-Step Practice &amp; Full 10-Lab Suite <span class="cn-only">· 直达刷题与 10 大实验台</span></div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
             <a class="pager-btn" href="../../g8_phys_exam_rush.html">📝 Physics U3 Exam Rush (155 Qs + Paper A/B) →</a>
-            <a class="pager-btn secondary" href="../index.html">⚡ Open All 8 Electricity Interactive Labs (L1–L24) →</a>
+            <a class="pager-btn secondary" href="../index.html">⚡ Open All 10 Electricity Interactive Labs (L1–L24) →</a>
           </div>
         </section>
       `;
@@ -702,7 +956,7 @@
 
       <div class="lesson-pager">
         <button class="pager-btn secondary" onclick="stepLesson(-1)" ${currentLessonIdx === 0 ? 'disabled' : ''}>← Prev Lesson <span class="cn-only">(上一课)</span></button>
-        <span style="font-family:var(--font-mono);font-size:0.85rem;color:#94a3b8;">${esc(l.id)} / L6 · ${esc(l.slides)}</span>
+        <span style="font-family:var(--font-mono);font-size:0.85rem;color:#94a3b8;">${esc(l.id)} / L${LESSONS.length} · ${esc(l.slides)}</span>
         <button class="pager-btn" onclick="stepLesson(1)" ${currentLessonIdx === LESSONS.length - 1 ? 'disabled' : ''}>Next Lesson <span class="cn-only">(下一课)</span> →</button>
       </div>
     `;
@@ -830,8 +1084,11 @@
   window.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     const lParam = params.get('lesson');
-    if (lParam && /^[1-6]$/.test(lParam)) {
-      currentLessonIdx = Number(lParam) - 1;
+    if (lParam && /^(?:[1-9]|10)$/.test(lParam)) {
+      const parsedIdx = Number(lParam) - 1;
+      if (parsedIdx >= 0 && parsedIdx < LESSONS.length) {
+        currentLessonIdx = parsedIdx;
+      }
     }
     renderOutline();
     renderLesson();

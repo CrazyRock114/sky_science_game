@@ -1,5 +1,5 @@
 /**
- * Sky G8 Physics Unit 3 — 8 Interactive Electricity Labs (L1-L24)
+ * Sky G8 Physics Unit 3 — 10 Interactive Electricity Labs (L1-L24)
  * All 8 HiDPI Canvas Simulations share strict dt clamping, single-instance RAF, and visibilitychange pause:
  *   1. Friction Charging & Balloon Wall Induction (L1-L2)
  *   2. Conductors vs Insulators Microscopic Model (L3)
@@ -808,6 +808,8 @@
     if (iEl) lab8.current = Number(iEl.value);
     if (lab8.current > lab8.fuseRating) lab8.fuseBlown = true;
     syncLab8UI();
+    syncLab9UI();
+    syncLab10UI();
   };
   window.toggleLab8Earth = function () { lab8.earthed = !lab8.earthed; syncLab8UI(); };
   window.triggerLab8Fault = function () {
@@ -918,6 +920,403 @@
     });
   }
 
+
+  // ==================== LAB 9: AC/DC OSCILLOSCOPE & L7 CIRCUIT FAULT CLINIC ====================
+  const lab9 = { view: 'scope', wave: 'dc', cells: 2, reversed: false, freq: 0.5, amp: 4.5, fault: 'open' };
+  const L9_FAULTS = {
+    open: {
+      titleZh: '故障 1：开关断开 / 导线缺口（Open Circuit）',
+      titleEn: 'Fault 1: Open Switch / Gap in Wire (Open Circuit)',
+      whyZh: '❌ 原因：回路存在缺口，没有完整闭合通路，自由电子无法持续流动，电流 I = 0 A，灯泡不亮。',
+      whyEn: '❌ Cause: Break/gap means no complete closed loop, so current I = 0 A and the lamp stays OFF.',
+      fixZh: '✅ 修正：用直尺画出连续无缺口的直角导线并闭合开关，形成完整闭合回路。',
+      fixEn: '✅ Fix: Close the switch and draw continuous straight right-angled wires with zero gaps.'
+    },
+    voltmeter_series: {
+      titleZh: '故障 2：电压表误串联在主干路上（Voltmeter in Series）',
+      titleEn: 'Fault 2: Voltmeter Mistakenly Connected in Series',
+      whyZh: '❌ 原因：电压表内阻极大，串联接入干路会几乎完全阻断电流，灯泡完全不亮！',
+      whyEn: '❌ Cause: A voltmeter has very high resistance — connecting it in series blocks almost all current!',
+      fixZh: '✅ 修正：电流表(A)串联在干路，电压表(V)必须【并联（in parallel）】跨接在灯泡两端！',
+      fixEn: '✅ Fix: Put the ammeter (A) in series and connect the voltmeter (V) IN PARALLEL across the lamp!'
+    },
+    diode_reverse: {
+      titleZh: '故障 3：半导体二极管/LED 反接（Reverse-Biased Diode）',
+      titleEn: 'Fault 3: Diode / LED Connected Backwards',
+      whyZh: '❌ 原因：二极管只允许传统电流顺着三角形箭头方向单向通过，反接时相当于断路，电流为 0。',
+      whyEn: '❌ Cause: A diode only allows conventional current in its arrow direction; reversed bias blocks current.',
+      fixZh: '✅ 修正：将二极管翻转，使其箭头指向与电池正极(+)→负极(−)的传统电流方向一致！',
+      fixEn: '✅ Fix: Flip the diode so its arrow points in the same direction as conventional current (+ → −)!'
+    },
+    cell_reversed: {
+      titleZh: '故障 4：两节串联电池正负极反接（Opposing Cells）',
+      titleEn: 'Fault 4: Two Series Cells Opposing Each Other',
+      whyZh: '❌ 原因：两节相同电池 + 对 +（或 − 对 −）反向串联，电动势相互抵消（1.5 V − 1.5 V = 0 V），灯泡不亮！',
+      whyEn: '❌ Cause: Connecting + to + (or − to −) makes their EMFs cancel out (1.5 V − 1.5 V = 0 V)!',
+      fixZh: '✅ 修正：将电池按“正接负（+ → − → + → −）”顺向串联，总电压相加为 3.0 V！',
+      fixEn: '✅ Fix: Connect cells + to − in series so their EMFs add up (1.5 V + 1.5 V = 3.0 V)!'
+    }
+  };
+
+  window.setLab9View = function (v) { lab9.view = v; syncLab9UI(); };
+  window.setLab9Wave = function (w) { lab9.wave = w; syncLab9UI(); };
+  window.toggleLab9Reverse = function () { lab9.reversed = !lab9.reversed; syncLab9UI(); };
+  window.setLab9Fault = function (f) { lab9.fault = f; syncLab9UI(); };
+  window.updateLab9 = function () {
+    const cEl = document.getElementById('l9-cells-slider');
+    const fEl = document.getElementById('l9-freq-slider');
+    const aEl = document.getElementById('l9-amp-slider');
+    if (cEl) lab9.cells = Number(cEl.value);
+    if (fEl) lab9.freq = Number(fEl.value);
+    if (aEl) lab9.amp = Number(aEl.value);
+    syncLab9UI();
+  };
+
+  function syncLab9UI() {
+    const isScope = lab9.view === 'scope';
+    const bSc = document.getElementById('l9-view-scope'), bFl = document.getElementById('l9-view-fault');
+    if (bSc) bSc.classList.toggle('active', isScope);
+    if (bFl) bFl.classList.toggle('active', !isScope);
+    const scBox = document.getElementById('l9-scope-controls'), flBox = document.getElementById('l9-fault-controls');
+    if (scBox) scBox.style.display = isScope ? 'block' : 'none';
+    if (flBox) flBox.style.display = isScope ? 'none' : 'block';
+
+    const isDc = lab9.wave === 'dc';
+    const bDc = document.getElementById('l9-wave-dc'), bAc = document.getElementById('l9-wave-ac');
+    if (bDc) bDc.classList.toggle('active', isDc);
+    if (bAc) bAc.classList.toggle('active', !isDc);
+    const dcBox = document.getElementById('l9-dc-box'), acBox = document.getElementById('l9-ac-box');
+    if (dcBox) dcBox.style.display = isDc ? 'block' : 'none';
+    if (acBox) acBox.style.display = isDc ? 'none' : 'block';
+
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const dcV = (lab9.reversed ? -1 : 1) * lab9.cells * 1.5;
+    setTxt('l9-cells-val', `${lab9.cells} (${dcV > 0 ? '+' : ''}${dcV.toFixed(1)} V)`);
+    setTxt('l9-freq-val', `${lab9.freq.toFixed(2)} Hz`);
+    setTxt('l9-amp-val', `${lab9.amp.toFixed(1)} V`);
+
+    const revBtn = document.getElementById('l9-rev-btn');
+    if (revBtn) revBtn.classList.toggle('active', lab9.reversed);
+
+    if (isDc) {
+      setTxt('l9-t-out', '∞ (DC)');
+      setTxt('l9-f-out', '0.00 Hz');
+      setTxt('l9-elec-out', lang === 'zh'
+        ? (lab9.reversed ? '⬅️ 单向恒定反向漂移 (DC)' : '➡️ 单向恒定正向漂移 (DC)')
+        : (lab9.reversed ? '⬅️ Steady One-Way Drift (Reversed DC)' : '➡️ Steady One-Way Drift (DC)'));
+    } else {
+      const T = 1 / lab9.freq;
+      setTxt('l9-t-out', `${T.toFixed(2)} s`);
+      setTxt('l9-f-out', `${(1 / T).toFixed(2)} Hz`);
+      setTxt('l9-elec-out', lang === 'zh' ? '↔️ 导线内原地往复振荡 (AC)' : '↔️ Back-and-Forth Oscillation (AC)');
+    }
+
+    ['open', 'voltmeter_series', 'diode_reverse', 'cell_reversed'].forEach((k) => {
+      const idMap = { open: 'l9-f-open', voltmeter_series: 'l9-f-vser', diode_reverse: 'l9-f-diode', cell_reversed: 'l9-f-cell' };
+      const btn = document.getElementById(idMap[k]);
+      if (btn) btn.classList.toggle('active', lab9.fault === k);
+    });
+
+    const note = document.getElementById('l9-note');
+    if (note) {
+      if (isScope) {
+        note.textContent = isDc
+          ? (lang === 'zh'
+              ? `✅ DC 直流示波器：电池提供恒定单向电压（${dcV > 0 ? '+' : ''}${dcV.toFixed(1)} V），波形为水平直线；反接正负极后水平线对称翻至负半轴，电子流向反转！`
+              : `✅ DC Trace: Constant one-way voltage (${dcV > 0 ? '+' : ''}${dcV.toFixed(1)} V) gives a flat horizontal line; reversing polarity flips it below 0 V!`)
+          : (lang === 'zh'
+              ? `✅ AC 交流示波器：周期 T = ${(1 / lab9.freq).toFixed(2)} s（高亮青色区），验证 f = 1 / T = ${lab9.freq.toFixed(2)} Hz；电压正负周期交替，自由电子原地往复振荡！`
+              : `✅ AC Trace: Period T = ${(1 / lab9.freq).toFixed(2)} s (highlighted), verifying f = 1 / T = ${lab9.freq.toFixed(2)} Hz; free electrons oscillate back and forth!`);
+      } else {
+        const fObj = L9_FAULTS[lab9.fault] || L9_FAULTS.open;
+        note.textContent = lang === 'zh' ? `${fObj.whyZh} ${fObj.fixZh}` : `${fObj.whyEn} ${fObj.fixEn}`;
+      }
+    }
+  }
+
+  function renderLab9() {
+    const res = setupCanvas(document.getElementById('canvas-lab9'));
+    if (!res) return;
+    const { ctx, w, h } = res;
+    ctx.clearRect(0, 0, w, h);
+
+    if (lab9.view === 'scope') {
+      // Top 70%: Oscilloscope screen (1 s / div across 6 horizontal divisions = 6 seconds window)
+      const sx = 46, sy = 26, sw = w - 68, sh = h - 115;
+      const midY = sy + sh / 2;
+      const divsX = 6; // 1 s/div
+      const divW = sw / divsX;
+
+      ctx.fillStyle = '#04121f';
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 10); ctx.fill(); ctx.stroke();
+
+      // Grid lines (1 s/div vertical, 3 V/div horizontal)
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i < divsX; i++) {
+        const gx = sx + i * divW;
+        ctx.beginPath(); ctx.moveTo(gx, sy); ctx.lineTo(gx, sy + sh); ctx.stroke();
+      }
+      for (let j = 1; j < 4; j++) {
+        const gy = sy + (sh / 4) * j;
+        ctx.beginPath(); ctx.moveTo(sx, gy); ctx.lineTo(sx + sw, gy); ctx.stroke();
+      }
+      // 0 V center axis
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(sx, midY); ctx.lineTo(sx + sw, midY); ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 10px JetBrains Mono, monospace';
+      ctx.fillText('+6V', 10, sy + 12);
+      ctx.fillText(' 0V', 10, midY + 4);
+      ctx.fillText('-6V', 10, sy + sh - 4);
+      ctx.fillText(lang === 'zh' ? '时间轴: 1.0 s / 大格' : 'Timebase: 1.0 s / div', sx + sw - 132, sy + 14);
+
+      if (lab9.wave === 'dc') {
+        const dcV = (lab9.reversed ? -1 : 1) * lab9.cells * 1.5;
+        const traceY = midY - (dcV / 6) * (sh / 2 - 12);
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(sx + 2, traceY); ctx.lineTo(sx + sw - 2, traceY); ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.font = '800 12px JetBrains Mono, monospace';
+        ctx.fillText(`DC = ${dcV > 0 ? '+' : ''}${dcV.toFixed(1)} V`, sx + 12, traceY - 8 < sy + 16 ? traceY + 18 : traceY - 8);
+      } else {
+        const T = 1 / lab9.freq;
+        // Highlight one full period T starting at x = sx + divW * 0.5
+        const tStart = 0.5;
+        const x1 = sx + tStart * divW;
+        const x2 = Math.min(sx + sw - 2, sx + (tStart + T) * divW);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.fillRect(x1, sy + 2, Math.max(4, x2 - x1), sh - 4);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, sy + 4); ctx.lineTo(x1, sy + sh - 4); ctx.moveTo(x2, sy + 4); ctx.lineTo(x2, sy + sh - 4); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#7dd3fc'; ctx.font = '800 11px JetBrains Mono, monospace';
+        ctx.fillText(`T = ${T.toFixed(2)}s (f = ${lab9.freq.toFixed(2)} Hz)`, x1 + 6, sy + sh - 10);
+
+        // Sine wave (scrolling gently)
+        const phase = elapsed * 1.4;
+        ctx.strokeStyle = '#22c55e';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let px = 0; px <= sw; px += 2) {
+          const tSec = (px / sw) * divsX;
+          const v = lab9.amp * Math.sin(2 * Math.PI * lab9.freq * (tSec - tStart) - phase);
+          const py = midY - (v / 6) * (sh / 2 - 12);
+          if (px === 0) ctx.moveTo(sx + px, py); else ctx.lineTo(sx + px, py);
+        }
+        ctx.stroke();
+      }
+
+      // Bottom strip: Wire showing live electron motion (DC steady drift vs AC oscillation)
+      const wy = h - 54, wh = 34;
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.15)';
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(sx, wy, sw, wh, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde68a'; ctx.font = '700 11px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(lab9.wave === 'dc'
+        ? (lang === 'zh' ? '铜导线自由电子：DC 单向稳定漂移' : 'Copper Wire Electrons: DC Steady One-Way Drift')
+        : (lang === 'zh' ? '铜导线自由电子：AC 原地左右往复振荡' : 'Copper Wire Electrons: AC Back-and-Forth Oscillation'), sx, wy - 7);
+
+      const nElec = 12;
+      for (let i = 0; i < nElec; i++) {
+        let ex;
+        if (lab9.wave === 'dc') {
+          const dir = lab9.reversed ? -1 : 1;
+          const speed = lab9.cells * 26;
+          let off = ((i / nElec) * (sw - 24) + dir * elapsed * speed) % (sw - 24);
+          if (off < 0) off += (sw - 24);
+          ex = sx + 12 + off;
+        } else {
+          const base = sx + 22 + (i / (nElec - 1)) * (sw - 44);
+          ex = base + Math.sin(2 * Math.PI * lab9.freq * elapsed) * 16;
+        }
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(ex, wy + wh / 2, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = '800 9px monospace'; ctx.fillText('e⁻', ex - 4.5, wy + wh / 2 + 3);
+      }
+    } else {
+      // L7 Circuit Fault Clinic: Left = Faulty Circuit (Red), Right = Corrected Circuit (Green)
+      const fObj = L9_FAULTS[lab9.fault] || L9_FAULTS.open;
+      ctx.fillStyle = '#fde047'; ctx.font = '800 13px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(lang === 'zh' ? fObj.titleZh : fObj.titleEn, 20, 26);
+
+      const half = (w - 48) / 2;
+      const drawBox = (x, y, bw, bh, border, badge) => {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        ctx.strokeStyle = border; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = border; ctx.font = '800 12px Plus Jakarta Sans, sans-serif';
+        ctx.fillText(badge, x + 12, y + 22);
+      };
+
+      const lx = 16, rx = 32 + half, by = 44, bh = h - 62;
+      drawBox(lx, by, half, bh, '#ef4444', lang === 'zh' ? '❌ 错误电路（灯泡不亮）' : '❌ Faulty Circuit (Lamp OFF)');
+      drawBox(rx, by, half, bh, '#10b981', lang === 'zh' ? '✅ 正确电路（正常发光）' : '✅ Corrected Circuit (Lamp ON)');
+
+      const drawLoop = (bx, isFixed) => {
+        const x1 = bx + 38, x2 = bx + half - 38, y1 = by + 56, y2 = by + bh - 44, mx = (x1 + x2) / 2;
+        ctx.strokeStyle = isFixed ? '#38bdf8' : '#94a3b8'; ctx.lineWidth = 3;
+        ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+
+        // Top cell(s)
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(mx - 26, y1 - 14, 52, 28);
+        if (lab9.fault === 'cell_reversed' && !isFixed) {
+          ctx.fillStyle = '#ef4444'; ctx.font = '800 11px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+          ctx.fillText('+│┃  ┃│+', mx, y1 + 4);
+        } else {
+          ctx.fillStyle = '#fde047'; ctx.font = '800 11px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+          ctx.fillText('+│┃─│┃−', mx, y1 + 4);
+        }
+
+        // Bottom bulb
+        ctx.fillStyle = isFixed ? 'rgba(250, 204, 21, 0.35)' : '#1e293b';
+        ctx.strokeStyle = isFixed ? '#facc15' : '#64748b'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(mx, y2, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '700 11px monospace'; ctx.fillText(isFixed ? '💡ON' : 'OFF', mx, y2 + 4);
+
+        // Specific fault component
+        if (lab9.fault === 'open' && !isFixed) {
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(x1 - 12, (y1 + y2) / 2 - 14, 24, 28);
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(x1, (y1 + y2) / 2 + 12); ctx.lineTo(x1 + 16, (y1 + y2) / 2 - 12); ctx.stroke();
+          ctx.fillStyle = '#fca5a5'; ctx.fillText('GAP!', x1 + 26, (y1 + y2) / 2 + 4);
+        } else if (lab9.fault === 'voltmeter_series') {
+          if (!isFixed) {
+            ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(x1, (y1 + y2) / 2, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fca5a5'; ctx.fillText('V', x1, (y1 + y2) / 2 + 4);
+          } else {
+            // Parallel voltmeter below bulb
+            ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(mx - 34, y2); ctx.lineTo(mx - 34, y2 + 28); ctx.lineTo(mx + 34, y2 + 28); ctx.lineTo(mx + 34, y2); ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#10b981'; ctx.beginPath(); ctx.arc(mx, y2 + 28, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#6ee7b7'; ctx.fillText('V', mx, y2 + 32);
+          }
+        } else if (lab9.fault === 'diode_reverse') {
+          ctx.fillStyle = isFixed ? '#10b981' : '#ef4444'; ctx.font = '800 13px monospace';
+          ctx.fillText(isFixed ? '▶|' : '|◀', x2, (y1 + y2) / 2 + 4);
+        }
+        ctx.textAlign = 'left';
+      };
+
+      drawLoop(lx, false);
+      drawLoop(rx, true);
+    }
+  }
+
+  // ==================== LAB 10: EMF, PD & V = W / Q ENERGY CARRIER LAB ====================
+  const lab10 = { probe: 'cell', voltage: 12.0, current: 0.8, timeVal: 25, timeUnit: 's' };
+  window.setLab10Probe = function (p) { lab10.probe = p; syncLab10UI(); };
+  window.updateLab10 = function () {
+    const vEl = document.getElementById('l10-v-slider');
+    const iEl = document.getElementById('l10-i-slider');
+    const tEl = document.getElementById('l10-t-slider');
+    const uEl = document.getElementById('l10-t-unit');
+    if (vEl) lab10.voltage = Number(vEl.value);
+    if (iEl) lab10.current = Number(iEl.value);
+    if (tEl) lab10.timeVal = Number(tEl.value);
+    if (uEl) lab10.timeUnit = uEl.value;
+    syncLab10UI();
+  };
+
+  function syncLab10UI() {
+    const tSec = lab10.timeUnit === 'min' ? lab10.timeVal * 60 : lab10.timeVal;
+    const Q = lab10.current * tSec;
+    const W = lab10.voltage * Q;
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('l10-v-val', `${lab10.voltage.toFixed(1)} V`);
+    setTxt('l10-i-val', `${lab10.current.toFixed(1)} A`);
+    setTxt('l10-t-val', `${lab10.timeVal} ${lab10.timeUnit}` + (lab10.timeUnit === 'min' ? ` (= ${tSec} s)` : ''));
+    setTxt('l10-q-out', `${Q.toFixed(1)} C`);
+    setTxt('l10-w-out', W >= 1000 ? `${W.toFixed(0)} J (${(W / 1000).toFixed(2)} kJ)` : `${W.toFixed(1)} J`);
+    setTxt('l10-jpc-out', `${lab10.voltage.toFixed(1)} J/C`);
+    const bCell = document.getElementById('l10-probe-cell'), bBulb = document.getElementById('l10-probe-bulb');
+    if (bCell) bCell.classList.toggle('active', lab10.probe === 'cell');
+    if (bBulb) bBulb.classList.toggle('active', lab10.probe === 'bulb');
+    const note = document.getElementById('l10-note');
+    if (note) {
+      const convNoteZh = lab10.timeUnit === 'min' ? `（先将 ${lab10.timeVal} min × 60 = ${tSec} s！）` : '';
+      const convNoteEn = lab10.timeUnit === 'min' ? ` (converted ${lab10.timeVal} min × 60 = ${tSec} s!)` : '';
+      note.textContent = lang === 'zh'
+        ? `✅ 两步计算：Step 1: Q = ${lab10.current.toFixed(1)} A × ${tSec} s = ${Q.toFixed(1)} C${convNoteZh} → Step 2: W = V × Q = ${lab10.voltage.toFixed(1)} V × ${Q.toFixed(1)} C = ${W.toFixed(1)} J。电压表必须【并联】接入！`
+        : `✅ 2-Step Calc: Step 1: Q = ${lab10.current.toFixed(1)} A × ${tSec} s = ${Q.toFixed(1)} C${convNoteEn} → Step 2: W = V × Q = ${lab10.voltage.toFixed(1)} V × ${Q.toFixed(1)} C = ${W.toFixed(1)} J. Voltmeter is ALWAYS in parallel!`;
+    }
+  }
+
+  function renderLab10() {
+    const res = setupCanvas(document.getElementById('canvas-lab10'));
+    if (!res) return;
+    const { ctx, w, h } = res;
+    ctx.clearRect(0, 0, w, h);
+
+    const lx = 76, rx = w - 76, ty = 78, by = h - 78, mx = (lx + rx) / 2;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 5;
+    ctx.strokeRect(lx, ty, rx - lx, by - ty);
+
+    // Top: Cell (EMF Source)
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(mx - 58, ty - 22, 116, 44, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = '800 12px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+    ctx.fillText(`EMF = ${lab10.voltage.toFixed(1)} V`, mx, ty - 2);
+    ctx.fillStyle = '#fca5a5'; ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(lang === 'zh' ? `+${lab10.voltage.toFixed(1)} J 给每 1 C` : `+${lab10.voltage.toFixed(1)} J per 1 C`, mx, ty + 14);
+
+    // Bottom: Bulb (PD Load)
+    const glow = Math.min(1, (lab10.voltage * lab10.current) / 36);
+    if (glow > 0.05) {
+      const grad = ctx.createRadialGradient(mx, by, 6, mx, by, 54 * glow + 18);
+      grad.addColorStop(0, `rgba(250, 204, 21, ${0.75 * glow})`); grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(mx, by, 54 * glow + 18, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(mx, by, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fef08a'; ctx.font = '800 11px JetBrains Mono, monospace';
+    ctx.fillText('💡PD', mx, by - 1);
+    ctx.fillText(`-${lab10.voltage.toFixed(1)}J/C`, mx, by + 13);
+
+    // Parallel Voltmeter (across Cell or across Bulb)
+    const vy = lab10.probe === 'cell' ? ty - 48 : by + 48;
+    const anchorY = lab10.probe === 'cell' ? ty : by;
+    ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(mx - 76, anchorY); ctx.lineTo(mx - 76, vy);
+    ctx.lineTo(mx + 76, vy); ctx.lineTo(mx + 76, anchorY);
+    ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(mx, vy, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ddd6fe'; ctx.font = '800 11px JetBrains Mono, monospace';
+    ctx.fillText(`V:${lab10.voltage.toFixed(1)}`, mx, vy + 4);
+
+    // Moving 1C charge packets: Full gold energy on right wire (Cell -> Bulb), empty blue on left return wire (Bulb -> Cell)
+    const W = rx - lx, H = by - ty, perim = 2 * (W + H);
+    const speed = Math.min(180, 32 + lab10.current * 28);
+    for (let i = 0; i < 10; i++) {
+      const s = ((i / 10) * perim + elapsed * speed) % perim;
+      let px, py, energized;
+      if (s < W) { px = lx + s; py = ty; energized = px > mx; }
+      else if (s < W + H) { px = rx; py = ty + (s - W); energized = true; }
+      else if (s < 2 * W + H) { px = rx - (s - W - H); py = by; energized = px > mx; }
+      else { px = lx; py = by - (s - 2 * W - H); energized = false; }
+      if (Math.abs(py - ty) < 16 && Math.abs(px - mx) < 62) continue;
+      if (Math.abs(py - by) < 16 && Math.abs(px - mx) < 28) continue;
+      ctx.fillStyle = energized ? '#facc15' : '#38bdf8';
+      ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 9px monospace';
+      ctx.fillText('1C', px, py + 3);
+    }
+
+    // Side labels
+    ctx.fillStyle = '#fde047'; ctx.font = '700 11px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(lang === 'zh' ? '满载能量 (J/C)' : 'High Energy (J/C)', rx - 14, (ty + by) / 2);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillText(lang === 'zh' ? '释放后回流' : 'Return (0 J/C)', lx + 14, (ty + by) / 2);
+    ctx.textAlign = 'left';
+  }
+
   // ==================== MAIN ANIMATION LOOP (SINGLE-INSTANCE + VISIBILITY PAUSE) ====================
   function animate(ts) {
     if (!lastTimestamp) lastTimestamp = ts;
@@ -933,6 +1332,8 @@
     else if (activeLab === 'lab6') renderLab6();
     else if (activeLab === 'lab7') renderLab7();
     else if (activeLab === 'lab8') renderLab8();
+    else if (activeLab === 'lab9') renderLab9();
+    else if (activeLab === 'lab10') renderLab10();
 
     animationFrameId = requestAnimationFrame(animate);
   }
@@ -1006,9 +1407,9 @@
     }
     bindLab3Pointer();
     if (labParam) {
-      const normalized = /^lab[1-8]$/.test(labParam)
+      const normalized = /^lab(?:[1-9]|10)$/.test(labParam)
         ? labParam
-        : (/^[1-8]$/.test(labParam) ? `lab${labParam}` : null);
+        : (/^(?:[1-9]|10)$/.test(labParam) ? `lab${labParam}` : null);
       if (normalized) {
         activeLab = normalized;
         document.querySelectorAll('.lab-tab').forEach((b) => b.classList.toggle('active', b.dataset.lab === normalized));

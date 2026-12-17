@@ -42,9 +42,9 @@
     <div class="subbar-inner">
       <div class="subbar-left">
         <a href="../index.html" class="btn-pill-link" data-zh="← 返回 Sky 科学岛首页" data-en="← Sky Word Lab">← 返回 Sky 科学岛首页</a>
-        <a href="lessons/" class="btn-pill-link" data-zh="📖 L1–L6 课堂讲义" data-en="📖 L1–L6 Classroom Deck">📖 L1–L6 课堂讲义</a>
+        <a href="lessons/" class="btn-pill-link" data-zh="📖 L1–L10 课堂讲义" data-en="📖 L1–L10 Classroom Deck">📖 L1–L10 课堂讲义</a>
         <a href="../g8_phys_exam_rush.html" class="btn-pill-link gold" data-zh="⚡ 物理 U3 冲刺刷题" data-en="⚡ Physics U3 Exam Rush">⚡ 物理 U3 冲刺刷题</a>
-        <h1 class="brand-h1" data-zh="⚡ G8 电学 8 大互动实验台 (L1–L24)" data-en="⚡ G8 Electricity 8-Lab Interactive Suite (L1–L24)">⚡ G8 电学 8 大互动实验台 (L1–L24)</h1>
+        <h1 class="brand-h1" data-zh="⚡ G8 电学 10 大互动实验台 (L1–L24)" data-en="⚡ G8 Electricity 10-Lab Interactive Suite (L1–L24)">⚡ G8 电学 10 大互动实验台 (L1–L24)</h1>
       </div>
       <button class="lang-btn" id="elec-lang-btn" onclick="toggleElecLang()">🌐 中文 / EN</button>
     </div>
@@ -60,6 +60,8 @@
       <button class="lab-tab" data-lab="lab6" onclick="switchElecLab('lab6')" data-zh="🔀 6. 串并联与节点规律 (L17–L20)" data-en="🔀 6. Series vs Parallel (L17–L20)">🔀 6. 串并联与节点规律 (L17–L20)</button>
       <button class="lab-tab" data-lab="lab7" onclick="switchElecLab('lab7')" data-zh="🎚️ 7. 分压器与 LDR/热敏 (L21)" data-en="🎚️ 7. Potential Divider (L21)">🎚️ 7. 分压器与 LDR/热敏 (L21)</button>
       <button class="lab-tab" data-lab="lab8" onclick="switchElecLab('lab8')" data-zh="🛡️ 8. 三脚插头与熔断安全 (L22)" data-en="🛡️ 8. 3-Pin Plug &amp; Safety (L22)">🛡️ 8. 三脚插头与熔断安全 (L22)</button>
+      <button class="lab-tab" data-lab="lab9" onclick="switchElecLab('lab9')" data-zh="🌊 9. AC/DC 示波器与电路诊所 (L7–L8)" data-en="🌊 9. AC/DC Scope &amp; Fault Clinic (L7–L8)">🌊 9. AC/DC 示波器与电路诊所 (L7–L8)</button>
+      <button class="lab-tab" data-lab="lab10" onclick="switchElecLab('lab10')" data-zh="🔋 10. EMF/PD 与 V=W/Q 能量台 (L9–L10)" data-en="🔋 10. EMF/PD &amp; V=W/Q Energy Lab (L9–L10)">🔋 10. EMF/PD 与 V=W/Q 能量台 (L9–L10)</button>
     </div>
 
     <!-- LAB 1 -->
@@ -338,6 +340,107 @@
               <div class="readout-card"><div class="readout-label" data-zh="金属外壳安全状态" data-en="Metal Casing Safety">金属外壳安全状态</div><div class="readout-val" id="l8-case-out">✅ 安全 0 V</div></div>
             </div>
             <div class="science-note" id="l8-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 9: AC/DC OSCILLOSCOPE & L7 CIRCUIT FAULT CLINIC -->
+    <section id="lab9" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="🌊 实验室 9：AC/DC 示波器、周期频率 f = 1/T 与 L7 电路故障诊所 (L7–L8)" data-en="🌊 Lab 9: AC/DC Oscilloscope (f = 1/T) &amp; L7 Circuit Fault Clinic (L7–L8)">🌊 实验室 9：AC/DC 示波器、周期频率 f = 1/T 与 L7 电路故障诊所 (L7–L8)</div>
+        <div class="card-sub" data-zh="实时观测 1 秒/大格示波器波形（DC 电池反接翻至负半轴 vs AC 正弦波高亮单周期 T 与导线电子往复振荡），并一键切换 L7 Task 7.3 常见电路排错！" data-en="Observe 1 s/div oscilloscope traces (DC reversal vs AC sine wave with highlighted period T &amp; oscillating electrons), plus L7 Task 7.3 circuit fault clinic!">实时观测 1 秒/大格示波器波形（DC 电池反接翻至负半轴 vs AC 正弦波高亮单周期 T 与导线电子往复振荡），并一键切换 L7 Task 7.3 常见电路排错！</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab9" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="btn-row">
+              <button class="sim-btn active" id="l9-view-scope" onclick="setLab9View('scope')" data-zh="📺 AC/DC 示波器 (L8)" data-en="📺 AC/DC Oscilloscope (L8)">📺 AC/DC 示波器 (L8)</button>
+              <button class="sim-btn" id="l9-view-fault" onclick="setLab9View('fault')" data-zh="🔧 L7 电路故障诊所 (Task 7.3)" data-en="🔧 L7 Fault Clinic (Task 7.3)">🔧 L7 电路故障诊所 (Task 7.3)</button>
+            </div>
+
+            <!-- Oscilloscope sub-controls -->
+            <div id="l9-scope-controls">
+              <div class="btn-row" style="margin-bottom:0.5rem;">
+                <button class="sim-btn active" id="l9-wave-dc" onclick="setLab9Wave('dc')" data-zh="➖ DC 直流 (电池)" data-en="➖ DC (Battery)">➖ DC 直流 (电池)</button>
+                <button class="sim-btn" id="l9-wave-ac" onclick="setLab9Wave('ac')" data-zh="〰️ AC 交流 (市电波形)" data-en="〰️ AC (Alternating)">〰️ AC 交流 (市电波形)</button>
+              </div>
+              <div id="l9-dc-box">
+                <div class="ctrl-group">
+                  <label><span data-zh="串联电池节数 (每节 1.5 V)" data-en="Cells in Series (1.5 V each)">串联电池节数 (每节 1.5 V)</span><span id="l9-cells-val">2 节 (3.0 V)</span></label>
+                  <input type="range" id="l9-cells-slider" min="1" max="3" step="1" value="2" oninput="updateLab9()">
+                </div>
+                <div class="btn-row">
+                  <button class="sim-btn" id="l9-rev-btn" onclick="toggleLab9Reverse()" data-zh="🔄 一键反接电池正负极" data-en="🔄 Reverse Battery Polarity">🔄 一键反接电池正负极</button>
+                </div>
+              </div>
+              <div id="l9-ac-box" style="display:none;">
+                <div class="ctrl-group">
+                  <label><span data-zh="交流电频率 f" data-en="AC Frequency f">交流电频率 f</span><span id="l9-freq-val">0.50 Hz</span></label>
+                  <input type="range" id="l9-freq-slider" min="0.25" max="2.0" step="0.25" value="0.5" oninput="updateLab9()">
+                </div>
+                <div class="ctrl-group">
+                  <label><span data-zh="峰值电压 (振幅 V_peak)" data-en="Peak Amplitude V_peak">峰值电压 (振幅 V_peak)</span><span id="l9-amp-val">4.5 V</span></label>
+                  <input type="range" id="l9-amp-slider" min="1.5" max="6.0" step="0.5" value="4.5" oninput="updateLab9()">
+                </div>
+              </div>
+              <div class="readout-grid" style="margin-top:0.55rem;">
+                <div class="readout-card"><div class="readout-label" data-zh="完整周期 T (1 s/大格)" data-en="Period T (1 s/div)">完整周期 T (1 s/大格)</div><div class="readout-val" id="l9-t-out">∞ (DC)</div></div>
+                <div class="readout-card"><div class="readout-label" data-zh="实时频率 f = 1 / T" data-en="Frequency f = 1 / T">实时频率 f = 1 / T</div><div class="readout-val" id="l9-f-out">0.00 Hz</div></div>
+                <div class="readout-card" style="grid-column:span 2;"><div class="readout-label" data-zh="导线自由电子运动模式" data-en="Free Electron Motion">导线自由电子运动模式</div><div class="readout-val" id="l9-elec-out">单向恒定漂移</div></div>
+              </div>
+            </div>
+
+            <!-- L7 Fault Clinic sub-controls -->
+            <div id="l9-fault-controls" style="display:none;">
+              <div class="btn-row" style="margin-bottom:0.5rem;">
+                <button class="sim-btn active" id="l9-f-open" onclick="setLab9Fault('open')" data-zh="1. 开路/断线" data-en="1. Open Circuit">1. 开路/断线</button>
+                <button class="sim-btn" id="l9-f-vser" onclick="setLab9Fault('voltmeter_series')" data-zh="2. 电压表误串联" data-en="2. Voltmeter in Series">2. 电压表误串联</button>
+                <button class="sim-btn" id="l9-f-diode" onclick="setLab9Fault('diode_reverse')" data-zh="3. 二极管反接" data-en="3. Diode Reversed">3. 二极管反接</button>
+                <button class="sim-btn" id="l9-f-cell" onclick="setLab9Fault('cell_reversed')" data-zh="4. 电池反接抵消" data-en="4. Opposing Cells">4. 电池反接抵消</button>
+              </div>
+            </div>
+            <div class="science-note cyan" id="l9-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 10: EMF, POTENTIAL DIFFERENCE & V = W/Q ENERGY CARRIER LAB -->
+    <section id="lab10" class="lab-panel">
+      <div class="glass-card">
+        <div class="card-title" data-zh="🔋 实验室 10：EMF、电势差 PD 与 V = W / Q 能量搬运计算台 (L9–L10)" data-en="🔋 Lab 10: EMF, Potential Difference &amp; V = W / Q Energy Carrier Lab (L9–L10)">🔋 实验室 10：EMF、电势差 PD 与 V = W / Q 能量搬运计算台 (L9–L10)</div>
+        <div class="card-sub" data-zh="直观演示每 1 库仑 (1 C) 电荷在电源获得 EMF 能量 (J/C)、在灯泡释放 PD 能量，电压表始终并联跨接，并实时联动两步公式 Q = I×t 与 W = V×Q！" data-en="Visualise 1 C charge packets gaining EMF (J/C) at the cell and releasing PD at the bulb with a parallel voltmeter, linked to 2-step Q = I×t &amp; W = V×Q calculations!">直观演示每 1 库仑 (1 C) 电荷在电源获得 EMF 能量 (J/C)、在灯泡释放 PD 能量，电压表始终并联跨接，并实时联动两步公式 Q = I×t 与 W = V×Q！</div>
+        <div class="sim-layout">
+          <div class="canvas-wrap"><canvas id="canvas-lab10" class="sim-canvas"></canvas></div>
+          <div class="controls-box">
+            <div class="btn-row">
+              <button class="sim-btn active" id="l10-probe-cell" onclick="setLab10Probe('cell')" data-zh="🔋 电压表并联测电源 (EMF)" data-en="🔋 Voltmeter Across Cell (EMF)">🔋 电压表并联测电源 (EMF)</button>
+              <button class="sim-btn" id="l10-probe-bulb" onclick="setLab10Probe('bulb')" data-zh="💡 电压表并联测灯泡 (PD)" data-en="💡 Voltmeter Across Bulb (PD)">💡 电压表并联测灯泡 (PD)</button>
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="电压 V (E 或 p.d.)" data-en="Voltage V (EMF / PD)">电压 V (E 或 p.d.)</span><span id="l10-v-val">12.0 V</span></label>
+              <input type="range" id="l10-v-slider" min="1" max="24" step="0.5" value="12" oninput="updateLab10()">
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="电路电流 I" data-en="Current I">电路电流 I</span><span id="l10-i-val">0.8 A</span></label>
+              <input type="range" id="l10-i-slider" min="0.1" max="5.0" step="0.1" value="0.8" oninput="updateLab10()">
+            </div>
+            <div class="ctrl-group">
+              <label><span data-zh="通电时间 t" data-en="Time t">通电时间 t</span><span id="l10-t-val">25 s</span></label>
+              <div style="display:flex;gap:0.5rem;align-items:center;">
+                <input type="range" id="l10-t-slider" min="1" max="60" step="1" value="25" oninput="updateLab10()" style="flex:1;">
+                <select id="l10-t-unit" onchange="updateLab10()" style="width:82px;">
+                  <option value="s" selected>秒 (s)</option>
+                  <option value="min">分钟 (min)</option>
+                </select>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-card"><div class="readout-label" data-zh="Step 1 · Q = I × t" data-en="Step 1 · Q = I × t">Step 1 · Q = I × t</div><div class="readout-val" id="l10-q-out">20.0 C</div></div>
+              <div class="readout-card"><div class="readout-label" data-zh="Step 2 · W = V × Q" data-en="Step 2 · W = V × Q">Step 2 · W = V × Q</div><div class="readout-val" id="l10-w-out">240 J</div></div>
+              <div class="readout-card" style="grid-column:span 2;"><div class="readout-label" data-zh="每库仑携带能量 (1 V = 1 J/C)" data-en="Energy per Coulomb (1 V = 1 J/C)">每库仑携带能量 (1 V = 1 J/C)</div><div class="readout-val" id="l10-jpc-out">12.0 J/C</div></div>
+            </div>
+            <div class="science-note green" id="l10-note"></div>
           </div>
         </div>
       </div>

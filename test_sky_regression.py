@@ -309,10 +309,10 @@ class TestSkyRegressionVaccines(unittest.TestCase):
 
 
 
-    def test_physics_8_labs_mock_papers_reactivity_bilingual_and_seo(self):
-        # 1. 8 Electricity Canvas labs
+    def test_physics_10_labs_mock_papers_reactivity_bilingual_and_seo(self):
+        # 1. 10 Electricity Canvas labs
         elec_html = (ROOT / "electricity" / "index.html").read_text(encoding="utf-8")
-        for i in range(1, 9):
+        for i in range(1, 11):
             self.assertIn(f'id="lab{i}"', elec_html, f"Missing lab{i} in electricity/index.html")
             self.assertIn(f'id="canvas-lab{i}"', elec_html, f"Missing canvas-lab{i} in electricity/index.html")
 
@@ -379,7 +379,7 @@ class TestSkyRegressionVaccines(unittest.TestCase):
         self.assertRegex(css, r"z-index:\s*100000\s*;")
 
         js = cls_js_p.read_text(encoding="utf-8")
-        for lid in ("L1", "L2", "L3", "L4", "L5", "L6"):
+        for lid in ("L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10"):
             self.assertIn(f"id: '{lid}'", js)
         imgs = re.findall(r"src:\s*'(images/[^']+)'", js)
         self.assertGreaterEqual(len(imgs), 8)
